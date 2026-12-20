@@ -1,0 +1,4 @@
+Oturum 1: İlk kez geldin, hoş geldin!
+Oturum 1: Tekrar hoş geldin! Bu 2. ziyaretin.
+Oturum 2: Tekrar hoş geldin! Bu 3. ziyaretin.
+Veritabanı dosyası: hafiza.sqlite (28672 bayt)

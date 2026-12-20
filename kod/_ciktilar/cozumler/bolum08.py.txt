@@ -1,0 +1,8 @@
+22.9 2.0
+En kalabalık: AI Atölyesi
+{'notlar': ['ilk tur', 'ikinci tur', 'üçüncü tur'], 'en_yuksek_puan': 75, 'son_durum': 'bitti'}
+kullanici_adi='deniz42' sifre='gizli-sifre' yas=25 bulten=False
+  - kullanici_adi: String should have at least 3 characters
+  - sifre: String should have at least 8 characters
+  - yas: Input should be greater than or equal to 13
+["kullanici_adi", "sifre", "yas"]

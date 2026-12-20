@@ -1,0 +1,7 @@
+Anahtarı bilen istemcinin gördüğü sonuç:
+  Kaydedildi: Ayşe Kara, TC 12345678901, kartımın son dört hanesi 4242
+
+Sunucudaki olay geçmişinde workflow girdisi:
+  encoding = binary/encrypted
+  ilk 24 bayt = 73d44afc4d171ba63e23e9bd8b5ed4aeac5c025105e3358d
+  içinde 'Ayşe' geçiyor mu? False

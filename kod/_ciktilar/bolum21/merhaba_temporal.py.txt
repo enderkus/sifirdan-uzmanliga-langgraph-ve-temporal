@@ -1,0 +1,14 @@
+Sonuç: Merhaba, Ayşe! Temporal'a hoş geldiniz.
+
+Temporal'ın bu çalıştırma için tuttuğu olay geçmişi:
+   1. workflow_execution_started
+   2. workflow_task_scheduled
+   3. workflow_task_started
+   4. workflow_task_completed
+   5. activity_task_scheduled
+   6. activity_task_started
+   7. activity_task_completed
+   8. workflow_task_scheduled
+   9. workflow_task_started
+  10. workflow_task_completed
+  11. workflow_execution_completed

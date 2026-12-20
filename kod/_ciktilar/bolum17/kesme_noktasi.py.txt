@@ -1,0 +1,2 @@
+Durdu. Durum: {'adimlar': ['hazırlandı']}, sıradaki: ('yayinla',)
+Devam: {'adimlar': ['hazırlandı', 'yayınlandı']}

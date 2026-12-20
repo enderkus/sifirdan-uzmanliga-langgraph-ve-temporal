@@ -1,0 +1,5 @@
+EpostaAnalizi
+Konu     : Ürün Arızası / Değişim Talebi
+Kategori : iade
+Aciliyet : 5/5
+Müşteri  : Kemal Arslan

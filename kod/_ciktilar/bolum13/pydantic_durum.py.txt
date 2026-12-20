@@ -1,0 +1,2 @@
+{'urun': 'defter', 'adet': 3, 'toplam': 135.0}
+Geçersiz girdi: ('adet',) -> Input should be greater than 0

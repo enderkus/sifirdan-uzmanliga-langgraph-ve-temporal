@@ -1,0 +1,18 @@
+=== Alıştırma 1 ===
+ev : ['süt al', 'faturayı öde', 'çiçekleri sula']
+iş : ['raporu bitir']
+
+=== Alıştırma 2 ===
+Şu an: {'sayi': 3}
+Geri alındı: {'sayi': 2}
+
+=== Alıştırma 3 ===
+Benim adım Oya. -> Tanıştık Oya, hoş geldin.
+En sevdiğim renk yeşil. -> Yeşil güzel bir renk, not ettim Oya.
+En sevdiğim meyve incir. -> İncir çok lezzetli ve besleyici bir meyve, Oya.
+Adım neydi? -> Adın Oya'dı.
+Durumdaki mesaj sayısı: 8 (modele en fazla 4'ü gitti)
+
+=== Alıştırma 4 ===
+Vejetaryenim ve kedim var. -> depoda: ['Vejetaryen', 'Kedim var']
+Artık vejetaryen değilim. -> depoda: ['Kedim var', 'Vejetaryen değilim']

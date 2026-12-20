@@ -1,0 +1,6 @@
+İstanbul'da şu an **14°C** ve **yağmurlu** hava var. ☔
+
+75 sterlin, **99.38 dolar** eder. 💵
+
+Mesajlar: ['human', 'ai', 'tool', 'tool', 'ai']
+Düğümler: ['model', 'tools']

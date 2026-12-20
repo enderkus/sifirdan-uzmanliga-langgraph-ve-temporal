@@ -1,0 +1,6 @@
+Zamanlama oluşturuldu; 5 saniye bekleniyor...
+Zamanlamanın başlattığı çalıştırma sayısı: 3
+  bulten-<zaman damgası>: 'yapay zekâ' bülteni hazırlandı
+  bulten-<zaman damgası>: 'yapay zekâ' bülteni hazırlandı
+  bulten-<zaman damgası>: 'yapay zekâ' bülteni hazırlandı
+Zamanlama silindi.

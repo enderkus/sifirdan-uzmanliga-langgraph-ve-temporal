@@ -1,0 +1,8 @@
+1) neden: ApplicationError (ConnectionError: servis kapalı)
+2) yeniden denenmedi: ConnectionError: banka servisi yanıt vermiyor
+3) 3. denemede tamamlandı
+4) 429: cevap (3. denemede)
+4) 401: hemen bırakıldı (LLMIstekHatasi: HTTP 401)
+1) deneme sayısı: 4 (1+2+4 sn bekleme 10 sn'ye sığdı)
+2) deneme sayısı: 1
+3) her parça bir kez indirildi mi? True

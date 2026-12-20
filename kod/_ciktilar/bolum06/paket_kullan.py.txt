@@ -1,0 +1,2 @@
+Ürün çeşidi: 3
+Sepet toplamı: 150.00 TL

@@ -1,0 +1,6 @@
+Yaşınız: 30
+Traceback (most recent call last):
+  File "tip_hatasi.py", line 2, in <module>
+    gelecek_yil = yas + 1
+                  ~~~~^~~
+TypeError: can only concatenate str (not "int") to str

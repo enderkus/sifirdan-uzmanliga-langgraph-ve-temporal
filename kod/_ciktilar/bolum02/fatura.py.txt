@@ -1,0 +1,7 @@
+--- HESAP ---
+Kahve    : 3 x 85.00 TL
+Kurabiye : 2 x 45.50 TL
+Ara toplam: 346.00 TL
+KDV (%10): 34.60 TL
+TOPLAM   : 380.60 TL
+Kişi başı: 190.30 TL

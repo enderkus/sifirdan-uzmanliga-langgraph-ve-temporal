@@ -1,0 +1,4 @@
+  raporla: 2 sonuç toplandı
+2 dosya, 0.5 sn: ['a.txt: 5 karakter', 'rapor.pdf: 9 karakter']
+  raporla: 5 sonuç toplandı
+5 dosya, 0.5 sn: ['1.csv: 5 karakter', '2.csv: 5 karakter', '3.csv: 5 karakter', '4.csv: 5 karakter', '5.csv: 5 karakter']

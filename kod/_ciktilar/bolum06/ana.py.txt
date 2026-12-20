@@ -1,0 +1,5 @@
+Sepet: 1000 TL
+%10 indirimle: 900.00 TL
+KDV (%20) dahil: 1080.00 TL
+hesaplar modülünün adı: hesaplar
+bu dosyanın adı: __main__

@@ -1,0 +1,20 @@
+=== Alıştırma 1 ===
+{'ortalama_hesapla': {'ortalama': 78.3}}
+{'harf_notu_ver': {'harf': 'BA'}}
+{'karne_yaz': {'karne': 'Zeynep: ortalama 78.3, harf notu BA'}}
+4 kenarlı bir şema üretildi
+
+=== Alıştırma 2 ===
+3 özellik: ['Sıcaklık ekranı ile içerideki sıvının sıcaklığını anlık gösterme', 'Uygulama bağlantısı ile sıcaklık ve içecek takibi yapabilme', 'Ayarlanabilir sıcaklık koruma süresi ile saatinde sıcaklığı koruma']
+Sıcaklık ekranı ve uygulama bağlantısıyla içeceğinizi anlık takip edin. Ayarlanabilir sıcaklık koruma süresiyle saatinde sıcaklığı koruyan akıllı termos.
+
+=== Alıştırma 3 ===
+  Orijinal   : Damlaya damlaya göl olur.
+  İngilizce  : Little drops make a lake.
+  Geri çeviri: Küçük damlalar bir göl oluşturur.
+
+=== Alıştırma 4 ===
+  Sabah erken kalktım. -> I got up early in the morning.
+  Kitap okumayı severim. -> I like reading books.
+  Yarın hava yağmurlu olacak. -> The weather will be rainy tomorrow.
+Eşzamanlı çalıştırma sıralıdan daha hızlı mı? True

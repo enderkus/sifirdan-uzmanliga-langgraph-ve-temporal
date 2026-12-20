@@ -1,0 +1,18 @@
+Kullanıcı: Merhaba, ben Barış. Eylülde Japonya'ya gitmeyi planlıyorum.
+Asistan : Merhaba Barış, harika bir plan — Eylül Japonya için hafif bir mevsim geçişi yaşandığından hava ve kalabalık açısından keyifli bir dönemdir.
+  (durumda 2 mesaj, özet yok)
+Kullanıcı: Bütçem kişi başı 3000 avro civarı.
+Asistan : 3000 avro, iki haftalık bir Japonya gezisi için rahatça yeterli bir bütçedir; konaklama, yemek ve ulaşım açısından geniş bir seçenek sunabilir.
+  (durumda 4 mesaj, özet yok)
+Kullanıcı: Tapınakları ve doğayı seviyorum, büyük şehirleri pek sevmem.
+Asistan : Kyoto, Nara ve Kumamoto gibi kırsal bölgeler tam sana göre — kalabalıktan uzak, tarih ve doğa iç içe.
+  (durumda 6 mesaj, özet yok)
+Kullanıcı: Sence kaç gün yeterli olur?
+Asistan : 10–14 gün, Kyoto–Nara–Osaka bölgesi ile Kyushu'yu rahatça gezmen için idealdir.
+  (durumda 2 mesaj, özet var)
+Kullanıcı: Bir de vejetaryenim, yemek konusunda zorlanır mıyım?
+Asistan : Büyük şehirlerde vejetaryen seçenekler mevcut, ancak kırsal bölgelerde sınırlı olabilir; vegan/vejetaryen dostu restoranları önceden araştırmanda fayda var.
+  (durumda 4 mesaj, özet var)
+Kullanıcı: Peki adımı ve bütçemi hatırlıyor musun?
+Asistan : Evet, adım Barış ve kişi başı bütçen 3000 avro.
+  (durumda 6 mesaj, özet var)

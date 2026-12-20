@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "yazim_hatasi.py", line 1, in <module>
+    prnt("Merhaba")
+    ^^^^
+NameError: name 'prnt' is not defined. Did you mean: 'print'?

@@ -1,0 +1,6 @@
+  [HATA] 'Otomatik ödeme talimatımı nasıl iptal ederim?': beklenen=fatura, tahmin=genel
+  [belirsiz] 'Ödeme sayfası sürekli hata veriyor.' -> teknik
+Doğruluk: 7/8 = %88
+
+Hakem: nazik=True, somut_adim=True, uydurma_yok=True
+Gerekçe: Destek yanıtı temel olarak doğru ve kapsamlı adımlar içeriyor (yeniden başlatma, önbellek temizleme, yeniden yükleme, OS kontrolü, depolama kontrolü). Ancak iki dil hatası var: (1) 'çoğu zaman işe yarasını' ifadesi bozuk — doğru şe …(satır kısaltıldı)

@@ -1,0 +1,11 @@
+1. deneme:
+  karttan 750.0 TL çekildi
+  stok ayrıldı
+  !!! sunucu çöktü (elektrik kesildi, bellek doldu, yeni sürüm yüklendi...)
+2. deneme (program yeniden başlatıldı, sipariş baştan işleniyor):
+  karttan 750.0 TL çekildi
+  stok ayrıldı
+  kargoya verildi
+  sipariş tamamlandı
+
+Hesap dökümü: [{'siparis': 'S-1001', 'tutar': 750.0}, {'siparis': 'S-1001', 'tutar': 750.0}]

@@ -1,0 +1,5 @@
+Ayrı kenarlarla:
+    birlestir çalıştı, o ana kadar: ['kısa kol', 'uzun kol 1']
+    birlestir çalıştı, o ana kadar: ['kısa kol', 'uzun kol 1', 'birleştir', 'uzun kol 2']
+Liste ile:
+    birlestir çalıştı, o ana kadar: ['kısa kol', 'uzun kol 1', 'uzun kol 2']

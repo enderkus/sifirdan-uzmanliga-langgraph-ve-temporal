@@ -1,0 +1,17 @@
+=== Alıştırma 1 ===
+['akdeniz: veri alınamadı', 'ege: 2000 TL']
+
+=== Alıştırma 2 ===
+  + uçak ayrıldı
+  + otel ayrıldı
+  - otel iptal edildi
+  - uçak iptal edildi
+  sonuç: CancelledError
+
+=== Alıştırma 3 ===
+  son özet: Merhaba+Sipariş | Kargo+İade | Kod+Teşekkürler
+
+=== Alıştırma 4 ===
+  yamalı sürümle: Ayşe faturası gönderildi (vergi no doğrulandı)
+2026-12-20T01:04:35.890660Z  WARN temporalio_sdk_core::worker::activities: Activity not found on completion. This may happen if the activity has already been cancelled but completed anyway. task_token=TaskToken(CiQwMWEyOTBmNC1kN2FlLTc1MjYtO …(satır kısaltıldı)
+  emekli yamalı sürümle (yeniden oynatılarak): Bora faturası gönderildi (vergi no doğrulandı)

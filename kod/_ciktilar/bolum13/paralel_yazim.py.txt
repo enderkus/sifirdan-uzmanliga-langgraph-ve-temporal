@@ -1,0 +1,2 @@
+Reducer olmadan: At key 'bulgular': Can receive only one value per step. Use an Annotated key to handle multiple values.
+Reducer ile: ['fiyat: 1.250 TL', 'yorumlar: 4.6/5']

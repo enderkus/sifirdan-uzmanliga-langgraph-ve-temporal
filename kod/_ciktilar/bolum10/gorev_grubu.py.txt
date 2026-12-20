@@ -1,0 +1,6 @@
+Görev başlatıldı, bu arada başka işler yapılabilir...
+Sonuç: rapor.pdf (0.3 sn)
+Grup bitti: a.pdf (0.2 sn), b.pdf (0.1 sn)
+Hata: bozuk.pdf indirilemedi
+  [TAMAM] d.pdf (0.1 sn)
+  [HATA] bozuk.pdf indirilemedi

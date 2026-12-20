@@ -1,0 +1,8 @@
+[elif-1] Kullanıcı: Merhaba, benim adım Elif ve kedim Pamuk'u çok seviyorum.
+[elif-1] Asistan : Merhaba Elif, Pamuk'u da selamlıyorum! 🐱
+[elif-1] Kullanıcı: Kedimin adı neydi?
+[elif-1] Asistan : Kedinizin adı Pamuk'tu.
+[can-1] Kullanıcı: Kedimin adı neydi?
+[can-1] Asistan : Ben bir yapay zeka asistanıyım, kedimin adını bilemem. 😊
+
+elif-1 iş parçacığında 4 mesaj var.

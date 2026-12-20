@@ -1,0 +1,17 @@
+Sıralı (garson her masada mutfağı bekliyor):
+  Masa 1: sipariş mutfağa iletildi (1.0 sn)
+  Masa 1: sipariş hazır
+  Masa 2: sipariş mutfağa iletildi (1.5 sn)
+  Masa 2: sipariş hazır
+  Masa 3: sipariş mutfağa iletildi (0.5 sn)
+  Masa 3: sipariş hazır
+Sonuç: ['masa 1', 'masa 2', 'masa 3'], süre: 3.0 sn
+
+Eşzamanlı (garson siparişleri iletip diğer masalara geçiyor):
+  Masa 1: sipariş mutfağa iletildi (1.0 sn)
+  Masa 2: sipariş mutfağa iletildi (1.5 sn)
+  Masa 3: sipariş mutfağa iletildi (0.5 sn)
+  Masa 3: sipariş hazır
+  Masa 1: sipariş hazır
+  Masa 2: sipariş hazır
+Sonuç: ['masa 1', 'masa 2', 'masa 3'], süre: 1.5 sn

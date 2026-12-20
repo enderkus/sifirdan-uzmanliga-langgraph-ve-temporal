@@ -1,0 +1,10 @@
+Aylin:
+  + uçak ayrıldı (Van)
+  + otel ayrıldı (Van)
+  => Aylin için seyahat hazır
+Kerem:
+  + uçak ayrıldı (Kars)
+  + otel ayrıldı (Kars)
+  - otel iptal edildi (OTEL-12)
+  - uçak iptal edildi (UCAK-77)
+  => Kerem için seyahat iptal edildi: Kars için uygun araç yok

@@ -1,0 +1,34 @@
+5 talep gönderildi.
+
+talep-1: onay [IADE-0001] - Tutar otomatik onay sınırının altında.
+talep-2: YETKİLİ ONAYI BEKLENİYOR
+talep-3: ret - Teslimattan bu yana 30 gün geçmiş; iade süresi 14 gün.
+talep-4: yonlendir - Talep iade dışı bir konu; müşteri hizmetleri ekibine aktarıldı.
+talep-5: ret - Sipariş, talebi gönderen müşteriye ait değil.
+
+Giden kutusu:
+Kime: Ayşe Kara
+Sayın Ayşe Kara
+
+S-1001 numaralı siparişinizdeki kablosuz kulaklığın iade talebi onaylanmıştır; IADE-0001 iade numaranızı not edebilirsiniz. İade tutarı, onaydan itibaren 3-5 iş günü içinde hesabınıza yansıyacaktır.
+
+Müşteri Hizmetleri
+----------------------------------------
+Kime: Cem Ak
+Sayın Cem Ak, kahve makinesi iade talebiniz için teslimat tarihinden bu yana 30 gün geçmiş olup, iade süresi olan 14 günlük süre tamamlanmıştır. Bu nedenle mevcut talebiniz iade koşulları kapsamında değerlendirilememektedir. Anlayışınız için teşekkür eder, yeni alışverişlerinizde size yardımcı olmayı dileriz.
+
+Müşteri Hizmetleri
+----------------------------------------
+Kime: Deniz Ay
+Sayın Deniz Ay,
+
+S-1004 numaralı siparişinize ilişkin teslimat tarihine dair talebiniz ilgili ekibe aktarılmıştır; en kısa sürede tarafınıza dönüş yapılacaktır.
+
+Müşteri Hizmetleri
+----------------------------------------
+Kime: Ece Yıldız
+Sayın Ece Yıldız, S-1002 numaralı siparişin iade talebinizi inceledik; söz konusu sipariş tarafımıza ulaşan taleple eşleşmemekte olup iade işleminiz şu an için onaylanamamıştır. Sipariş sahibine ait bir iade talebi veya sipariş numarasıyla ilgili ek bilgiye sahipseniz bizimle iletişime geçebilirsiniz.
+
+Müşteri Hizmetleri
+----------------------------------------
+

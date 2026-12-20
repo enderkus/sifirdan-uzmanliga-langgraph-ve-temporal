@@ -1,0 +1,8 @@
+INFO destek: düğüm=siniflandir süre=0.2sn girdi=64 çıktı=3 token
+INFO destek: düğüm=fatura_yaniti süre=0.6sn girdi=54 çıktı=43 token
+INFO destek: kategori=fatura yanıt uzunluğu=155 karakter
+INFO destek: düğüm=siniflandir süre=0.2sn girdi=63 çıktı=4 token
+INFO destek: düğüm=teknik_yanit süre=2.6sn girdi=50 çıktı=331 token
+INFO destek: kategori=teknik yanıt uzunluğu=1045 karakter
+
+Toplam (qwen4-35b-a3b): 231 girdi + 381 çıktı token

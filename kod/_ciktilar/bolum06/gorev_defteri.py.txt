@@ -1,0 +1,15 @@
+Başlangıçta 0 görev var.
+Dosyaya yazılan içerik:
+[
+  {
+    "id": 1,
+    "baslik": "LangGraph bölümünü oku",
+    "tamamlandi": true
+  },
+  {
+    "id": 2,
+    "baslik": "Temporal'ı kur",
+    "tamamlandi": false
+  }
+]
+Bekleyen görevler: ["Temporal'ı kur"]

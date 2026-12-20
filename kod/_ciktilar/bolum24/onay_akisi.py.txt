@@ -1,0 +1,7 @@
+masraf-101 durumu: onay bekleniyor
+masraf-101 sonucu: Onaylandı (Burak Bey). Selin hesabına 4800.0 TL ödendi
+masraf-101 durumu: tamamlandı
+
+masraf-102 sonucu: Reddedildi (Burak Bey): Bütçe bu çeyrek dolu
+
+masraf-103 sonucu: Otomatik ret: 3 sn içinde karar verilmedi

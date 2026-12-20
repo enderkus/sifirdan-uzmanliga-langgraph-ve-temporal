@@ -1,0 +1,2 @@
+Birleştiriciler: {'soru': None, 'notlar': 'add', 'adim_sayisi': 'add'}
+{'soru': "İzmir'de hava nasıl?", 'notlar': ['şehri sor', 'hava aracını çağır'], 'adim_sayisi': 2}

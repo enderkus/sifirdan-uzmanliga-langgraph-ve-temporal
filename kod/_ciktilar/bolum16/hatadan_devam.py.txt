@@ -1,0 +1,9 @@
+Birinci çalıştırma:
+  veri_topla çalıştı
+  rapor_gonder çalıştı (1. deneme)
+  HATA: e-posta sunucusuna ulaşılamadı
+Kalınan yer: ('rapor_gonder',)
+Devam (girdi olarak None):
+  rapor_gonder çalıştı (2. deneme)
+  arsivle çalıştı
+  Sonuç: {'adimlar': ['veri toplandı', 'rapor gönderildi', 'arşivlendi']}

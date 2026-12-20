@@ -1,0 +1,165 @@
+/* PDF (WeasyPrint) stili. Renkler: kobalt #1840d6, koyu kobalt #0f2a9e, mercan #ff6a3d */
+
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: normal; src: url(../varliklar/fontlar/SourceSerif4-Regular.ttf); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: italic; src: url(../varliklar/fontlar/SourceSerif4-It.ttf); }
+@font-face { font-family: "Source Serif 4"; font-weight: 600; font-style: normal; src: url(../varliklar/fontlar/SourceSerif4-Semibold.ttf); }
+@font-face { font-family: "Source Serif 4"; font-weight: 700; font-style: normal; src: url(../varliklar/fontlar/SourceSerif4-Bold.ttf); }
+@font-face { font-family: "Source Serif 4"; font-weight: 700; font-style: italic; src: url(../varliklar/fontlar/SourceSerif4-BoldIt.ttf); }
+@font-face { font-family: Inter; font-weight: 400; src: url(../varliklar/fontlar/Inter-Regular.ttf); }
+@font-face { font-family: Inter; font-weight: 500; src: url(../varliklar/fontlar/Inter-Medium.ttf); }
+@font-face { font-family: Inter; font-weight: 600; src: url(../varliklar/fontlar/Inter-SemiBold.ttf); }
+@font-face { font-family: Inter; font-weight: 700; src: url(../varliklar/fontlar/Inter-Bold.ttf); }
+@font-face { font-family: Inter; font-weight: 800; src: url(../varliklar/fontlar/Inter-ExtraBold.ttf); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; src: url(../varliklar/fontlar/JetBrainsMono-Regular.ttf); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: italic; src: url(../varliklar/fontlar/JetBrainsMono-Italic.ttf); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; font-style: normal; src: url(../varliklar/fontlar/JetBrainsMono-Bold.ttf); }
+
+/* ---- Sayfa düzeni ---- */
+@page {
+  size: A4;
+  margin: 22mm 20mm 24mm 20mm;
+  @bottom-center { content: counter(page); font: 500 8.5pt Inter; color: #6b7487; }
+}
+@page :left {
+  @top-left { content: "Sıfırdan Uzmanlığa LangGraph ve Temporal"; font: 500 7.8pt Inter; color: #8a93a6; vertical-align: bottom; padding-bottom: 4mm; }
+}
+@page :right {
+  @top-right { content: string(bolum, first-except); font: 500 7.8pt Inter; color: #8a93a6; vertical-align: bottom; padding-bottom: 4mm; }
+}
+@page kapak {
+  margin: 0;
+  @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; }
+}
+@page on {
+  @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; }
+}
+@page kisim {
+  @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; }
+}
+
+html { color: #1b1f2a; }
+body { margin: 0; font-family: "Source Serif 4", Georgia, serif; font-size: 10.4pt; line-height: 1.56; }
+h1, h2, h3, h4 { font-family: Inter, sans-serif; }
+h1, h2, h3, h4, h5, h6 { bookmark-level: none; }
+
+/* ---- Kapak ---- */
+.kapak {
+  page: kapak; position: relative; height: 296.8mm; overflow: hidden; color: #fff;
+  background: #1840d6 url(../varliklar/izgara.svg); background-size: 10.5mm 10.5mm;
+}
+.kapak-ust { position: absolute; left: 18.5mm; right: 18mm; top: 26mm; }
+.kapak-ust p { margin: 0; font: 600 30pt/1.1 Inter; color: #c9d6ff; letter-spacing: -0.01em; }
+.kapak-ust h1 { margin: 5mm 0 0; font: 800 70pt/0.98 Inter; letter-spacing: -0.035em; color: #fff; }
+.kapak-cizim { position: absolute; left: 0; top: 108mm; width: 210mm; }
+.kapak-alt { position: absolute; left: 18.5mm; right: 40mm; bottom: 22mm; margin: 0; font: 500 19pt/1.3 Inter; color: #e4eaff; }
+
+/* ---- Ön sayfalar ---- */
+.ic-kapak { page: on; break-before: page; padding-top: 62mm; }
+.ic-kapak .ust { margin: 0; font: 600 16pt Inter; color: #1840d6; }
+.ic-kapak h1 { margin: 2mm 0 8mm; font: 800 38pt/1.02 Inter; letter-spacing: -0.03em; color: #161a23; }
+.ic-kapak .alt { margin: 0; max-width: 120mm; font-size: 14pt; line-height: 1.4; color: #3a4252; }
+.ic-kapak img { display: block; width: 16mm; margin-top: 92mm; }
+.kunye { page: on; break-before: page; padding-top: 196mm; font: 8.8pt/1.55 Inter; color: #5b6475; }
+.kunye p { margin: 0 0 2.4mm; }
+.kunye strong { color: #161a23; font-weight: 600; }
+.kunye code { font-size: 0.95em; }
+
+/* ---- İçindekiler ---- */
+.icindekiler { page: on; break-before: page; }
+.icindekiler h1 { margin: 6mm 0 9mm; font: 800 26pt Inter; letter-spacing: -0.02em; color: #161a23; bookmark-level: 1; }
+.icindekiler ul { list-style: none; margin: 0; padding: 0; }
+.icindekiler li { margin: 0; font: 400 9.8pt/1.3 Inter; }
+.icindekiler a { display: block; padding: 1.05mm 0; color: #1b1f2a; text-decoration: none; }
+.icindekiler a::after { content: leader(".") target-counter(attr(href), page); color: #8a93a6; }
+.icindekiler .t-kisim { margin-top: 4.5mm; font-weight: 700; font-size: 10.4pt; break-after: avoid; }
+.icindekiler .t-kisim a { color: #1840d6; }
+.icindekiler .t-onsoz { margin-bottom: 1mm; }
+.t-no { display: inline-block; width: 9mm; color: #8a93a6; font-weight: 600; }
+.t-kisim .t-no { width: auto; margin-right: 2mm; color: #ff6a3d; }
+
+/* ---- Kısım sayfaları ---- */
+.kisim { page: kisim; break-before: page; padding-top: 6mm; }
+.kisim-gorsel { display: block; width: 104mm; margin: 0 0 10mm; }
+.kisim-no { margin: 0 0 2.5mm; font: 700 11pt Inter; color: #ff6a3d; }
+.kisim h1 { margin: 0 0 5mm; font: 800 36pt/1.04 Inter; letter-spacing: -0.025em; color: #161a23;
+            bookmark-level: 1; bookmark-label: attr(data-yer); string-set: bolum ""; }
+.kisim-ozet { margin: 0; max-width: 140mm; font-size: 13pt; line-height: 1.45; color: #3a4252; }
+.kisim-liste { list-style: none; margin: 9mm 0 0; padding: 0; border-top: 0.6pt solid #d8deeb; }
+.kisim-liste li { padding: 1.9mm 0; border-bottom: 0.6pt solid #d8deeb; font: 500 10pt Inter; color: #2b3140; }
+.kisim-liste span { display: inline-block; width: 11mm; font-weight: 700; color: #1840d6; }
+
+/* ---- Bölümler ---- */
+.bolum { break-before: page; }
+.bolum-bas { margin: 14mm 0 10mm; padding-bottom: 6mm; border-bottom: 2pt solid #1840d6; }
+.bolum-no { margin: 0 0 2.5mm; font: 700 11.5pt Inter; color: #ff6a3d; }
+.bolum h1 { margin: 0; font: 800 27pt/1.1 Inter; letter-spacing: -0.02em; color: #161a23;
+            bookmark-level: 2; bookmark-label: attr(data-yer); string-set: bolum attr(data-ust); }
+.onsoz h1 { bookmark-level: 1; }
+.bolum h2 { margin: 1.7em 0 0.55em; font-size: 14.5pt; font-weight: 700; line-height: 1.25; color: #0f2a9e;
+            letter-spacing: -0.01em; break-after: avoid; bookmark-level: 3; }
+.onsoz h2 { bookmark-level: 2; }
+.bolum h3 { margin: 1.4em 0 0.45em; font-size: 11.6pt; font-weight: 700; line-height: 1.3; color: #161a23; break-after: avoid; }
+.bolum h4 { margin: 1.2em 0 0.4em; font-size: 10.4pt; font-weight: 600; break-after: avoid; }
+
+p { margin: 0 0 0.72em; orphans: 3; widows: 3; }
+a { color: #1840d6; text-decoration: none; }
+strong { font-weight: 700; }
+ul, ol { margin: 0 0 0.85em; padding-left: 1.35em; }
+li { margin-bottom: 0.28em; }
+li > p { margin-bottom: 0.35em; }
+hr { border: 0; border-top: 0.6pt solid #d8deeb; margin: 1.4em 0; }
+
+code { font-family: "JetBrains Mono", monospace; font-size: 0.82em; background: #eef1f8; color: #1d2433;
+       padding: 0.06em 0.28em; border-radius: 2pt; }
+a code { color: #1840d6; }
+
+/* ---- Tablolar ---- */
+table { width: 100%; border-collapse: collapse; margin: 1em 0 1.2em; font: 8.6pt/1.42 Inter; }
+thead { display: table-header-group; }
+th { background: #eef2ff; color: #0f2a9e; font-weight: 600; text-align: left; }
+th, td { padding: 1.7mm 2.2mm; border-bottom: 0.6pt solid #d8deeb; vertical-align: top; }
+tr { break-inside: avoid; }
+td code, th code { font-size: 0.9em; }
+
+/* ---- Kod ve çıktı blokları ---- */
+figure { margin: 0.9em 0 1.15em; }
+figure.kisa { break-inside: avoid; }
+figure pre { margin: 0; padding: 2.8mm 3.6mm; font: 7.9pt/1.48 "JetBrains Mono", monospace;
+             white-space: pre-wrap; overflow-wrap: anywhere; orphans: 4; widows: 3; }
+figure.kod pre { background: #f4f6fb; border-left: 2.2pt solid #1840d6; color: #1d2433; }
+figure.kod figcaption { padding: 1.5mm 3.6mm; background: #e3e9fd; border-left: 2.2pt solid #1840d6;
+                        font: 600 7.4pt "JetBrains Mono", monospace; color: #0f2a9e; break-after: avoid; }
+figure.kod figcaption a { color: #0f2a9e; }
+figure.kod figcaption span { font-weight: 400; color: #5b6475; }
+figure.cikti pre { background: #fffaf8; border-left: 2.2pt solid #ff6a3d; color: #2b2f38; }
+figure.cikti figcaption { padding: 1.5mm 3.6mm; background: #ffece5; border-left: 2.2pt solid #ff6a3d;
+                          font: 700 7.4pt Inter; color: #b33a14; break-after: avoid; }
+figure.cikti .aciklama { margin: 0; padding: 0 3.6mm 1.6mm; background: #ffece5; border-left: 2.2pt solid #ff6a3d;
+                         font: italic 7.6pt/1.4 Inter; color: #7a3a24; break-after: avoid; }
+
+/* Sözdizimi renkleri (Pygments sınıfları) */
+.vurgu .k, .vurgu .kc, .vurgu .kd, .vurgu .kn, .vurgu .kp, .vurgu .kr, .vurgu .kt, .vurgu .ow { color: #0f2a9e; font-weight: 700; }
+.vurgu .s, .vurgu .s1, .vurgu .s2, .vurgu .sa, .vurgu .sb, .vurgu .sc, .vurgu .sd, .vurgu .se,
+.vurgu .sh, .vurgu .si, .vurgu .sx, .vurgu .sr, .vurgu .ss, .vurgu .dl { color: #a5361a; }
+.vurgu .c, .vurgu .c1, .vurgu .cm, .vurgu .ch, .vurgu .cs, .vurgu .cp { color: #6b7487; font-style: italic; }
+.vurgu .nf, .vurgu .fm { color: #6427c9; }
+.vurgu .nc, .vurgu .nn { color: #0b7285; font-weight: 700; }
+.vurgu .nd { color: #9a5b00; }
+.vurgu .nb, .vurgu .bp { color: #0b7285; }
+.vurgu .m, .vurgu .mi, .vurgu .mf, .vurgu .mh, .vurgu .mo { color: #b45309; }
+.vurgu .o { color: #4b5363; }
+.vurgu .nv, .vurgu .vi { color: #0b7285; }
+.vurgu .gp { color: #6b7487; }
+.vurgu .err { color: inherit; background: none; border: 0; }
+
+/* ---- Not kutuları ve alıntılar ---- */
+.kutu, blockquote { margin: 1em 0 1.1em; padding: 3mm 4mm; font-size: 9.7pt; line-height: 1.5; break-inside: avoid; }
+.kutu > :last-child, blockquote > :last-child { margin-bottom: 0; }
+.kutu-not { background: #eef2ff; border-left: 2.5pt solid #1840d6; }
+.kutu-ipucu { background: #e8f6f3; border-left: 2.5pt solid #0f8f7e; }
+.kutu-dikkat, .kutu-onemli { background: #fff1ec; border-left: 2.5pt solid #ff6a3d; }
+blockquote { background: #f4f5f8; border-left: 2.5pt solid #9aa4b8; }
+.kutu figure, blockquote figure { margin: 0.6em 0; }
+
+/* Bitişik harfleri kapat: '->' okura '→' diye görünmesin */
+code, pre, figcaption { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }

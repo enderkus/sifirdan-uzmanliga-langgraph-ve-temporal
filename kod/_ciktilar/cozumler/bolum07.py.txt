@@ -1,0 +1,11 @@
+Dikdortgen(en=3, boy=4) 12 14 False
+Bakiye: -300
+Reddedildi: Kredi limiti aşılıyor
+Mevcut: ['Tutunamayanlar']
+Hata: 'İnce Memed' zaten ödünç verilmiş
+1. adım: kırmızı
+2. adım: yeşil
+3. adım: sarı
+4. adım: kırmızı
+5. adım: yeşil
+6. adım: sarı

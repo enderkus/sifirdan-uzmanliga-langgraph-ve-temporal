@@ -1,0 +1,19 @@
+=== Alıştırma 1 ===
+  araç: kitap_ara({'sorgu': 'Sabahattin Ali'})
+Cevap: Sabahattin Ali'nin iki kitabı bulundu:
+
+1. **Kürk Mantolu Madonna**
+2. **İçimizdeki Şeytan**
+
+Bu kitaplardan hangisini ödünç almak istersin?
+
+=== Alıştırma 2 ===
+Oğuz Atay'ın kütüphanede bulunan kitabı **"Tutunamayanlar"**dır. Bu kitap, kütüphane envanterinde **3** numaralı kayıtta yer almaktadır.
+Beklenen hata: 1 turda cevap üretilemedi
+
+=== Alıştırma 3 ===
+SeyahatOzeti | Erzurum | , hava durumu sorgulandı ve karlı/8°C bilgi verildi, giysi önerisi yapıldı. | Kışlık giysiler önerildi.
+
+=== Alıştırma 4 ===
+islem: araç kullanıldı mı? False []
+kdv_ekle: araç kullanıldı mı? True [{'name': 'kdv_ekle', 'args': {'tutar': 1500}, 'id': 'call_571ebab7afd64dd693371702', 'type': 'tool_call'}]

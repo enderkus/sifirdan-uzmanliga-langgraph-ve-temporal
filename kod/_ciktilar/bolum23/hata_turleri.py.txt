@@ -1,0 +1,11 @@
+Kart 4543-1111:
+  odeme_al: 4543-1111, 1. deneme
+  sonuç: ONAY-1111
+Kart 4543-0000:
+  odeme_al: 4543-0000, 1. deneme
+  sonuç: Sipariş iptal edildi: kart reddedildi
+Kart 4543-9999:
+  odeme_al: 4543-9999, 1. deneme
+  odeme_al: 4543-9999, 2. deneme
+  odeme_al: 4543-9999, 3. deneme
+  WORKFLOW BAŞARISIZ: Ödeme alınamadı (ConnectionError): ConnectionError: banka servisi yanıt vermiyor

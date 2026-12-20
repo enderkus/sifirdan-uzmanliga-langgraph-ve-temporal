@@ -1,0 +1,13 @@
+Komutlar: ekle, çıkar, sepet, çıkış
+> ekle
+Sepete bir ürün eklendi.
+> ekle
+Sepete bir ürün eklendi.
+> sepet
+Sepette 2 ürün var.
+> çıkar
+Sepetten bir ürün çıkarıldı.
+> uç
+'uç' komutunu anlamadım.
+> çıkış
+Görüşmek üzere!

@@ -1,0 +1,3 @@
+hava_durumu{'sehir': 'str'}: Verilen şehrin hava durumunu döndürür.
+doviz_cevir{'miktar': 'float', 'para_birimi': 'str'}: Türk lirası tutarını verilen para birimine çevirir.
+1000 TL = 23.00 EUR

@@ -1,0 +1,11 @@
+{'sayi': 8}
+
+Şu anki durum : {'sayi': 8}
+Sıradaki düğüm: ()
+Adım          : 2
+
+Kontrol noktaları (en yeniden en eskiye):
+  adım  2  kaynak=loop   sıradaki=()                 durum={'sayi': 8}
+  adım  1  kaynak=loop   sıradaki=('ikiyle_carp',)   durum={'sayi': 4}
+  adım  0  kaynak=loop   sıradaki=('bir_ekle',)      durum={'sayi': 3}
+  adım -1  kaynak=input  sıradaki=('__start__',)     durum={}

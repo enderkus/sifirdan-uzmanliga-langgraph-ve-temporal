@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs><marker id="o4" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#ffffff"/></marker></defs>
+  <rect width="480" height="300" rx="24" fill="#1840d6"/>
+  <g stroke="#ffffff" stroke-opacity=".08" stroke-width="2"><path d="M0 60H480M0 120H480M0 180H480M0 240H480M60 0V300M120 0V300M180 0V300M240 0V300M300 0V300M360 0V300M420 0V300"/></g>
+  <g stroke="#ffffff" stroke-opacity=".4" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"><path d="M110 128V206M240 128V206M370 128V206"/></g>
+  <g stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" marker-end="url(#o4)"><path d="M140 100 H202"/><path d="M270 100 H332"/></g>
+  <path d="M352 76 C320 30 160 30 128 72" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" marker-end="url(#o4)"/>
+  <g fill="#0f2a9e" stroke="#ffffff" stroke-width="4.5"><circle cx="110" cy="100" r="28"/><circle cx="370" cy="100" r="28"/></g>
+  <circle cx="240" cy="100" r="28" fill="#ff6a3d" stroke="#ffffff" stroke-width="4.5"/>
+  <path d="M110 85 C112 96 114 98 125 100 C114 102 112 104 110 115 C108 104 106 102 95 100 C106 98 108 96 110 85 Z" fill="#ffffff"/>
+  <circle cx="240" cy="92" r="7.5" fill="#ffffff"/><path d="M226 117 C226 105 232 101 240 101 C248 101 254 105 254 117 Z" fill="#ffffff"/>
+  <path d="M357 101 L367 111 L384 91" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 222 H420" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#ffffff"><rect x="99" y="211" width="22" height="22" rx="5"/><rect x="229" y="211" width="22" height="22" rx="5"/><rect x="359" y="211" width="22" height="22" rx="5"/></g>
+  <g stroke="#ffffff" stroke-opacity=".4" stroke-width="2.5" stroke-linecap="round"><path d="M80 244v10M140 244v10M170 244v16M200 244v10M270 244v10M300 244v16M330 244v10M400 244v10"/></g>
+</svg>

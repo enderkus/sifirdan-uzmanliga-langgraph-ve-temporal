@@ -1,0 +1,6 @@
+  [görev] kahve fiyatı getiriliyor
+  [görev] çay fiyatı getiriliyor  [görev] kurabiye fiyatı getiriliyor
+
+Durdu (0.5 sn): Toplam 335.00 TL. Sipariş onaylansın mı?
+Devam ediliyor (görevler yeniden çalışmayacak):
+{'toplam': 335.0, 'durum': 'onaylandı'}

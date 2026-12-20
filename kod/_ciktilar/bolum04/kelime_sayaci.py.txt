@@ -1,0 +1,5 @@
+Toplam kelime: 22, farklı kelime: 17
+En sık geçenler:
+  ajan       4
+  bir        2
+  düşünür    2

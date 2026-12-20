@@ -1,0 +1,7 @@
+{'metin': '  alt   graflar  büyük   sistemleri  düzenler ', 'temiz_metin': 'alt graflar büyük sistemleri düzenler.', 'kelime_sayisi': 5}
+
+Alt graf adımları da görünsün (subgraphs=True):
+  [on_isleme] {'bosluklari_duzelt': {'temiz_metin': 'alt graflar büyük sistemleri düzenler'}}
+  [on_isleme] {'noktalama_ekle': {'temiz_metin': 'alt graflar büyük sistemleri düzenler.'}}
+  [ana graf] {'on_isleme': {'metin': '  alt   graflar  büyük   sistemleri  düzenler ', 'temiz_metin': 'alt graflar büyük sistemleri düzenler.'}}
+  [ana graf] {'say': {'kelime_sayisi': 5}}

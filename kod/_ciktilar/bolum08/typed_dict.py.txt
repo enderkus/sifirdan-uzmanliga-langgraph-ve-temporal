@@ -1,0 +1,4 @@
+<class 'dict'>
+Merhaba!
+False
+dict_keys(['mesajlar', 'kullanici_adi', 'ozet'])

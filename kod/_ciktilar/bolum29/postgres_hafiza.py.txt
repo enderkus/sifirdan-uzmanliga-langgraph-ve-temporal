@@ -1,0 +1,2 @@
+['Pazartesi aradı', 'Çarşamba iade istedi']
+Kontrol noktası sayısı: 6

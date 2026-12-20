@@ -1,0 +1,5 @@
+  [bildirim] Zeynep, deneme sürenizin bitmesine 3 gün kaldı
+  [bildirim] Zeynep, deneme sürenizin bitmesine 2 gün kaldı
+  [bildirim] Zeynep, deneme sürenizin bitmesine 1 gün kaldı
+Zeynep için deneme süresi bitti
+Olay geçmişindeki zamanlayıcı olayları: 6 (timer_fired, timer_started)

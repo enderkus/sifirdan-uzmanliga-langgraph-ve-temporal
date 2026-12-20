@@ -1,0 +1,15 @@
+Bu ayki faturam neden yüksek?
+  [fatura] Talebiniz muhasebe ekibine iletildi.
+Uygulama açılışta hata veriyor.
+  [teknik] Bir teknik destek kaydı açıldı.
+Mağazanız kaçta açılıyor?
+  [genel] Mesajınız için teşekkürler, en kısa sürede dönüş yapacağız.
+
+Grafın kenarları:
+  __start__ --> siniflandir;
+  siniflandir -.-> fatura_ekibi;
+  siniflandir -.-> genel_yanit;
+  siniflandir -.-> teknik_ekip;
+  fatura_ekibi --> __end__;
+  genel_yanit --> __end__;
+  teknik_ekip --> __end__;

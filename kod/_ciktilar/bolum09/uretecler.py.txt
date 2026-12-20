@@ -1,0 +1,14 @@
+<class 'generator'>
+  (geri sayım başladı)
+3
+2
+Arada başka işler yapabiliriz...
+1
+  (geri sayım bitti)
+Üreteç tükendi.
+for ile:
+  (geri sayım başladı)
+2
+1
+  (geri sayım bitti)
+['S-1', 'S-2', 'S-3', 'S-4']

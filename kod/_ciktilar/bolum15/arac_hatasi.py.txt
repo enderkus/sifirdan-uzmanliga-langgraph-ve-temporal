@@ -1,0 +1,9 @@
+[model] hava_durumu({'sehir': 'Smyrna'})
+[araç, durum=error] Error: ValueError("'Smyrna' bulunamadı. Bilinen şehirler: istanbul, ankara, izmir")
+ Please fix your mistakes.
+[model] hava_durumu({'sehir': 'izmir'})
+[araç, durum=success] 17°C, parçalı bulutlu
+[model] İzmir'de (Smyrna) şu anki hava durumu:
+
+*   **Sıcaklık:** 17°C
+*   **Durum:** Parçalı bulutlu

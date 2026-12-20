@@ -1,0 +1,19 @@
+[project]
+name = "kitap-yayin"
+version = "1.0.0"
+description = "Kitabın PDF, EPUB ve GitHub Pages sürümlerini üreten araçlar"
+requires-python = ">=3.12"
+dependencies = [
+    "mkdocs==1.6.1",
+    "mkdocs-material==9.8.3",
+    "pymdown-extensions==14.0.1",
+    "pypandoc-binary==1.17",
+    "weasyprint==70.0",
+    "pygments==2.21.0",
+    "markdown==3.11.4",
+    "fonttools==4.69.1",
+    "pyyaml==6.0.5",
+]
+
+[tool.uv]
+package = false

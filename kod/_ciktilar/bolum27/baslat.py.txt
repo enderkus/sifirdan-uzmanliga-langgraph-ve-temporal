@@ -1,0 +1,18 @@
+human: Elektronik sektörünün pazar durumu nedir? Ayrıca 2500 dolar kaç TL eder?
+ai: araç isteği ['pazar_raporu', 'doviz_kuru']
+tool: Elektronik sektörü bu yıl %12 büyüdü; ithalat payı %35.
+tool: 40.0
+ai: **Elektronik Sektörü Pazar Durumu:**
+- Sektör bu yıl **%12 büyüme** gösterdi.
+- İthalat payı **%35** seviyesinde.
+
+**Döviz Kuru:**
+- **2.500 USD = 100.000 TL** (1 USD = 40 TL)
+
+Günlük:
+[worker] model çağrısı (2 mesajla)
+[worker] araç: pazar_raporu(Elektronik) başladı
+[worker] araç: doviz_kuru(USD)
+[worker] araç: pazar_raporu(Elektronik) bitti
+[worker] model çağrısı (5 mesajla)
+

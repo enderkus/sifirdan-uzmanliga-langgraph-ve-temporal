@@ -1,0 +1,2 @@
+Üreteçler sayesinde uzun bir yanıtın tamamını beklemeden ilk kelimeleri gösterebiliriz. 
+Toplam karakter: 88

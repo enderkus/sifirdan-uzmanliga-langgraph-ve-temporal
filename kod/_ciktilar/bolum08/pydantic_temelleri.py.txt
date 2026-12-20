@@ -1,0 +1,9 @@
+ad='Elif' yas=34 eposta='elif@ornek.com' adres=Adres(sehir='Bursa', posta_kodu='16000') etiketler=[]
+<class 'int'> Bursa
+{'ad': 'Elif', 'yas': 34, 'eposta': 'elif@ornek.com', 'adres': {'sehir': 'Bursa', 'posta_kodu': '16000'}, 'etiketler': []}
+{"ad":"Elif","yas":34,"eposta":"elif@ornek.com","adres":{"sehir":"Bursa","posta_kodu":"16000"},"etiketler":[]}
+4 hata bulundu:
+  - ad: String should have at least 2 characters
+  - yas: Input should be greater than or equal to 18
+  - eposta: Field required
+  - adres.posta_kodu: String should match pattern '^\d{5}$'

@@ -1,0 +1,25 @@
+=== Alıştırma 1 ===
+  [Yönetici] klavye (600 TL) onaylıyor musunuz? evet
+klavye: onaylandı
+  [Yönetici] dizüstü bilgisayar (5000 TL) onaylıyor musunuz? evet
+  [Finans] dizüstü bilgisayar (5000 TL) onaylıyor musunuz? hayır
+dizüstü bilgisayar: finans reddetti
+
+=== Alıştırma 2 ===
+  Giriş tarihi? 2027-03-14
+  Kaç kişi? 2
+Rezervasyon: Antalya, 2027-03-14, 2 kişi
+
+=== Alıştırma 3 ===
+  ONAY: Veli kişisine 3000 TL onaylansın mı? -> hayır
+Gerçekleşen transferler: [('Ali', 500)]
+
+=== Alıştırma 4 ===
+Asistan: **sunum.pptx** dosyasını silmeye çalıştım, ancak dosya şu anda başka bir uygulama tarafından kullanılıyor olduğu için silinemedi. 
+
+Dosyayı silebilmek için:
+
+1. Dosyayı kullanan uygulamayı (örneğin PowerPoint) kapatın.
+2. Ardından tekrar silme işlemini deneyebilirim.
+
+Hazır olduğunuzda bana haber verin, tekrar deneyeyim! 🔄

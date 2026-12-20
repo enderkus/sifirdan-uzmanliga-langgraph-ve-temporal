@@ -1,0 +1,7 @@
+İlk istem:
+    [HATA] 'Otomatik ödeme talimatımı nasıl iptal ederim?': beklenen=fatura, tahmin=genel
+    [HATA] 'Aboneliğimi bir alt pakete geçirmek istiyorum.': beklenen=fatura, tahmin=genel
+    [HATA] 'Kargom nerede, takip numarası çalışmıyor.': beklenen=genel, tahmin=teknik
+  doğruluk: 11/14
+Yeni istem:
+  doğruluk: 14/14

@@ -1,0 +1,6 @@
+İlk çalıştırma:
+  [düğüm başladı] 500 TL için SMS kodu gönderiliyor...
+Devam:
+  [düğüm başladı] 500 TL için SMS kodu gönderiliyor...
+  [düğüm devam etti] onay = True
+{'tutar': 500, 'onay': True}

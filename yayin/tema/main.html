@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  <meta property="og:type" content="book">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{% if page and page.is_homepage %}{{ config.site_name }}{% elif page and page.title %}{{ page.title }} · {{ config.site_name }}{% else %}{{ config.site_name }}{% endif %}">
+  <meta property="og:description" content="{{ config.site_description }}">
+  {% if config.site_url %}
+  <meta property="og:image" content="{{ config.site_url }}varlik/kapak-genis.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+{% endblock %}

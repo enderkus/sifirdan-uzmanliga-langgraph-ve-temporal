@@ -1,0 +1,4 @@
+Worker yokken durum: RUNNING
+Geçmiş burada duruyor: ['workflow_execution_started', 'workflow_task_scheduled']
+Worker gelince sonuç: MERHABA, ELİF!
+İki activity'li workflow'un olay sayısı: 17

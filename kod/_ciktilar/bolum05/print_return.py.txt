@@ -1,0 +1,4 @@
+16
+sonuc1 = None
+sonuc2 = 16
+sonuc2 + 1 = 17

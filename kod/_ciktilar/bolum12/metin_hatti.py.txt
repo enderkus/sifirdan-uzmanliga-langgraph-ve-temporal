@@ -1,0 +1,13 @@
+invoke:
+  [temizle] çalışıyor
+  [incele] çalışıyor
+  [raporla] çalışıyor
+Rapor: 4 kelime; en uzunu 'haritasıdır'
+
+stream (her adımın güncellemesi):
+  [temizle] çalışıyor
+  -> {'temizle': {'temiz_metin': 'Graflar, ajanların yol haritasıdır.'}}
+  [incele] çalışıyor
+  -> {'incele': {'kelime_sayisi': 4, 'en_uzun_kelime': 'haritasıdır'}}
+  [raporla] çalışıyor
+  -> {'raporla': {'rapor': "4 kelime; en uzunu 'haritasıdır'"}}

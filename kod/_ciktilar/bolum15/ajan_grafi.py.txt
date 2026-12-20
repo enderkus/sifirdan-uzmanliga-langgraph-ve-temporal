@@ -1,0 +1,10 @@
+[model] araç istedi: hava_durumu({'sehir': 'Ankara'}), hava_durumu({'sehir': 'İzmir'}), doviz_cevir({'miktar': 200, 'kaynak': 'EUR', 'hedef': 'TRY'})
+[tools] hava_durumu -> 6°C, açık
+[tools] hava_durumu -> 17°C, parçalı bulutlu
+[tools] doviz_cevir -> 9200.0
+[model] cevap: Hafta sonu için hava durumu bilgileri:
+
+*   **Ankara:** 6°C, açık.
+*   **İzmir:** 17°C, parçalı bulutlu.
+
+200 Euro ise **9.200 TL**'ye denk geliyor.

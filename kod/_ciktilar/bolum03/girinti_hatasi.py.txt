@@ -1,0 +1,4 @@
+  File "girinti_hatasi.py", line 3
+    print("Ehliyet alabilirsiniz.")
+    ^^^^^
+IndentationError: expected an indented block after 'if' statement on line 2

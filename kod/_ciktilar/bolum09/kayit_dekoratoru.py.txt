@@ -1,0 +1,7 @@
+-> kdv_ekle çağrılıyor: args=(100,), kwargs={}
+<- kdv_ekle sonucu: 120.0
+-> kdv_ekle çağrılıyor: args=(250,), kwargs={'oran': 0.1}
+<- kdv_ekle sonucu: 275.0
+-> selamla çağrılıyor: args=('Zeynep',), kwargs={}
+<- selamla sonucu: 'Merhaba Zeynep!'
+Ad: kdv_ekle, açıklama: KDV hariç tutara KDV ekler.

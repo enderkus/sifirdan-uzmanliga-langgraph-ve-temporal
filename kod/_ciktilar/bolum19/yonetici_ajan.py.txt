@@ -1,0 +1,7 @@
+[yönetici] hava_uzmani: Çanakkale'ye bu hafta sonu gidilecek. Bu hafta sonu Çanakkale'de hava durumu nasıl olacak? İki günlük hava tahmini ver.
+[hava_uzmani] Cumartesi günü Çanakkale'de hava güneşli ve 22 derece olacak, pazar günü ise hafif yağmurlu geçecek ve sıcaklık 19 dereceye düşecek.
+[yönetici] butce_uzmani: Kullanıcı bu hafta sonu iki gece Çanakkale'ye gitmek istiyor. Çanakkale'de iki gecelik konaklama fiyatlarını öğrenip raporla.
+[butce_uzmani] Çanakkale'de iki gecelik konaklama için ödeyeceğiniz ortalama tutar 6.400 TL'dir.
+[yönetici] bitir: Tüm kısımlar karşılandı.
+
+Cevap: Hafta sonu Çanakkale'ye gitmeyi planlıyorsanız, Cumartesi güneşli ve 22 derecelik havasıyla dışarıyı keşfetmek için ideal bir gün olacak; ancak Pazar günü hafif yağmurlu geçtiği için yanınıza yağmurluk almayı unutmayın. İki gecelik konaklama için ortalama 6.400 TL gibi bir bütçe ayırmanız gerekecek, bu nedenle erken rezervasyon yaparak daha uygun fiyatlar bulabilirsiniz.

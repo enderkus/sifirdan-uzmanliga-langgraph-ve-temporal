@@ -1,0 +1,16 @@
+En yüksek: 100, en düşük: 58
+Ortalama: 79.14
+70 üstü: [72, 85, 90, 85, 100]
+Farklı not sayısı: 6
+Kimi arıyorsunuz? Ayşe
+0532 444 55 66
+Tükenenler: ['silgi']
+Azalanlar: ['cetvel']
+Toplam adet: 62
+Yeni stok: {'kalem': 45, 'defter': 20, 'silgi': 5, 'cetvel': 12}
+1. [KULLANICI] Merhaba! İstanbul'da hava nasıl?
+2. [ASISTAN] Hava durumu aracına bakıyorum...
+3. [ARAC] 18°C, parçalı bulutlu
+4. [ASISTAN] İstanbul'da hava 18°C ve parçalı bulutlu.
+5. [KULLANICI] Teşekkürler!
+20 karakterden uzun mesaj sayısı: 4

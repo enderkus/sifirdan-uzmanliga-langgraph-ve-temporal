@@ -1,0 +1,3 @@
+Depodaki bilgiler: ['vegetarian', 'eskisehir']
+Cuma sohbetindeki mesaj sayısı: 2
+Asistan: Eskişehir'den sevgiler, vegetarian misafirsin diye düşündüm: mercimek köftesi ya da sebeli bir kurryi tercih edebilirsin. Yanına da ev yapımı bir cacık ya da yoğurt eşlik etsin, hem hafif hem doyurucu olur.

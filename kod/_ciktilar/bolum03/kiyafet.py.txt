@@ -1,0 +1,3 @@
+Bugün hava kaç derece? 14
+Serin, yanınıza bir ceket alın.
+İyi günler!

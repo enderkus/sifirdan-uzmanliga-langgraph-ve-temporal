@@ -1,0 +1,12 @@
+worker-A, pazar raporu hazırlanırken öldürüldü.
+Cevap 510 karakter.
+
+Günlük:
+[worker-A] model çağrısı (1 mesajla)
+[worker-A] araç: pazar_raporu(Elektronik) başladı
+[worker-A] araç: doviz_kuru(USD)
+[worker-B] araç: pazar_raporu(Elektronik) başladı
+[worker-B] araç: pazar_raporu(Elektronik) bitti
+[worker-B] model çağrısı (4 mesajla)
+
+doviz_kuru kaç kez çalıştı: 1

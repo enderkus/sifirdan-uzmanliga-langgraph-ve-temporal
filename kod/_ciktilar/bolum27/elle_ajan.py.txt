@@ -1,0 +1,8 @@
+Güncel döviz kurlarına göre hesaplama şu şekildedir:
+
+*   **1000 Avro:** 1000 x 46,00 TL = **46.000 TL**
+*   **1000 Sterlin:** 1000 x 53,00 TL = **53.000 TL**
+
+Bu iki tutarın toplamı **99.000 TL**'dir.
+
+Çalışan activity'ler: ['model_cagir', 'arac_calistir', 'arac_calistir', 'model_cagir']

@@ -1,0 +1,8 @@
+Toplam başarıyla hesaplandı: 60.00 TL
+(hesaplama denemesi bitti)
+
+Hata: 'cetvel' adlı ürün mağazada yok.
+(hesaplama denemesi bitti)
+
+Hata: Adetler sayı olmalı.
+(hesaplama denemesi bitti)

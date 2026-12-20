@@ -1,0 +1,2 @@
+{'sehir': 'Bursa'}
+sıcaklık bilgisi yok!

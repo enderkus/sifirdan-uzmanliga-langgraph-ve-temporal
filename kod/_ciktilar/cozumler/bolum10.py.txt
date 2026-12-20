@@ -1,0 +1,18 @@
+Alıştırma 1:
+['İstanbul: 23°C', 'Ankara: 21°C', 'İzmir: 20°C', 'Bursa: 20°C', 'Antalya: 22°C']
+Sıralı: 2.6 sn, eşzamanlı: 1.0 sn
+Alıştırma 2:
+  yansı-C iptal edildi
+  yansı-A iptal edildi
+Kazanan: yansı-B yanıt verdi
+Alıştırma 3:
+  1. deneme başarısız: GeciciHata
+  2. deneme başarısız: TimeoutError
+nihayet başarılı
+Alıştırma 4:
+  istek 1 başladı (aynı anda çalışan: 1)
+  istek 2 başladı (aynı anda çalışan: 2)
+  istek 3 başladı (aynı anda çalışan: 1)
+  istek 4 başladı (aynı anda çalışan: 2)
+  istek 5 başladı (aynı anda çalışan: 1)
+  istek 6 başladı (aynı anda çalışan: 2)

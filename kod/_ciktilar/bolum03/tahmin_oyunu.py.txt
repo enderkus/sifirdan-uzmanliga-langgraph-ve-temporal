@@ -1,0 +1,7 @@
+1 ile 100 arasında bir sayı tuttum. Bakalım bulabilecek misiniz?
+Tahmininiz: 50
+Daha küçük bir sayı söyleyin.
+Tahmininiz: 25
+Daha büyük bir sayı söyleyin.
+Tahmininiz: 37
+Tebrikler! 3 denemede buldunuz.

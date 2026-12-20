@@ -1,0 +1,5 @@
+Kırpılmış: ['Sen yardımsever bir asistansın.', 'soru 4', 'cevap 4', 'soru 5', 'cevap 5']
+Tur 1:    '1 mesaj görüyorum' | durumda: ['mesaj 1', '1 mesaj görüyorum']
+Tur 2:    '3 mesaj görüyorum' | durumda: ['mesaj 1', '1 mesaj görüyorum', 'mesaj 2', '3 mesaj görüyorum']
+Tur 3:    '5 mesaj görüyorum' | durumda: ['mesaj 2', '3 mesaj görüyorum', 'mesaj 3', '5 mesaj görüyorum']
+Tur 4:    '5 mesaj görüyorum' | durumda: ['mesaj 3', '5 mesaj görüyorum', 'mesaj 4', '5 mesaj görüyorum']

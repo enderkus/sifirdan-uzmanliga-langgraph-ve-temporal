@@ -1,0 +1,15 @@
+=== Alıştırma 1 ===
+gelen: ['yönetici'], beklenen: ['finans']
+25000.0 TL onaylandı (yönetici, finans)
+
+=== Alıştırma 2 ===
+['fincan']
+reddedildi: 'çaydanlık' sepette yok
+terk edildi (sepette ['fincan'])
+
+=== Alıştırma 3 ===
+görülen ilerlemelerden bazıları: ['0/5 belge işlendi', '1/5 belge işlendi', '3/5 belge işlendi'] ... sonuç: bitti
+
+=== Alıştırma 4 ===
+['Merhaba', 'Siparişim gelmedi', 'Numara: S-1001']
+toplam mesaj: 3

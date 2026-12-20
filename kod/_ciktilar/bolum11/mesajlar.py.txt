@@ -1,0 +1,7 @@
+Asistan: Merhaba Elif! Menemen için yumurta, domates, yeşil biber, sıvı yağ, tuz ve isteğe bağlı beyaz peynir gerekir. İstersen sana adım adım tarifi de anlatabilirim.
+
+Asistan: Evet, Elif; geleneksel İzmir menemenine soğan konur ama bazı yörelerde soğanlı, bazılarında soğansız yapılır — damak zevkine kalmış. Evet, adını hatırlıyorum: Elif! 😊
+
+Asistan (geçmişsiz): Merhaba! Daha önce konuştuğumuz bir sohbet geçmişimiz yok, bu yüzden adınızı henüz bilmiyorum. Ama söylerseniz memnuniyetle hatırlarım! 😊
+
+Sohbette 4 mesaj var: ['SystemMessage', 'HumanMessage', 'AIMessage', 'HumanMessage']

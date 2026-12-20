@@ -1,0 +1,8 @@
+        temizle -> {'metin': 'LangGraph, yapay zekâ ajanlarını adım adım ilerleyen birer graf olarak tarif etmenizi sağlar.'}
+ kelimeleri_say -> {'kelime_sayisi': 13}
+         ozetle -> {'ozet': 'LangGraph, yapay zekâ ajanlarını adım adım ilerleyen birer...'}
+
+Son durum:
+  metin: 'LangGraph, yapay zekâ ajanlarını adım adım ilerleyen birer graf olarak tarif etmenizi sağlar.'
+  kelime_sayisi: 13
+  ozet: 'LangGraph, yapay zekâ ajanlarını adım adım ilerleyen birer...'

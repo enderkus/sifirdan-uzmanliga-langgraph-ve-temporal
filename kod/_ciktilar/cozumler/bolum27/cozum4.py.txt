@@ -1,0 +1,4 @@
+Durdurma sinyali gönderildi.
+Sonuç: Kullanıcı tarafından durduruldu (1 tur sonra)
+Tur sayısı: 1
+Çalışan araçlar: ['pazar_raporu(Tekstil) başladı', 'pazar_raporu(Tekstil) bitti']

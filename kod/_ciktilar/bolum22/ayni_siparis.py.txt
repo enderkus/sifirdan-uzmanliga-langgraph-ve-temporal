@@ -1,0 +1,5 @@
+S-3003: başlatıldı
+S-3003: REDDEDİLDİ, bu sipariş zaten işlendi ya da işleniyor
+İlk çalıştırma bitti.
+S-3003: REDDEDİLDİ, bu sipariş zaten işlendi ya da işleniyor
+Bu programın yol açtığı karttan çekim sayısı: 1

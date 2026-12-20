@@ -1,0 +1,8 @@
+Kötü örnek:
+  [0.0 sn] kalp atışı 1
+  [1.0 sn] kalp atışı 2
+  [1.4 sn] kalp atışı 3
+İyi örnek:
+  [0.0 sn] kalp atışı 1
+  [0.4 sn] kalp atışı 2
+  [0.8 sn] kalp atışı 3

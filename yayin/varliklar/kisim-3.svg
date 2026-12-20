@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs><marker id="o3" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#ff6a3d"/></marker></defs>
+  <rect width="480" height="300" rx="24" fill="#1840d6"/>
+  <g stroke="#ffffff" stroke-opacity=".08" stroke-width="2"><path d="M0 60H480M0 120H480M0 180H480M0 240H480M60 0V300M120 0V300M180 0V300M240 0V300M300 0V300M360 0V300M420 0V300"/></g>
+  <circle cx="240" cy="92" r="50" fill="#0f2a9e" stroke="#ffffff" stroke-width="5"/>
+  <path d="M240 60 V92 L264 106" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ffffff"><circle cx="240" cy="50" r="3.5"/><circle cx="282" cy="92" r="3.5"/><circle cx="240" cy="134" r="3.5"/><circle cx="198" cy="92" r="3.5"/></g>
+  <path d="M50 200 H430" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#ffffff" stroke-opacity=".4" stroke-width="2.5" stroke-linecap="round"><path d="M70 220v10M100 220v10M130 220v18M160 220v10M190 220v10M220 220v18M250 220v10M280 220v10M310 220v18M340 220v10M370 220v10M400 220v18"/></g>
+  <g fill="#ffffff"><rect x="78" y="189" width="22" height="22" rx="5"/><rect x="138" y="189" width="22" height="22" rx="5"/><rect x="198" y="189" width="22" height="22" rx="5"/></g>
+  <circle cx="268" cy="200" r="18" fill="#ff6a3d" stroke="#1840d6" stroke-width="5"/>
+  <path d="M261 193 L275 207 M275 193 L261 207" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M282 178 C300 140 330 140 346 172" stroke="#ff6a3d" stroke-width="5" stroke-linecap="round" marker-end="url(#o3)"/>
+  <g fill="#1840d6" stroke="#ff6a3d" stroke-width="5"><rect x="340" y="190" width="20" height="20" rx="5"/><rect x="392" y="190" width="20" height="20" rx="5"/></g>
+</svg>

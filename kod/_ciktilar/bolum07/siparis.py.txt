@@ -1,0 +1,9 @@
+Yeni sipariş: S-1001, durum: bekliyor
+Hata: 'kargoda' durumundan 'iptal' durumuna geçilemez
+Son durum: teslim edildi
+Geçmiş:
+  bekliyor -> ödendi
+  ödendi -> kargoda
+  kargoda -> teslim edildi
+True
+['BEKLIYOR', 'ODENDI', 'KARGODA', 'TESLIM_EDILDI', 'IPTAL']

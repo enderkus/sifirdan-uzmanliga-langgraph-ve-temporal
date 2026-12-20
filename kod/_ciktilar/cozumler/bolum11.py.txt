@@ -1,0 +1,37 @@
+=== Alıştırma 1 ===
+[öğretmen] Yapay zekâ, bilgisayarların insan gibi düşünmesini ve öğrenmesini sağlayan süper akıllı bir yardımcıdır. Tıpkı senin her gün yeni şeyler öğrenmen gibi, bilgisayarlar da çok fazla veriye bakarak zamanla kendi kendilerine iş yapmayı öğrenirler.
+
+[şair] Bir makinenin düşünme taklidi, soğuk bir ayna,
+İnsanın zihnini koda döktüğü son rüya.
+
+[hukukçu] Yapay zekâ, beşerî zihnin öğrenme, akıl yürütme ve karar verme yeteneklerini taklit eden matematiksel modeller ve yazılım sistemleri bütününe atıfla, hukukî ehliyet bakımından henüz bağımsız bir субъектум iure (hak öznesi) niteliğ …(satır kısaltıldı)
+
+=== Alıştırma 2 ===
+Siz: Merhaba, benim adım Can.
+Asistan: Merhaba Can, tanıştığımıza memnun oldum!
+  (şu ana kadar 69 token)
+Siz: Adımı hatırlıyor musun?
+Asistan: Evet, Can'dı, tabii ki!
+  (şu ana kadar 170 token)
+Siz: çıkış
+Görüşmek üzere!
+
+=== Alıştırma 3 ===
+Mercimek Çorbası (4 kişilik)
+  - ,  kırmızı mercimek
+  - 1 adet soğan
+  - 1 adet havuç
+  - 2 yemek kaşığı tereyağı
+  - 6 su bardağı sıcak su
+  - 1 tatlı kaşığı tuz
+  - servis için limon
+  1. Bir su bardağı kırmızı mercimeği yıkayın.
+  2. Bir soğanı ve bir havucu doğrayıp iki yemek kaşığı tereyağında kavurun.
+  3. Mercimeği ve altı su bardağı sıcak suyu ekleyip yirmi dakika pişirin.
+  4. Blenderdan geçirin, bir tatlı kaşığı tuz ekleyin ve limonla servis edin.
+
+=== Alıştırma 4 ===
+Londra'da saat kaç? -> saat_kac({'sehir': 'Londra'})
+100 doları liraya çevirir misin? -> doviz_kuru({'para_birimi': 'USD'})
+Ankara'da bugün hava nasıl? -> hava_durumu({'sehir': 'Ankara'})
+Türkiye'nin başkenti neresidir? -> araç yok, doğrudan yanıt: Türkiye'nin başkenti **Ankara**'dır. 🇹🇷

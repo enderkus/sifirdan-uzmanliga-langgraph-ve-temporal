@@ -1,0 +1,14 @@
+Tur 1: doviz_cevir({'miktar': 350, 'kaynak': 'USD', 'hedef': 'EUR'}) -> 304.35
+Tur 2: hesapla({'ifade': '304.35 * 0.18'}) -> 54.78
+Tur 3: model cevap verdi.
+
+Cevap: ## Sonuçlar
+
+| Adım | Tutar |
+|------|-------|
+| 💵 350 USD → EUR dönüşümü | **304.35 EUR** |
+| 📊 304.35 EUR'un %18'i | **54.78 EUR** |
+
+Yani **350 dolar**, yaklaşık **304.35 euroya** karşılık geliyor ve bu tutarın **%18'i 54.78 euro** ediyor. 🎯
+
+Mesaj dizisi: ['HumanMessage', 'AIMessage', 'ToolMessage', 'AIMessage', 'ToolMessage', 'AIMessage']

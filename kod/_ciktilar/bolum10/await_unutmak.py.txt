@@ -1,0 +1,5 @@
+<coroutine object veri_getir at 0x...>
+<class 'coroutine'>
+.../lib/python3.13/asyncio/events.py:89: RuntimeWarning: coroutine 'veri_getir' was never awaited
+  self._context.run(self._callback, *self._args)
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback

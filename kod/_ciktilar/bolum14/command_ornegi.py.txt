@@ -1,0 +1,3 @@
+{'tutar': 250, 'bakiye': 750, 'sonuc': 'ödeme alındı'}
+{'tutar': 1250, 'bakiye': 1000, 'sonuc': 'reddedildi (250.00 TL eksik)'}
+['odeme_kontrol -.-> odemeyi_al;', 'odeme_kontrol -.-> reddet;']

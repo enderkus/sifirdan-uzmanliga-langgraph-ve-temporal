@@ -1,0 +1,7 @@
+  1. deneme: Her yudumda kahve keyfi!
+     denetim: 24 karakter, 20 ile 22 arasında olmalı
+  2. deneme: Mahallede kahve molası!
+     denetim: 23 karakter, 20 ile 22 arasında olmalı
+  3. deneme: Her yudumda kahve keyfi!
+     denetim: 24 karakter, 20 ile 22 arasında olmalı
+Sonuç (3 deneme, deneme hakkı bitti): Her yudumda kahve keyfi!

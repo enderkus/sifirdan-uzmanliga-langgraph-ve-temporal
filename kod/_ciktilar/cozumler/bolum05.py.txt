@@ -1,0 +1,7 @@
+Ali: 17.0 -> Zayıf
+Ayşe: 22.0 -> Normal
+Can: 31.0 -> Obez
+20.0
+None
+{'karakter': 41, 'kelime': 4, 'en_uzun': 'Fonksiyonlar', 'ters': 'rıdıralşat ıpay nıralmargorp ralnoyisknoF'}
+{'metin': 'bir ajan araç kullanır', 'ajan_var_mi': True}

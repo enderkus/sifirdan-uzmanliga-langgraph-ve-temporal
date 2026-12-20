@@ -1,0 +1,4 @@
+  File "hatali.py", line 1
+    print("Merhaba"
+         ^
+SyntaxError: '(' was never closed

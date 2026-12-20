@@ -1,0 +1,5 @@
+80.16666666666667
+Ayşe
+None
+None
+{'sayilar': list[float], 'return': <class 'float'>}

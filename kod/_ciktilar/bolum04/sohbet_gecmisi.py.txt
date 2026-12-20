@@ -1,0 +1,6 @@
+Toplam mesaj: 5
+Rollere göre: {'kullanici': 2, 'asistan': 2, 'arac': 1}
+Araç çağrısı: hava_durumu({'sehir': 'İstanbul'})
+Kullanıcı mesajları: ["Merhaba! İstanbul'da hava nasıl?", 'Teşekkürler!']
+Son mesaj: kullanici -> Teşekkürler!
+Yeni mesajdan sonra toplam: 6

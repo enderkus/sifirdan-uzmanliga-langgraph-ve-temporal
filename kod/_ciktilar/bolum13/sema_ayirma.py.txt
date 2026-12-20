@@ -1,0 +1,2 @@
+{'cevap': 'Kargo 2-4 iş gününde teslim edilir.'}
+{'cevap': 'Ürünler 14 gün içinde iade edilebilir. Elektronik ürünlerde garanti 2 yıldır.'}

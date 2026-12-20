@@ -1,0 +1,4 @@
+tarihçi: İstanbul 1453'te fethedildi.
+coğrafyacı: İstanbul iki kıtaya yayılır.
+yavaş_uzman: (zaman aşımı)
+Toplam süre: 1.0 sn

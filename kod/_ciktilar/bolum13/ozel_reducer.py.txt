@@ -1,0 +1,2 @@
+{'ad': 'Selin', 'yas': 35, 'sehir': 'Eskişehir', 'meslek': 'mimar'}
+['müzik', 'yüzme', 'satranç']

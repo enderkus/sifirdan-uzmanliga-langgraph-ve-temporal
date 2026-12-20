@@ -1,0 +1,23 @@
+Tipi       : StructuredTool
+Adı        : kargo_ucreti
+Açıklaması : Bir paketin kargo ücretini hesaplar.
+Deneme     : Trabzon için 80.00 TL
+{
+  "agirlik_kg": {
+    "description": "Paketin kilogram cinsinden ağırlığı.",
+    "title": "Agirlik Kg",
+    "type": "number"
+  },
+  "sehir": {
+    "description": "Teslimat yapılacak şehir.",
+    "title": "Sehir",
+    "type": "string"
+  },
+  "hizli": {
+    "default": false,
+    "description": "Ertesi gün teslimat istenip istenmediği.",
+    "title": "Hizli",
+    "type": "boolean"
+  }
+}
+Zorunlu    : ['agirlik_kg', 'sehir']

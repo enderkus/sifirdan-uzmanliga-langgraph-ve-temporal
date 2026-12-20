@@ -1,0 +1,9 @@
+Kartımdan aynı ay için iki kez para çekilmiş, ne oldu?
+  [fatura] Mesajda kart üzerinden çift para çekilmesi (çift ödeme/üçlü çekim) söz konusu; bu doğrudan ödeme ve ücret işlemine ilişkin bir sorun olduğu için 'fatura' kategorisindedir.
+  -> Talebiniz muhasebe ekibine iletildi.
+Şifremi sıfırlamak istiyorum ama gelen bağlantı sayfayı açmıyor.
+  [teknik] Mesajda şifre sıfırlama ve bağlantı/sayfa açma sorunu anlatılıyor; para, ödeme veya ücretle ilgili hiçbir ifade yok.
+  -> Bir teknik destek kaydı açıldı.
+Yeni şubeniz Kadıköy'de mi açılacak?
+  [genel] Mesaj, yeni bir şube açılışı hakkında bilgi soruyor; para, ödeme veya ücretle ilgili herhangi bir unsur içermiyor.
+  -> Mesajınız için teşekkürler, en kısa sürede dönüş yapacağız.

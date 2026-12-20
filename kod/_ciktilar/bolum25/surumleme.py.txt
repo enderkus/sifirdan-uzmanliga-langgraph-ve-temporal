@@ -1,0 +1,8 @@
+1) Sürüm 1 çalışıyor; iki fatura başlatılıyor, ikisi de onay bekliyor.
+2) Worker, yeni adımı doğrudan ekleyen sürüm 2 ile yeniden başlatıldı.
+2026-12-20T01:01:21.737288Z  WARN temporalio_sdk_core::worker::workflow: Failing workflow task run_id=01a290f7-adce-72c4-97c3-637b7a30d84b failure=Failure { failure: Some(Failure { message: "[TMPRL1100] Nondeterminism error: Activity type o …(satır kısaltıldı)
+   fatura-eski-1: TAKILDI -> [TMPRL1100] Nondeterminism error: Activity type of scheduled event 'tu...
+3) Worker, yamalı sürüm 2 ile yeniden başlatıldı.
+   fatura-eski-2: 1000 TL fatura gönderildi
+   fatura-yeni: 1000 TL fatura gönderildi (vergi no doğrulandı)
+   fatura-eski-1: 1000 TL fatura gönderildi (yaklaşık 6 sn sonra)

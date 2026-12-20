@@ -1,0 +1,30 @@
+[project]
+name = "langgraph-temporal-kitap"
+version = "1.0.0"
+description = "Sıfırdan Uzmanlığa LangGraph ve Temporal kitabının örnek kodları"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph==1.3.5",
+    "langgraph-checkpoint-sqlite==3.2.0",
+    "langchain==1.7.0",
+    "langchain-core==1.9.5",
+    "langchain-anthropic==1.9.1",
+    "temporalio==1.38.0",
+    "temporalio-langgraph==1.0.0",
+    "pydantic==2.14.4",
+    "aiosqlite",
+    "cryptography==51.0.1",
+    "langgraph-checkpoint-postgres==3.3.0",
+    "psycopg[binary,pool]==3.3.10",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "markdown",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

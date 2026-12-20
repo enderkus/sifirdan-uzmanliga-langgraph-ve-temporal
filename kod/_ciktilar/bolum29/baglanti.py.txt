@@ -1,0 +1,4 @@
+Ortam değişkenleri yok -> {}
+Ortam değişkenleri ['TEMPORAL_API_KEY', 'TEMPORAL_NAMESPACE'] -> {'namespace': 'uretim', 'api_key': '***', 'tls': True}
+
+Bağlanıldı: ad alanı = default

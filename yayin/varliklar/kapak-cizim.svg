@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" fill="none">
+  <defs>
+    <marker id="ok" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#ffffff"/>
+    </marker>
+    <marker id="okm" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#ff6a3d"/>
+    </marker>
+  </defs>
+  <!-- graf ile zaman çizgisi arasındaki bağlar -->
+  <g stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round">
+    <path d="M150 360 V872"/><path d="M420 410 V872"/><path d="M760 590 V872"/>
+    <path d="M1100 410 V872"/><path d="M1400 362 V872"/>
+  </g>
+  <!-- kenarlar -->
+  <g stroke="#ffffff" stroke-width="7" stroke-linecap="round" marker-end="url(#ok)">
+    <path d="M174 330 H330"/>
+    <path d="M489 293 L676 194"/>
+    <path d="M829 187 L1016 286"/>
+    <path d="M829 473 L1016 374"/>
+    <path d="M1178 330 H1356"/>
+    <path d="M700 104 C600 40 470 90 440 238"/>
+  </g>
+  <path d="M489 367 L676 466" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 20" marker-end="url(#ok)"/>
+  <!-- düğümler -->
+  <circle cx="150" cy="330" r="22" fill="#ffffff"/>
+  <g stroke="#ffffff" stroke-width="7" fill="#0f2a9e">
+    <circle cx="420" cy="330" r="78"/>
+    <circle cx="760" cy="150" r="78"/>
+    <circle cx="1100" cy="330" r="78"/>
+  </g>
+  <circle cx="760" cy="510" r="78" fill="#ff6a3d" stroke="#ffffff" stroke-width="7"/>
+  <circle cx="1400" cy="330" r="32" stroke="#ffffff" stroke-width="8"/>
+  <circle cx="1400" cy="330" r="15" fill="#ffffff"/>
+  <!-- model: yıldız -->
+  <path d="M420 288 C426 318 432 324 462 330 C432 336 426 342 420 372 C414 342 408 336 378 330 C408 324 414 318 420 288 Z" fill="#ffffff"/>
+  <!-- araçlar: dişli -->
+  <path d="M753.9 110.5 L766.1 110.5 L767.1 120.9 L775.6 124.4 L783.6 117.7 L792.3 126.4 L785.6 134.4 L789.1 142.9 L799.5 143.9 L799.5 156.1 L789.1 157.1 L785.6 165.6 L792.3 173.6 L783.6 182.3 L775.6 175.6 L767.1 179.1 L766.1 189.5 L753.9 189.5 L752.9 179.1 L744.4 175.6 L736.4 182.3 L727.7 173.6 L734.4 165.6 L730.9 157.1 L720.5 156.1 L720.5 143.9 L730.9 142.9 L734.4 134.4 L727.7 126.4 L736.4 117.7 L744.4 124.4 L752.9 120.9 Z" fill="#ffffff"/><circle cx="760" cy="150" r="12.6" fill="#0f2a9e"/>
+  <!-- insan -->
+  <circle cx="760" cy="488" r="19" fill="#ffffff"/>
+  <path d="M724 556 C724 524 740 514 760 514 C780 514 796 524 796 556 Z" fill="#ffffff"/>
+  <!-- tamam: onay işareti -->
+  <path d="M1068 332 L1092 356 L1136 306" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- zaman çizgisi -->
+  <path d="M110 900 H1490" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#ffffff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round">
+    <path d="M150 934v16M190 934v16M230 934v16M270 934v16M310 934v28M350 934v16M390 934v16M430 934v16M470 934v16M510 934v28M550 934v16M590 934v16M630 934v16M670 934v16M710 934v28M750 934v16M790 934v16M830 934v16M870 934v16M910 934v28M950 934v16M990 934v16M1030 934v16M1070 934v16M1110 934v28M1150 934v16M1190 934v16M1230 934v16M1270 934v16M1310 934v28M1350 934v16M1390 934v16M1430 934v16"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="133" y="883" width="34" height="34" rx="7"/>
+    <rect x="403" y="883" width="34" height="34" rx="7"/>
+    <rect x="743" y="883" width="34" height="34" rx="7"/>
+  </g>
+  <g fill="#1840d6" stroke="#ff6a3d" stroke-width="7">
+    <rect x="1084" y="884" width="32" height="32" rx="7"/>
+    <rect x="1384" y="884" width="32" height="32" rx="7"/>
+  </g>
+  <!-- çökme ve kaldığı yerden devam -->
+  <circle cx="930" cy="900" r="30" fill="#ff6a3d" stroke="#1840d6" stroke-width="8"/>
+  <path d="M918 888 L942 912 M942 888 L918 912" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M948 862 C980 790 1040 790 1078 852" stroke="#ff6a3d" stroke-width="7" stroke-linecap="round" marker-end="url(#okm)"/>
+</svg>

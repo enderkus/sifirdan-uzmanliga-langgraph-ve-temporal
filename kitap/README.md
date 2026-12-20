@@ -1,0 +1,41 @@
+# Sıfırdan Uzmanlığa LangGraph ve Temporal
+
+*Python bilmeden başlayıp dayanıklı yapay zekâ ajanları kurmaya*
+
+## İçindekiler
+
+- [Önsöz](00-onsoz.md)
+- [Bölüm 1: Yola Çıkmadan Önce](01-yola-cikmadan-once.md)
+- [Bölüm 2: Değerler, Değişkenler ve Tipler](02-degerler-degiskenler-tipler.md)
+- [Bölüm 3: Karar Vermek ve Tekrarlamak](03-karar-vermek-ve-tekrarlamak.md)
+- [Bölüm 4: Veri Yapıları](04-veri-yapilari.md)
+- [Bölüm 5: Fonksiyonlar](05-fonksiyonlar.md)
+- [Bölüm 6: Modüller, Hatalar ve Dosyalar](06-moduller-hatalar-dosyalar.md)
+- [Bölüm 7: Sınıflar ve Nesneler](07-siniflar-ve-nesneler.md)
+- [Bölüm 8: Tip İpuçları ve Veri Doğrulama](08-tip-ipuclari-ve-veri-dogrulama.md)
+- [Bölüm 9: Dekoratörler, Üreteçler ve Bağlam Yöneticileri](09-dekoratorler-uretecler-baglam.md)
+- [Bölüm 10: Eşzamansız Python](10-eszamansiz-python.md)
+- [Bölüm 11: Dil Modelleri ve Ajanlar](11-llm-ve-ajanlar.md)
+- [Bölüm 12: İlk Grafınız](12-ilk-graf.md)
+- [Bölüm 13: Durum, Reducer'lar ve Mesajlar](13-durum-reducer-mesajlar.md)
+- [Bölüm 14: Dallanma, Döngüler ve Paralel Kollar](14-dallanma-dongu-command.md)
+- [Bölüm 15: Araç Kullanan Ajanlar](15-arac-kullanan-ajanlar.md)
+- [Bölüm 16: Hafıza](16-hafiza.md)
+- [Bölüm 17: İnsan Döngüde](17-insan-dongude.md)
+- [Bölüm 18: Akış](18-akis.md)
+- [Bölüm 19: İleri Desenler](19-ileri-desenler.md)
+- [Bölüm 20: Test, Hata Ayıklama ve Gözlemlenebilirlik](20-test-ve-gozlem.md)
+- [Bölüm 21: Dayanıklı Yürütme: Neden Temporal?](21-neden-temporal.md)
+- [Bölüm 22: İlk Temporal Uygulaması](22-ilk-temporal-uygulamasi.md)
+- [Bölüm 23: Activity'ler, Hatalar ve Yeniden Denemeler](23-activityler-hatalar-yeniden-denemeler.md)
+- [Bölüm 24: Sinyaller, Sorgular, Güncellemeler ve Zamanlayıcılar](24-sinyal-sorgu-guncelleme.md)
+- [Bölüm 25: İleri Temporal](25-ileri-temporal.md)
+- [Bölüm 26: Temporal'ı Test Etmek](26-temporal-test.md)
+- [Bölüm 27: LangGraph ve Temporal Birlikte](27-langgraph-ve-temporal.md)
+- [Bölüm 28: Bitirme Projesi: İade Talebi Asistanı](28-bitirme-projesi.md)
+- [Bölüm 29: Üretime Giden Yol](29-uretime-giden-yol.md)
+- [Ek A: Terimler Sözlüğü](30-ek-a-sozluk.md)
+- [Ek B: Sorun Giderme Rehberi](31-ek-b-sorun-giderme.md)
+- [Ek C: Kaynaklar](32-ek-c-kaynaklar.md)
+
+Tek sayfalık sürüm: [kitap.html](kitap.html)

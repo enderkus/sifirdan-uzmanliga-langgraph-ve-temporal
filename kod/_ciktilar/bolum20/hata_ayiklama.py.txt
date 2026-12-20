@@ -1,0 +1,14 @@
+1) Belirti: Üç not bekliyorduk.
+   notlar = ['kargo ücretsiz']
+
+2) Durum geçmişini eskiden yeniye inceleyelim:
+   adım -1 | sıradaki: __start__          | notlar = None
+   adım  0 | sıradaki: sepeti_kontrol_et  | notlar = []
+   adım  1 | sıradaki: stok_kontrol_et    | notlar = ['sepette 2 ürün var']
+   adım  2 | sıradaki: kargo_hesapla      | notlar = ['bütün ürünler stokta']
+   adım  3 | sıradaki: -                  | notlar = ['kargo ücretsiz']
+
+3) Aynı grafı print_mode ile çalıştıralım (her adımın güncellemesi ekrana basılır):
+[updates] {'sepeti_kontrol_et': {'notlar': ['sepette 1 ürün var']}}
+[updates] {'stok_kontrol_et': {'notlar': ['bütün ürünler stokta']}}
+[updates] {'kargo_hesapla': {'notlar': ['kargo ücretsiz']}}

@@ -1,0 +1,5 @@
+Asistan: Evet, ekimde Kapadokya'ya gitmek oldukça mantıklıdır; hava serin ve ılıman olur, doğa renkleri güzel bir hal alır ve kalabalık sezonun dışındasınız. Balon turları için hâlâ hava koşulları genellikle elverişlidir, ancak sabahları soğuk geçebileceğinden yanınıza sıcak kıyafetler almanız önerilir.
+
+Asistan: En az 3 gün ayırmanızı öneririm; ilk günü Göreme ve çevresindeki vadileri (Güllüdere, Kızılçukur, Paşabağ) gezmek için, ikinci günü balon turu ve yeraltı şehirlerini keşfetmek için, üçüncü günü ise Derinkuyu, Ihlara Vadisi veya Atatürk gibi çevredeki bölgelere ayırabilirsiniz. Böylece hem doğa hem tarih hem de balon deneyimini rahatça yaşarsınız.
+
+Durumdaki mesajlar: ['HumanMessage', 'AIMessage', 'HumanMessage', 'AIMessage']

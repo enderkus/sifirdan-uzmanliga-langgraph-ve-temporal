@@ -1,0 +1,12 @@
+worker-A, pazar raporu hazırlanırken öldürüldü.
+Ajanın son cevabı 550 karakter.
+
+Günlük:
+[worker-A] model çağrısı (2 mesajla)
+[worker-A] araç: pazar_raporu(elektronik) başladı
+[worker-A] araç: doviz_kuru(USD)
+[worker-B] araç: pazar_raporu(elektronik) başladı
+[worker-B] araç: doviz_kuru(USD)
+[worker-B] araç: pazar_raporu(elektronik) bitti
+[worker-B] model çağrısı (5 mesajla)
+

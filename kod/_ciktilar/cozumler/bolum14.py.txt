@@ -1,0 +1,21 @@
+=== Alıştırma 1 ===
+  1. tahmin 50: küçük söyle
+  2. tahmin 25: büyük söyle
+  3. tahmin 37: doğru!
+3 denemede bulundu
+
+=== Alıştırma 2 ===
+[türkçe] Yarın sabahki toplantı için herkes rapor hazırlamalı.
+[ingilizce] Kütüphane, ısıtma sistemi bakımı nedeniyle pazartesi günü kapalı olacak.
+[diğer] desteklenmeyen dil
+
+=== Alıştırma 3 ===
+  dilbilgisi: 9/10 (Cümle yapısı doğru, virgül kullanımı uygun, 'diğerinin aynısı değildir' kalıbı düzgün. Tek küçük not: 'bir ritüele dönüştürür' ifadesinde 'bir' belirsiz article'si Türkçede zorunlu değil ama bu haliyle de doğal duruyor; ayrıca 'El yapımı' yazımı TDK'ya uygun. Yazım hatası yok.)
+  ton: 8/10 (Metin samimi bir ton yakalamış; 'sabah kahvenizi bir ritüele dönüştürür' ifadesi okuyucuyu günlük hayatına yerleştirerek sıcak ve içten bir his yaratıyor. 'Her biri tek tek şekillendirilir' vurgusu el emeğinin değerini doğal bi …(satır kısaltıldı)
+  uzunluk: 21 kelime (uygun)
+
+=== Alıştırma 4 ===
+reddedildi: geçersiz gün sayısı
+2 gün otomatik onaylandı
+7 günlük talep yönetici onayına gönderildi
+['kontrol -.-> onayla;', 'kontrol -.-> reddet;', 'kontrol -.-> yoneticiye_gonder;']

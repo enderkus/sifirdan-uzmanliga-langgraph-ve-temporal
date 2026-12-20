@@ -1,0 +1,5 @@
+selamla 3 kez çağrıldı
+sonuç=81, yavaş
+sonuç=81, hızlı (önbellekten)
+[[1, 2, 3], [4, 5, 6], [7]]
+[hesap] 0.10 sn sürdü

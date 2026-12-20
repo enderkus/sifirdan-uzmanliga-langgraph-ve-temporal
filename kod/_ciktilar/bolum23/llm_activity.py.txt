@@ -1,0 +1,9 @@
+  ozetle: 'Temporal, uzun süren iş a...' (1. deneme)
+  ozetle: 'LangGraph, dil modeli uyg...' (1. deneme)
+  ozetle: 'Eşgüdümlü işlemler, birde...' (1. deneme)
+  ozetle: 'Bozuk istek denemesi...' (1. deneme)
+
+- Temporal, uzun süren iş akışlarını çöküşlere dayanıklı hâle getiren ve her adımı olay geçmişine kaydeden açık kaynaklı bir platformdur.
+- LangGraph, ajanların davranışını düğümler ve kenarlarla durum makinesi olarak modellemeyi sağlayan bir kütüphanedir.
+- Eşgüdümlü işlemlerin tekrar edilse bile tek sefer yapılmış gibi sonuç vermesi, ödeme sistemleri için hayati bir öneme sahiptir.
+- (bozuk istek tek denemede bırakıldı: LLMIstekHatasi: LLM isteği geçersiz (400))

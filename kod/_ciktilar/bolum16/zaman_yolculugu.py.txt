@@ -1,0 +1,6 @@
+İlk çalıştırma : {'yemek': 'menemen', 'malzemeler': ['yumurta', 'domates', 'biber'], 'maliyet': 135}
+Geri dönülen   : {'yemek': 'menemen'} | sıradaki: ('liste_cikar',)
+Yeniden oynatma: {'yemek': 'menemen', 'malzemeler': ['yumurta', 'domates', 'biber'], 'maliyet': 135}
+Çatallanma     : {'yemek': 'mercimek çorbası', 'malzemeler': ['mercimek', 'soğan', 'havuç'], 'maliyet': 100}
+Son durum      : {'yemek': 'mercimek çorbası', 'malzemeler': ['mercimek', 'soğan', 'havuç'], 'maliyet': 100}
+Toplam kontrol noktası: 11

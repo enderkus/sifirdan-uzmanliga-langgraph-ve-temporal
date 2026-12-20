@@ -1,0 +1,21 @@
+=== Alıştırma 1 ===
+
+[##        ] %20
+[####      ] %40
+[######    ] %60
+[########  ] %80
+[##########] %100
+
+=== Alıştırma 2 ===
+(özellikler çıkarılıyor...)
+Doğal bambu gövdeli, çevre dostu diş fırçası. Anti-bakteriyel yapısıyla hijyenik, yumuşak kıllarıyla diş etlerinize nazik bakım sunar. Plastikten arınmış, doğayı ve sağlığınızı koruyun.
+(metin denetleniyor...) 23 kelime
+
+=== Alıştırma 3 ===
+model  ai    araçlar=['saat_kac']
+tools  tool  araçlar=[]
+model  ai    araçlar=[]
+
+=== Alıştırma 4 ===
+[A] 'G' [A] 'öz' [A] 'lerin' [A] ' b' [A] 'itti' [A] 'ği' [A] ' yerde' [A] ' sab' [A] 'r' [A] 'ın' [A] ' bit' [A] 'medi' [A] 'ği' [A] ',' [A] ' her' [A] ' d' [A] 'alg' [A] 'ay' [A] 'la' [A] ' yeniden' [A] ' başlayan' [A] ' sons' [A] 'uz' [A …(satır kısaltıldı)
+Akışlar arasında 1 kez geçiş oldu.

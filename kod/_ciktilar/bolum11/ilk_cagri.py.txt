@@ -1,0 +1,5 @@
+Python, bilgisayarına konuşmak için öğretilen, adını bir yılandan alan ve istediğin şeyi adım adım anlatmanı isteyen çok sabırlı bir sihirli dildir.
+---
+Yanıtın tipi: AIMessage
+Kullanılan token: 40 girdi, 42 çıktı
+Durma sebebi: end_turn

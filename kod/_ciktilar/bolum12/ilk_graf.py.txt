@@ -1,0 +1,2 @@
+{'ad': 'Ayşe', 'selam': "Merhaba Ayşe, LangGraph'a hoş geldin!"}
+Merhaba Ayşe, LangGraph'a hoş geldin!

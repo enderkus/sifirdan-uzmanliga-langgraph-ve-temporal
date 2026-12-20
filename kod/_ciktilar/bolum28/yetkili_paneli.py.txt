@@ -1,0 +1,28 @@
+Onay bekleyen 1 talep var.
+
+[talep-2] Burak Şen: Dizüstü bilgisayar (S-1002), 32500 TL. Talep: Müşteri, S-1002 numaralı siparişte aldığı dizüstü bilgisayarın ekranında ölü piksel sorunu tespit ettiğini belirtmiş ve para iadesi talep etmektedir. İade onaylansın mı? (evet/hayır)
+Kararınız: belki
+Kabul edilmedi: Karar 'evet' ya da 'hayır' olmalı.
+Kararınız: evet
+Karar kaydedildi: evet
+Sonuç: onay [IADE-0002] - Yetkili onayladı.
+
+İade kayıtları:
+{
+  "talep-1": {
+    "iade_no": "IADE-0001",
+    "siparis_no": "S-1001",
+    "tutar": 850.0
+  },
+  "talep-2": {
+    "iade_no": "IADE-0002",
+    "siparis_no": "S-1002",
+    "tutar": 32500.0
+  }
+}
+
+Giden kutusunun son mesajı:
+Kime: Burak Şen
+Sayın Burak Şen, S-1002 numaralı siparişinizdeki dizüstü bilgisayarın ölü piksel sorunu için talebiniz onaylanmış olup, iade numaranız IADE-0002'dir. İade tutarınızın 3-5 iş günü içinde hesabınıza yansımasını rica ederiz. Herhangi bir sorunuzda bize ulaşmaktan memnuniyet duyarız.
+
+Müşteri Hizmetleri

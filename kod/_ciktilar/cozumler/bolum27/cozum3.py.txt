@@ -1,0 +1,3 @@
+Merhaba Deniz, 2500 ABD Doları, güncel kura göre **100.000 Türk Lirası** yapmaktadır.
+
+Cevapta müşterinin adı geçiyor mu? True

@@ -1,0 +1,7 @@
+Kurala uygun akış: 2026 kampanyasında indirim %5
+2026-12-20T01:00:45.734869Z  WARN temporalio_sdk_core::worker::workflow: Failing workflow task run_id=01a290f7-251e-7b6a-8fd6-889b56d3d4bc failure=Failure { failure: Some(Failure { message: "Cannot access random.choice.__call__ from inside  …(satır kısaltıldı)
+
+5 saniye geçti; workflow'un durumu: RUNNING
+Olay geçmişindeki hata:
+  Cannot access random.choice.__call__ from inside a workflow.
+Workflow elle sonlandırıldı.

@@ -1,0 +1,6 @@
+son_adim: sun
+gunluk:
+  - sipariş alındı
+  - malzemeler hazırlandı
+  - yemek pişirildi
+  - yemek servis edildi

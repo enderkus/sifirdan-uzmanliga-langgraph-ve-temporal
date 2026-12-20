@@ -1,0 +1,4 @@
+  ilerleme: 1/3 (ocak.csv)
+  ilerleme: 2/3 (subat.csv)
+  ilerleme: 3/3 (mart.csv)
+  güncelleme: {'dosyalari_isle': {'rapor': '3 dosya işlendi'}}

@@ -1,0 +1,79 @@
+/* EPUB stili. Okuyucular yazı tipini ve boyutunu değiştirebilir; burada yalnızca
+   okunaklı varsayılanlar ve kitabın renkleri tanımlıdır. */
+
+@font-face { font-family: "Source Serif 4"; font-weight: normal; font-style: normal; src: url("../fonts/SourceSerif4-Regular.ttf"); }
+@font-face { font-family: "Source Serif 4"; font-weight: normal; font-style: italic; src: url("../fonts/SourceSerif4-It.ttf"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 600; font-style: normal; src: url("../fonts/SourceSerif4-Semibold.ttf"); }
+@font-face { font-family: "Source Serif 4"; font-weight: bold; font-style: normal; src: url("../fonts/SourceSerif4-Bold.ttf"); }
+@font-face { font-family: "Source Serif 4"; font-weight: bold; font-style: italic; src: url("../fonts/SourceSerif4-BoldIt.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("../fonts/Inter-SemiBold.ttf"); }
+@font-face { font-family: "Inter"; font-weight: bold; src: url("../fonts/Inter-Bold.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url("../fonts/Inter-ExtraBold.ttf"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: normal; font-style: normal; src: url("../fonts/JetBrainsMono-Regular.ttf"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: normal; font-style: italic; src: url("../fonts/JetBrainsMono-Italic.ttf"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: bold; font-style: normal; src: url("../fonts/JetBrainsMono-Bold.ttf"); }
+
+body { font-family: "Source Serif 4", Georgia, serif; line-height: 1.55; margin: 0 4%; }
+p { margin: 0 0 0.75em; text-indent: 0; }
+h1, h2, h3, h4, h5 { font-family: "Inter", sans-serif; line-height: 1.2; page-break-after: avoid; }
+h1 { font-size: 1.9em; font-weight: 800; color: #1840d6; margin: 1.4em 0 0.6em; }
+h2 { font-size: 1.6em; font-weight: 800; margin: 1.2em 0 0.9em; padding-bottom: 0.35em; border-bottom: 2px solid #1840d6; }
+h3 { font-size: 1.2em; font-weight: bold; color: #0f2a9e; margin: 1.6em 0 0.5em; }
+h4 { font-size: 1.05em; font-weight: bold; margin: 1.3em 0 0.4em; }
+h5 { font-size: 1em; font-weight: 600; margin: 1.1em 0 0.4em; }
+a { color: #1840d6; text-decoration: none; }
+
+.kisim { margin-top: 1em; }
+.kisim .gorsel { margin: 0 0 1.2em; text-align: center; }
+.kisim img { width: 100%; max-width: 32em; }
+.kisim .aralik { font-family: "Inter", sans-serif; font-weight: bold; color: #e2552b; margin-bottom: 0.4em; }
+.kisim .ozet { font-size: 1.1em; }
+
+code { font-family: "JetBrains Mono", monospace; font-size: 0.86em; background: #eef1f8; padding: 0 0.2em; border-radius: 2px; }
+pre { font-family: "JetBrains Mono", monospace; font-size: 0.76em; line-height: 1.45; white-space: pre-wrap;
+      word-wrap: break-word; margin: 0; padding: 0.7em 0.9em; background: #f4f6fb; border-left: 3px solid #1840d6; }
+pre code { background: none; padding: 0; font-size: 1em; }
+div.kod, div.cikti { margin: 1em 0 1.2em; }
+div.kod div.sourceCode { margin: 0; }
+div.kod .baslik, div.cikti .baslik { font-family: "JetBrains Mono", monospace; font-size: 0.72em; font-weight: bold;
+      padding: 0.4em 0.9em; page-break-after: avoid; }
+div.kod .baslik { background: #e3e9fd; color: #0f2a9e; border-left: 3px solid #1840d6; }
+div.kod .baslik a { color: #0f2a9e; }
+div.cikti .baslik { font-family: "Inter", sans-serif; background: #ffece5; color: #b33a14; border-left: 3px solid #ff6a3d; }
+div.cikti .aciklama { font-family: "Inter", sans-serif; font-size: 0.72em; font-style: italic; padding: 0 1em 0.5em;
+      background: #ffece5; color: #7a3a24; border-left: 3px solid #ff6a3d; }
+div.cikti pre { background: #fffaf8; border-left: 3px solid #ff6a3d; }
+
+/* Sözdizimi renkleri (pandoc sınıfları) */
+div.sourceCode code span.kw, div.sourceCode code span.cf, div.sourceCode code span.im { color: #0f2a9e; font-weight: bold; }
+div.sourceCode code span.st, div.sourceCode code span.ss, div.sourceCode code span.ch,
+div.sourceCode code span.sc, div.sourceCode code span.vs { color: #a5361a; font-style: normal; }
+div.sourceCode code span.co, div.sourceCode code span.do, div.sourceCode code span.an { color: #6b7487; font-style: italic; }
+div.sourceCode code span.fu { color: #6427c9; }
+div.sourceCode code span.bu, div.sourceCode code span.dt { color: #0b7285; }
+div.sourceCode code span.dv, div.sourceCode code span.fl, div.sourceCode code span.bn { color: #b45309; }
+div.sourceCode code span.at { color: #9a5b00; }
+div.sourceCode code span.op { color: #4b5363; }
+
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-family: "Inter", sans-serif; font-size: 0.8em; }
+th { background: #eef2ff; color: #0f2a9e; text-align: left; }
+th, td { padding: 0.35em 0.5em; border-bottom: 1px solid #d8deeb; vertical-align: top; }
+
+.kutu, blockquote { margin: 1em 0; padding: 0.7em 0.9em; font-size: 0.95em; }
+.kutu-not { background: #eef2ff; border-left: 3px solid #1840d6; }
+.kutu-ipucu { background: #e8f6f3; border-left: 3px solid #0f8f7e; }
+.kutu-dikkat, .kutu-onemli { background: #fff1ec; border-left: 3px solid #ff6a3d; }
+blockquote { background: #f4f5f8; border-left: 3px solid #9aa4b8; margin-left: 0; margin-right: 0; }
+.kutu p:last-child, blockquote p:last-child { margin-bottom: 0; }
+
+nav#toc ol { list-style: none; padding-left: 1em; }
+nav#toc > ol { padding-left: 0; }
+nav#toc a { font-family: "Inter", sans-serif; }
+
+/* Bitişik harfleri kapat: '->' okura '→' diye görünmesin */
+code, pre, kbd { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+
+/* pandoc'un renklendirme CSS'i satırları kaydırmaz; e-kitap ekranında kod kesilmesin */
+div.sourceCode, div.sourceCode pre { overflow: visible; }
+div.sourceCode pre > code.sourceCode { white-space: pre-wrap; }
+div.sourceCode pre > code.sourceCode > span { display: inline; }

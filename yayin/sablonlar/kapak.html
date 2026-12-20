@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Kapak görselini üretmek için kullanılır: python uret.py kapak
+     #genis eki 1200x630 sosyal medya önizlemesini çizer. -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kapak</title>
+<style>
+@font-face { font-family: Inter; font-weight: 500; src: url(../varliklar/fontlar/Inter-Medium.ttf); }
+@font-face { font-family: Inter; font-weight: 600; src: url(../varliklar/fontlar/Inter-SemiBold.ttf); }
+@font-face { font-family: Inter; font-weight: 800; src: url(../varliklar/fontlar/Inter-ExtraBold.ttf); }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 2560px; overflow: hidden; }
+body { background: #1840d6 url(../varliklar/izgara.svg); background-size: 80px 80px; color: #fff;
+       font-family: Inter, sans-serif; position: relative; }
+.ust { position: absolute; left: 140px; top: 200px; right: 140px; }
+.ust p { font: 600 84px/1.1 Inter; color: #c9d6ff; letter-spacing: -0.01em; }
+.ust h1 { font: 800 196px/0.98 Inter; letter-spacing: -0.035em; margin-top: 36px; }
+.cizim { position: absolute; left: 0; top: 960px; width: 1600px; }
+.alt { position: absolute; left: 140px; right: 300px; bottom: 170px; font: 500 56px/1.3 Inter; color: #e4eaff; }
+html.genis, html.genis body { width: 1200px; height: 630px; }
+html.genis .ust { left: 72px; top: 92px; right: auto; width: 640px; }
+html.genis .ust p { font-size: 34px; }
+html.genis .ust h1 { font-size: 86px; margin-top: 16px; }
+html.genis .cizim { left: 560px; top: 150px; width: 700px; }
+html.genis .alt { left: 72px; right: auto; width: 560px; bottom: 76px; font-size: 25px; }
+</style>
+<script>if (location.hash === "#genis") document.documentElement.className = "genis";</script>
+</head>
+<body>
+<div class="ust">
+  <p>Sıfırdan Uzmanlığa</p>
+  <h1>LangGraph<br>ve Temporal</h1>
+</div>
+<img class="cizim" src="../varliklar/kapak-cizim.svg" alt="">
+<p class="alt">Python bilmeden başlayıp dayanıklı yapay zekâ ajanları kurmaya</p>
+</body>
+</html>

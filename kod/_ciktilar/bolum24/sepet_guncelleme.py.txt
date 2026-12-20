@@ -1,0 +1,6 @@
++ kahve      -> toplam 180.0 TL
++ fincan     -> toplam 275.0 TL
+x çaydanlık  -> reddedildi: 'çaydanlık' katalogda yok
++ fincan     -> toplam 370.0 TL
+Sepet: SepetDurumu(urunler=['kahve', 'fincan', 'fincan'], toplam=370.0)
+Mert: 3 ürün, 370.0 TL ödendi

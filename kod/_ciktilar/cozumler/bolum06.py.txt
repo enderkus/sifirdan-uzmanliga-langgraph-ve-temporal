@@ -1,0 +1,13 @@
+Yaşınız: otuz
+Lütfen geçerli bir sayı girin.
+Yaşınız: 30
+Girilen yaş: 30
+BKİ: 23.0 (Normal)
+ayse@ornek.com: geçerli
+ayse.ornek.com: geçersiz (Adreste tam olarak bir '@' olmalı)
+@ornek.com: geçersiz ('@' işaretinin iki yanında da metin olmalı)
+ayse@ornek: geçersiz (Alan adında nokta olmalı)
+a@b@c.com: geçersiz (Adreste tam olarak bir '@' olmalı)
+Bu program 1. kez çalıştırıldı.
+Bu program 2. kez çalıştırıldı.
+Bu program 3. kez çalıştırıldı.

@@ -1,0 +1,6 @@
+Urun(ad='Kalem', fiyat=15.0, adet=4)
+True
+Elif için tutar: 105.00 TL
+{'musteri': 'Elif', 'urunler': [{'ad': 'Kalem', 'fiyat': 15.0, 'adet': 4}, {'ad': 'Defter', 'fiyat': 45.0, 'adet': 1}]}
+Konum(enlem=38.42, boylam=27.14)
+FrozenInstanceError: cannot assign to field 'enlem'

@@ -1,0 +1,9 @@
+[db.ornek.com] bağlantı açıldı
+'SELECT * FROM siparisler' için 3 satır
+[db.ornek.com] bağlantı kapatıldı
+[db.ornek.com] bağlantı açıldı
+[db.ornek.com] bağlantı kapatıldı
+Hata yakalandı: Bu sorguya izin yok
+=== Rapor başlıyor ===
+Rapor hazırlanıyor...
+=== Rapor bitti ===

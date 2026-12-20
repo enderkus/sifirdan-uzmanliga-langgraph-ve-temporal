@@ -1,0 +1,5 @@
+Graf durdu. Sıradaki düğüm: ('onay_iste',)
+Soru  : Bu e-posta gönderilsin mi?
+Taslak: Sayın Yılmaz, sözleşmenizi 1 Ocak itibarıyla feshediyoruz.
+Cevabınız (evet/hayır): hayır
+Sonuç: gönderim iptal edildi

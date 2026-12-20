@@ -1,0 +1,5 @@
+Metin: ''
+Araç çağrıları: 1
+  ad        : hava_durumu
+  argümanlar: {'sehir': 'İzmir'}
+  kimlik    : (var)

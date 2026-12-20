@@ -1,0 +1,13 @@
+Ekleme:
+  m1  HumanMessage İstanbul'un nüfusu kaç?
+  m2  AIMessage    Yaklaşık 16 milyon.
+  m3  HumanMessage Peki Ankara'nın?
+Güncelleme:
+  m1  HumanMessage İstanbul'un nüfusu kaç?
+  m2  AIMessage    Yaklaşık 15,7 milyon (2024).
+  m3  HumanMessage Peki Ankara'nın?
+Silme:
+  m2  AIMessage    Yaklaşık 15,7 milyon (2024).
+  m3  HumanMessage Peki Ankara'nın?
+HumanMessage: 'Merhaba', kimlik verildi mi? True
+AIMessage: 'Selam!', kimlik verildi mi? True

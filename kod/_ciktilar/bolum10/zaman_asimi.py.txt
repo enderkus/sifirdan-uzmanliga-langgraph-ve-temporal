@@ -1,0 +1,2 @@
+  (servis çağrısı iptal edildi, kaynaklar temizleniyor)
+Servis 0.5 saniyede yanıt vermedi, vazgeçildi.

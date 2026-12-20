@@ -1,0 +1,5 @@
+Ege: 3 mağaza, toplam 32.000 TL
+Marmara: 2 mağaza, toplam 20.000 TL
+Akdeniz: 4 mağaza, toplam 28.000 TL
+
+Ana workflow'un geçmişi: 20 olay; 'rapor-2026-12-akdeniz' alt workflow'unun: 20 olay

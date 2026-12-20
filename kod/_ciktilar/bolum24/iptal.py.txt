@@ -1,0 +1,5 @@
+  Kapadokya Taş Otel: oda ayrıldı
+Müşteri vazgeçti, workflow iptal ediliyor...
+  REZ-KAP: ayırma bırakıldı (temizlik)
+Sonuç: CancelledError
+Durum: CANCELED

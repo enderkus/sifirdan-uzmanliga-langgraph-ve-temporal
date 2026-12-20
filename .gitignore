@@ -1,0 +1,7 @@
+.venv/
+.araclar/
+__pycache__/
+*.sqlite
+*.db
+kod/_metin_alani/
+gorevler.json

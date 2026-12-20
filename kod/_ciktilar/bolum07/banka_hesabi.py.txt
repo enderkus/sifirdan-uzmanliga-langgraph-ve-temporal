@@ -1,0 +1,6 @@
+BankaHesabi(sahip='Ayşe', bakiye=1300)
+BankaHesabi(sahip='Mehmet', bakiye=300)
+Ayşe'nin hareketleri: ['+500', '-200']
+İşlem reddedildi: Bakiye 300 TL, istenen 1000 TL
+<class '__main__.BankaHesabi'>
+True

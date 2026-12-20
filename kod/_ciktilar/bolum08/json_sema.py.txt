@@ -1,0 +1,23 @@
+{
+  "description": "Bir şehrin hava durumunu sorgular.",
+  "properties": {
+    "sehir": {
+      "description": "Hava durumu istenen şehir, ör. 'İzmir'",
+      "title": "Sehir",
+      "type": "string"
+    },
+    "gun_sayisi": {
+      "default": 1,
+      "description": "Kaç günlük tahmin",
+      "maximum": 7,
+      "minimum": 1,
+      "title": "Gun Sayisi",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "sehir"
+  ],
+  "title": "HavaDurumuSorgusu",
+  "type": "object"
+}

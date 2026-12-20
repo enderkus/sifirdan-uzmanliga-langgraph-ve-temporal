@@ -1,0 +1,8 @@
+
+[araç isteği] ['İzmir', 'Bursa']
+[araç sonucu] 4,5 milyon
+[araç sonucu] 3,2 milyon
+**İzmir** (~4,5 milyon) ile **Bursa**'nın (~3,2 milyon) nüfus karşılaştırması:
+
+- İzmir, Bursa'dan yaklaşık **1,3 milyon** daha kalabalık bir şehirdir.
+- İzmir, Türkiye'nin üç büyük şehriden biridir; Bursa ise beşinci en büyük şehirdir.

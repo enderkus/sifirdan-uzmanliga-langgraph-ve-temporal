@@ -1,0 +1,26 @@
+{% extends "main.html" %}
+{% block tabs %}
+  {{ super() }}
+  <section class="kh-hero">
+    <div class="md-grid kh-hero__ic">
+      <div class="kh-hero__metin">
+        <p class="kh-hero__ust">Sıfırdan Uzmanlığa</p>
+        <h1>LangGraph ve Temporal</h1>
+        <p class="kh-hero__alt">{{ config.site_description }}</p>
+        <p class="kh-hero__giris">Python'u hiç bilmeyen bir okurdan başlayıp dil modelleriyle çalışan ajanları LangGraph ile kurmayı ve onları Temporal ile çökmelere dayanıklı hâle getirmeyi adım adım anlatan Türkçe bir kitap.</p>
+        <div class="kh-hero__dugmeler">
+          <a href="{{ 'onsoz/' | url }}" class="md-button md-button--primary">Okumaya başla</a>
+          {% for d in config.extra.indir %}
+          <a href="{{ d.yol | url }}" class="md-button" download>{{ d.ad }} indir <small>{{ d.boyut }}</small></a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="kh-hero__kapak">
+        <img src="{{ 'varlik/kapak-dik.png' | url }}" alt="Kitabın kapağı: bir LangGraph grafı ve altında Temporal'ın olay geçmişini gösteren bir zaman çizgisi" width="1600" height="2560">
+      </div>
+    </div>
+  </section>
+{% endblock %}
+{% block content %}
+  {{ page.content }}
+{% endblock %}

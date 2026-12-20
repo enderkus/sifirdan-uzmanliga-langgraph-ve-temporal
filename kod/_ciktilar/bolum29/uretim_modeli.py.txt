@@ -1,0 +1,9 @@
+"Ürünlerinizi teslim aldıktan sonra 14 gün içinde iade edebilirsiniz; bu süre diliminiz bitmeden işlem yapmayı unutmayın."
+
+Alternatifler:
+
+- "Bilgilerinize sunarız: İade hakkınız sipariş tesliminden itibaren 14 gündür. Size de hayırlı kullanımlar dileriz."
+- "14 günlük iade sürenizi hatırlatmak isteriz; bu süre zarfında herhangi bir sorunla karşılaşırsanız bize ulaşmanız yeterlidir."
+
+Hangisini kullanmak isterseniz, tonu (resmî / samimi / kısa) belirtebilirsiniz.
+Durma sebebi: end_turn

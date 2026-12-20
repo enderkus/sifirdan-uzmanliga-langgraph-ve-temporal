@@ -1,0 +1,22 @@
+=== Alıştırma 1 ===
+kayıt geçerli (eposta geçerli, telefon geçerli)
+kayıt geçersiz (eposta geçersiz, telefon geçerli)
+
+=== Alıştırma 2 ===
+  Almanca: Wissen vermehrt sich, geteilt zu werden.
+  Fransızca: La connaissance se multiplie lorsqu'on la partage.
+  Japonca: 知識は分け合うほど増える。
+  İngilizce: Knowledge grows when it is shared.
+  İspanyolca: La información se multiplica cuando se comparte.
+
+=== Alıştırma 3 ===
+Bodrum'da hafta sonu hava nasıl, ne etkinlik var?
+  çağrılan uzmanlar: ['hava_uzmani', 'etkinlik_uzmani']
+Bodrum'da hafta sonu hava, otel fiyatları ve etkinlikler neler?
+  çağrılan uzmanlar: ['hava_uzmani', 'butce_uzmani', 'etkinlik_uzmani']
+
+=== Alıştırma 4 ===
+  1. 'Her yudumda kahve keyfi!' -> 24 karakter
+  2. 'Her yudumda kahve keyfi!' -> 24 karakter
+  3. 'Her yudumda kahve keyfi!' -> 24 karakter
+{'slogan': 'Her yudumda kahve keyfi!', 'kabul': False}

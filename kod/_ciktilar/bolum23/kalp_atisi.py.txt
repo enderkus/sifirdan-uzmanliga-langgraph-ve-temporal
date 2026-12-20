@@ -1,0 +1,5 @@
+  1. deneme: 1. belgeden başlıyor
+  2. deneme: 6. belgeden başlıyor
+  takilan_islem başladı ve hiç kalp atışı göndermeden takıldı
+10 belge işlendi | takılan işlem: TimeoutError (activity Heartbeat timeout)
+2026-12-20T01:01:01.811073Z  WARN temporalio_sdk_core::worker::activities: Activity not found on completion. This may happen if the activity has already been cancelled but completed anyway. task_token=TaskToken(CiQwMWEyOTBmNC1kN2FlLTc1MjYtO …(satır kısaltıldı)

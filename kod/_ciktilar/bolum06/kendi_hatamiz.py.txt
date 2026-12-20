@@ -1,0 +1,8 @@
+300
+Traceback (most recent call last):
+  File "kendi_hatamiz.py", line 14, in <module>
+    print(para_cek(500, 800))
+          ~~~~~~~~^^^^^^^^^^
+  File "kendi_hatamiz.py", line 9, in para_cek
+    raise YetersizBakiyeHatasi(f"Bakiye {bakiye} TL, istenen {miktar} TL")
+YetersizBakiyeHatasi: Bakiye 500 TL, istenen 800 TL

@@ -1,0 +1,10 @@
+stream_mode="values"  (her adımdan sonra durumun TAMAMI):
+  {'siparis': 'S-7', 'adimlar': []}
+  {'siparis': 'S-7', 'adimlar': ['onaylandı']}
+  {'siparis': 'S-7', 'adimlar': ['onaylandı', 'hazırlandı']}
+  {'siparis': 'S-7', 'adimlar': ['onaylandı', 'hazırlandı', 'kargolandı']}
+
+stream_mode="updates" (her adımda yalnızca DEĞİŞEN kısım):
+  {'onayla': {'adimlar': ['onaylandı']}}
+  {'hazirla': {'adimlar': ['hazırlandı']}}
+  {'kargola': {'adimlar': ['kargolandı']}}

@@ -1,0 +1,1 @@
+{'mesaj': 'Bu ay faturama iki kez abonelik ücreti yansımış.', 'kategori': 'fatura', 'yanit': 'Merhaba,\n\nBilgilendirmeniz için teşekkür ederiz. Çifte yansıyan abonelik ücretini hemen kontrol ediyoruz; gerekli düzeltme yapıldığında tarafınıza bilgi verilecektir. İyi çalışmalar dileriz.'}

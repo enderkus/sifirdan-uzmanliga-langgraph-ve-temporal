@@ -1,0 +1,3 @@
+hesaplar.py doğrudan çalıştırıldı, küçük bir deneme yapılıyor:
+120.0
+150.0

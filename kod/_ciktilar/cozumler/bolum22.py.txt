@@ -1,0 +1,12 @@
+=== Alıştırma 1 ===
+[worker] Deniz Yılmaz'a e-posta gönderildi: KARGO-C-1 [cozum22-bildirim-musteriye_bildir] (deneme 1)
+[worker] bildirim zaten gönderilmiş, atlandı [cozum22-bildirim-musteriye_bildir] (deneme 1)
+
+=== Alıştırma 2 ===
+kargo teklifi 49.9 TL; süre 2 sn (sıralı olsaydı yaklaşık 3 sn)
+
+=== Alıştırma 3 ===
+5 sipariş 4 sn'de bitti (tek sipariş ~4 sn): worker hepsini aynı anda işledi
+
+=== Alıştırma 4 ===
+8 karakterlik kod, 3 kupon, 0 sn

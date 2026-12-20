@@ -1,0 +1,5 @@
+transfer-1 soruyor: Fatma Yılmaz adlı kişiye 2500 TL gönderilsin mi? (evet/hayır)
+  kullanıcı: evet
+  sonuç: 2500 TL Fatma Yılmaz hesabına gönderildi
+transfer-2 soruyor: Mehmet Kaya adlı kişiye 40000 TL gönderilsin mi? (evet/hayır)
+  sonuç: Transfer yapılmadı (karar: zaman aşımı)

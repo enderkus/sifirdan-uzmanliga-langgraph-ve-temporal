@@ -1,0 +1,18 @@
+=== Alıştırma 1 ===
+{'toplam_puan': 30, 'cevaplar': ['Ankara', 'Mars', '1923']}
+
+=== Alıştırma 2 ===
+{'olaylar': ['olay 3', 'olay 4', 'olay 5']}
+
+=== Alıştırma 3 ===
+[sağlık] Python'da liste ile demet farkı nedir?
+  -> Python'da liste (list) değiştirilebilir (mutable) olup elemanları eklenip, silinip veya güncellenebilirken, demet (tuple) değiştirilemez (immutable) olduğu için bir kez oluşturulduktan sonra elemanları değiştirilemez.
+[sağlık] Günde kaç saat uyumalıyım?
+  -> Yetişkin bir birey olarak günde 7 ile 9 saat uyumanız önerilir; ancak düzenli uykusuzluk çekiyorsanız bir uyku uzmanına veya doktorunuza danışmanız en sağlıklı yaklaşım olacaktır.
+[genel] Eyfel Kulesi hangi şehirde?
+  -> Eyfel Kulesi, Fransa'nın başkenti Paris'te, Seine Nehri kıyısında yer almaktadır.
+
+=== Alıştırma 4 ===
+Hoş geldin Mert! Onay bağlantısı mert@ornek.com adresine gönderildi.
+Reddedildi (Ece): yas -> Input should be greater than or equal to 18
+Reddedildi (Ali): eposta -> Value error, geçerli bir e-posta adresi değil

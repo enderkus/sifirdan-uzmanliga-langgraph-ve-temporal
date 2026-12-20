@@ -1,0 +1,4 @@
+8 asal değil, geçiyorum.
+15 asal değil, geçiyorum.
+21 asal değil, geçiyorum.
+İlk asal sayı: 23

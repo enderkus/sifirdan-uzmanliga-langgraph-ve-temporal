@@ -1,0 +1,8 @@
+Analizler:
+  - karışık - kargo hızı ve paket hasarı
+  - olumlu - ürün memnuniyeti
+  - olumsuz - ürün kalitesi ve müşteri hizmetleri erişimi
+  - karışık - ürün renginin fotoğraftan farklı olması
+
+Yönetici özeti:
+Müşteri memnuniyeti ürün genelinde olumlu olsa da, kargo hızı ve paket hasarı gibi lojistik sorunlar ile ürün renginin fotoğraftan farklı olması karışık geri bildirimlere yol açmaktadır. Ayrıca ürün kalitesi ve müşteri hizmetlerine erişim konularındaki şikayetlerin giderilmesi, genel deneyimi iyileştirmek için önceliklendirilmelidir.

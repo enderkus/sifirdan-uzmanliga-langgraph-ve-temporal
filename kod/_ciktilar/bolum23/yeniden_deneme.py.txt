@@ -1,0 +1,5 @@
+   0.0 sn: 1. deneme
+   1.0 sn: 2. deneme
+   3.0 sn: 3. deneme
+   7.1 sn: 4. deneme
+Sonuç: Trabzon: 18°C, parçalı bulutlu

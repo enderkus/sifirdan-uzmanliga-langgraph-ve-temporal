@@ -1,0 +1,8 @@
+Sonuç: SiparisSonucu(siparis_no='S-1001', odeme_kodu='ODEME-S-1001', kargo_takip_no='KARGO-S-1001')
+
+Olay günlüğü:
+[worker] karttan 750.0 TL çekildi (deneme 1)
+[worker] 2 ürün için stok ayrıldı (deneme 1)
+[worker] kargo kaydı başladı (deneme 1)
+[worker] kargoya verildi (deneme 1)
+

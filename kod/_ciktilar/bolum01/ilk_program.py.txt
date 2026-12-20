@@ -1,0 +1,5 @@
+Merhaba! Ben bir Python programıyım.
+Biraz hesap yapalım:
+12
+360
+Bitti.

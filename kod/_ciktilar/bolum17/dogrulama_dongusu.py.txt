@@ -1,0 +1,4 @@
+Yaşınız kaç? otuz
+'otuz' geçerli bir yaş değil. Lütfen 1-119 arası bir sayı girin: 250
+'250' geçerli bir yaş değil. Lütfen 1-119 arası bir sayı girin: 34
+Kaydedilen yaş: 34

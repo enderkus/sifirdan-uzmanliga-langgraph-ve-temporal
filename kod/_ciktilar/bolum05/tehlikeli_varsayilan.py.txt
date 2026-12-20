@@ -1,0 +1,4 @@
+['süt al']
+['süt al', 'fatura öde']
+['süt al']
+['fatura öde']

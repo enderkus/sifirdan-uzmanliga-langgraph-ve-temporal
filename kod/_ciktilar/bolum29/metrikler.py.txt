@@ -1,0 +1,4 @@
+temporal_activity_execution_failed            1
+temporal_activity_execution_latency_count     6
+temporal_workflow_completed                   5
+temporal_workflow_endtoend_latency_count      5

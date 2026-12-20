@@ -1,0 +1,4 @@
+Karar: onay, iade: IADE-0001
+Model çağrılarında toplam: 361 girdi, 151 çıktı tokenı
+Talep başına tahmini maliyet: $0.0045
+Günde 10,000 talep için aylık (30 gün): $1,339

@@ -1,0 +1,2 @@
+[A] Ay'ın evre değiştirmesi, Ay'ın Dünya etrafındaki yörüngesindeki konumuna bağlı olarak Güneş ışığının Ay'ın hangi kısmını aydınlattığının ve bu aydınlık kısmın Dünya'dan görülen oranının değişmesinden kaynaklanır.
+[B] Güneş ışığına düşen su damlalarında ışığın kırılması, iç yüzeylerden yansıması ve tekrar dışarı çıkarken ayrışmasıyla (renklerin spektrumuna bölünmesiyle) gökyüzünde renkli bir kavis olarak appearance göstermesiyle oluşur.

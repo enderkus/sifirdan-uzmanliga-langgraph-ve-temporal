@@ -1,0 +1,13 @@
+Workflow başlatıldı.
+worker-A kargo adımının ortasında öldürüldü.
+Workflow'un durumu: RUNNING
+worker-B başlatılıyor...
+Sonuç: SiparisSonucu(siparis_no='S-2002', odeme_kodu='ODEME-S-2002', kargo_takip_no='KARGO-S-2002')
+
+Olay günlüğü:
+[worker-A] karttan 1200.0 TL çekildi (deneme 1)
+[worker-A] 1 ürün için stok ayrıldı (deneme 1)
+[worker-A] kargo kaydı başladı (deneme 1)
+[worker-B] kargo kaydı başladı (deneme 2)
+[worker-B] kargoya verildi (deneme 2)
+
