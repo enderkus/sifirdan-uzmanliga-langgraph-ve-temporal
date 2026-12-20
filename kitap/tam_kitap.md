@@ -27,7 +27,7 @@ Kitap dört kısımdan oluşuyor:
 | Kısım | Konu | Ne kazanacaksınız? |
 |---|---|---|
 | I. Python Temelleri | Bölüm 1–10 | Sıfırdan Python; LangGraph ve Temporal'ın ihtiyaç duyduğu ileri konular dahil |
-| II. LangGraph | Bölüm 11–20 | Grafik tabanlı yapay zekâ ajanları kurmak, test etmek |
+| II. LangGraph | Bölüm 11–20 | Grafik tabanlı yapay zekâ ajanları kurmak, test etmek, izlemek |
 | III. Temporal | Bölüm 21–26 | Dayanıklı iş akışları yazmak, test etmek |
 | IV. Birlikte | Bölüm 27–29 | İkisini birleştirmek, bitirme projesi, üretime çıkış |
 
@@ -98,6 +98,8 @@ Yazılım dünyası hızlı değişir. Bu kitaptaki kodlar aşağıdaki sürüml
 | Temporal CLI | 1.11.0 |
 | pytest / pytest-asyncio | 9.2.0 / 1.5.0 |
 | langgraph-checkpoint-postgres, psycopg, cryptography (yalnızca 29. bölüm) | 3.3.0, 3.3.10, 51.0.1 |
+| Langfuse sunucusu / `langfuse` Python kütüphanesi (20. ve 29. bölüm) | 4.101.0 / 5.3.0 |
+| Docker / Docker Compose (20. bölüm) | 29.9.2 / 5.6.1 |
 | uv | 0.13 |
 
 Daha yeni sürümlerde küçük farklar görebilirsiniz. Böyle bir durumda kitabın kod deposundaki `pyproject.toml` dosyası, yukarıdaki sürümleri birebir kurmanızı sağlar (nasıl yapılacağını 1. bölümde göreceksiniz).
@@ -108,6 +110,7 @@ Daha yeni sürümlerde küçük farklar görebilirsiniz. Böyle bir durumda kita
 - İnternet bağlantısı (kurulumlar için).
 - Biraz sabır ve merak.
 - İkinci Kısım'daki yapay zekâ örnekleri için bir **Claude API** hesabı. API kullanımı ücretlidir ama örneklerin maliyeti çok düşüktür; 11. bölümde hesabı nasıl açacağınızı anlatacağım. Hesabınız olmasa da kitabın büyük bölümünü takip edebilirsiniz: LangGraph'ın temel kavramları, test teknikleri ve Temporal bölümlerinin tamamı API hesabı gerektirmez.
+- 20\. ve 29. bölümlerdeki Langfuse örnekleri için ücretsiz **Docker** ve 5 GB kadar boş disk alanı. Kurulumu 20. bölümde anlatıyorum; bu örnekleri atlarsanız kitabın geri kalanı etkilenmez.
 
 Hazırsanız, başlayalım.
 
@@ -5120,7 +5123,7 @@ Bu kitapta kullanacağımız kütüphaneler aynı ailenin üyeleridir ve isimler
 | **LangGraph** | Durumlu, çok adımlı, döngüsel uygulamaları graf olarak kurma ve çalıştırma çerçevesi | Kitabın İkinci Kısmı'nın tamamı |
 | **LangSmith** | Uygulamaları izleme, hata ayıklama ve değerlendirme platformu (ayrı, isteğe bağlı bir hizmet) | 20. bölümde kısaca |
 
-Kısacası: LangChain parçaları verir, LangGraph bu parçaları bir grafa dizip yönetir, LangSmith ise olup biteni gözlemlemenizi sağlar.
+Kısacası: LangChain parçaları verir, LangGraph bu parçaları bir grafa dizip yönetir, LangSmith ise olup biteni gözlemlemenizi sağlar. Aynı işi gören açık kaynaklı bir platform olan Langfuse'u da 20. bölümde kendi bilgisayarımıza kurup kullanacağız.
 
 > **Neden graf?** 5. bölümün sonunda adımları bir listeye dizip sırayla çalıştırmıştık. Ama gerçek ajanlar düz bir çizgide ilerlemez: Koşullara göre dallanır ("araç gerekiyor mu?"), döngüye girer ("görev bitene kadar tekrarla"), paralel kollara ayrılır ve tekrar birleşir. Bu tür akışları ifade etmenin en doğal yolu bir **graftır**: adımlar **düğüm**, aralarındaki geçişler **kenar**. LangGraph'ın adı buradan gelir.
 
@@ -9661,6 +9664,7 @@ Bu bölüm, LangGraph uygulamalarınızın doğru çalıştığından emin olman
 - Düğümleri, grafları ve ajanları test etmek
 - Durum geçmişiyle hata ayıklamak
 - Geri çağırmalar (callbacks) ve günlüklerle model çağrılarını izlemek
+- Açık kaynaklı izleme platformu Langfuse'u Docker ile kendi bilgisayarınıza kurmak ve grafın her adımını orada izlemek
 - Modelin kalitesini bir veri kümesiyle ölçmek: **değerlendirme** (evaluation)
 
 ## 20.1 Bir LLM uygulamasında neyi test ederiz?
@@ -10176,13 +10180,391 @@ Toplam (qwen4-35b-a3b): 231 girdi + 381 çıktı token
 
 Çıktıdaki tablo tek başına çok şey anlatıyor: Sınıflandırma çağrıları kısa ve hızlı; teknik yanıt ise diğerlerinden çok daha fazla token üretiyor ve en uzun süren adım. Bir maliyet ya da hız sorunu yaşadığınızda nereye bakacağınızı böyle bir kayıt söyler.
 
-### LangSmith
+### Hazır izleme platformları
 
-Kendi geri çağırma işleyicinizi yazmak öğretici ve esnektir, ama üretimde genellikle hazır bir **izleme** (tracing) platformu kullanılır. LangChain ekibinin **LangSmith** platformu, LangGraph ile neredeyse hiç kod yazmadan çalışır: Birkaç ortam değişkeni (`LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY` ve isteğe bağlı olarak `LANGSMITH_PROJECT`) ayarladığınızda, her çalıştırmanın bütün adımları, model çağrıları, istemler, cevaplar, süreler ve token sayıları bir web arayüzünde ağaç yapısında görüntülenir. Bu harici, ücretli bir servis olduğu için kitapta test etmedim; ayrıntılar için belgelerine bakabilirsiniz. Benzer işi gören başka platformlar ve OpenTelemetry gibi açık standartlar da vardır.
+Kendi geri çağırma işleyicinizi yazmak öğretici ve esnektir, ama üretimde genellikle hazır bir **izleme** (tracing) platformu kullanılır. Bu platformlar her çalıştırmanın bütün adımlarını, model çağrılarını, istemleri, cevapları, süreleri ve token sayılarını bir web arayüzünde ağaç yapısında gösterir; geçmiş çalıştırmalar arasında arama yapmanızı, kullanıcı geri bildirimlerini kaydetmenizi ve maliyeti izlemenizi sağlar.
+
+LangChain ekibinin **LangSmith** platformu, LangGraph ile neredeyse hiç kod yazmadan çalışır: Birkaç ortam değişkeni (`LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY` ve isteğe bağlı olarak `LANGSMITH_PROJECT`) ayarladığınızda kayıtlar LangSmith'e gitmeye başlar. Harici, ücretli bir servis olduğu için kitapta test etmedim; ayrıntılar için belgelerine bakabilirsiniz. Hemen ardından, 20.9'da, kendi bilgisayarınıza kurabileceğiniz açık kaynaklı bir platformu, Langfuse'u adım adım kuracağız.
 
 Hangisini kullanırsanız kullanın, bir uyarı: İzleme kayıtları, kullanıcıların mesajlarını ve modelin cevaplarını içerir. Kişisel verileri hangi servise gönderdiğinize ve ne kadar süre sakladığınıza dikkat edin.
 
-## 20.9 Değerlendirme
+## 20.9 Langfuse ile izleme
+
+**Langfuse**, dil modeli uygulamaları için açık kaynaklı (MIT lisanslı) bir izleme ve değerlendirme platformudur. Onu Langfuse şirketinin bulut hizmeti olarak kullanabilir ya da kendi sunucunuza kurabilirsiniz. Biz ikincisini yapacağız: Langfuse'u **Docker** ile kendi bilgisayarınızda çalıştıracak ve destek grafımızın her adımını oraya kaydedeceğiz. Bu yolun önemli bir artısı var: Kayıtlar, yani kullanıcı mesajları ve model cevapları, bilgisayarınızdan hiç çıkmaz.
+
+Bu bölümdeki örnekleri Langfuse 4.101 sunucusu ve `langfuse` 5.3 Python kütüphanesiyle test ettim. Kütüphane kitabın ortamında kurulu; kendi projenizde `uv add langfuse` ile kurabilirsiniz.
+
+### Docker'a kısa bir giriş
+
+Langfuse tek bir program değildir: Bir web sunucusu, arka planda çalışan bir işçi ve dört ayrı veri servisinden oluşur. Bunların her birini bilgisayarınıza tek tek kurup ayarlamak saatler sürerdi. Docker bu işi kolaylaştırır:
+
+- **İmaj** (image), bir programın çalışması için gereken her şeyin (programın kendisi, kütüphaneleri, ayarları) paketlenmiş hâlidir. İmajlar, Docker Hub gibi kayıt servislerinden indirilir.
+- **Kapsayıcı** (container), bir imajın çalışan kopyasıdır. Bilgisayarınızın geri kalanından yalıtılmış, kendi dosya sistemi ve ağı olan küçük bir bilgisayar gibi davranır. Bir kapsayıcıyı silip yeniden oluşturmak saniyeler sürer.
+- **Birim** (volume), kapsayıcı silindiğinde kaybolmaması gereken verilerin (ör. veritabanı dosyalarının) saklandığı yerdir.
+- **Docker Compose**, birden fazla kapsayıcıyı tek bir dosyada tanımlayıp tek komutla birlikte başlatmayı sağlar.
+
+Windows ve macOS'ta **Docker Desktop** uygulamasını <https://www.docker.com/products/docker-desktop/> adresinden indirip kurun. Kişisel kullanım ve eğitim için ücretsizdir; büyük şirketlerde ücretli abonelik gerekir. Linux'ta dağıtımınıza uygun **Docker Engine** kurulumunu <https://docs.docker.com/engine/install/> adresindeki adımlarla yapın; Compose eklentisini de kurmayı unutmayın. Kurulumu iki komutla denetleyebilirsiniz:
+
+```bash
+$ docker --version
+Docker version 29.9.2, build a82e528
+$ docker compose version
+Docker Compose version v5.6.1
+```
+
+### Langfuse'u kurmak
+
+Kurulum için gereken iki dosya `kod/bolum20/langfuse/` klasöründe. İlki, Compose'un okuyacağı `docker-compose.yml`. Bu dosya **YAML** biçimindedir. YAML, JSON'a benzeyen ama parantez ve tırnak yerine girintiyle iç içe yapı kuran, insanların kolayca okuyup yazabildiği bir yapılandırma biçimidir. Dosyayı Langfuse'un resmî Compose dosyasından sadeleştirdim; tamamı 160 satır kadar. Bir servisin nasıl tanımlandığını görmek için PostgreSQL'e bakalım:
+
+**Dosya:** `kod/bolum20/langfuse/docker-compose.yml` (parça)
+
+```yaml
+postgres:
+  image: docker.io/postgres:17
+  restart: unless-stopped
+  environment:
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env dosyası eksik}
+    POSTGRES_DB: postgres
+    TZ: UTC
+    PGTZ: UTC
+  volumes:
+    - postgres_verisi:/var/lib/postgresql/data
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U postgres"]
+    interval: 3s
+    timeout: 3s
+    retries: 10
+```
+
+- `image`, kapsayıcının hangi imajdan oluşturulacağını söyler. `docker.io/postgres:17`, Docker Hub'daki (`docker.io`) PostgreSQL imajının 17. sürümüdür; imaj bilgisayarınızda yoksa Docker onu indirir.
+- `environment`, kapsayıcıya verilen ortam değişkenleridir. `${POSTGRES_PASSWORD:?.env dosyası eksik}` yazımı, değeri birazdan oluşturacağımız `.env` dosyasından alır; değer yoksa Compose hiçbir şeyi başlatmadan bu mesajla durur. Parolaları dosyanın içine yazmak yerine dışarıdan almak, 29. bölümde konuşacağımız "sırlar koddan ayrı durur" ilkesinin küçük bir uygulamasıdır.
+- `volumes`, veritabanı dosyalarını `postgres_verisi` adlı birime bağlar. Kapsayıcıyı silseniz de kayıtlarınız durur.
+- `healthcheck`, Docker'ın servisin hazır olup olmadığını nasıl anlayacağını tarif eder: Üç saniyede bir `pg_isready` komutunu çalıştırır.
+- `restart: unless-stopped`, kapsayıcı bir hatayla kapanırsa ya da bilgisayar yeniden başlarsa Docker'ın onu yeniden başlatmasını sağlar; siz durdurmadığınız sürece.
+
+Diğer servisler de aynı kalıpla tanımlanmış:
+
+| Servis | Görevi |
+|---|---|
+| `langfuse-web` | Web arayüzü ve izlerin gönderildiği API (<http://localhost:3000>) |
+| `langfuse-worker` | Gelen kayıtları arka planda işleyip veritabanına yazar |
+| `postgres` | Kullanıcılar, projeler, API anahtarları |
+| `clickhouse` | İzler, gözlemler ve puanlar; çok sayıda kaydı hızla sorgulamak için tasarlanmış bir veritabanı |
+| `redis` | Web ile işçi arasındaki iş kuyruğu |
+| `minio` | Ham kayıtların ve dosyaların saklandığı, Amazon S3 uyumlu bir nesne deposu |
+
+Resmî dosyadan farklı olarak, bu dosyada dışarıya açılan iki port da yalnızca sizin bilgisayarınızdan erişilebilir (`127.0.0.1:3000:3000` biçiminde). Docker, özellikle Linux'ta, port açarken işletim sisteminin güvenlik duvarı kurallarını atlayabilir; adresi belirtmezseniz Langfuse aynı ağdaki herkese açılabilir. Ayrıca Langfuse'un anonim kullanım istatistiği göndermesini kapattım (`TELEMETRY_ENABLED: "false"`) ve arayüzden yeni hesap açılmasını engelledim (`AUTH_DISABLE_SIGNUP`). `LANGFUSE_INIT_` ile başlayan değişkenler de ilk açılışta bir kullanıcı, bir proje ve projenin API anahtarlarını oluşturuyor. Böylece kurulumdan sonra arayüzde hesap açmakla uğraşmazsınız.
+
+İkinci dosya, bu parolaları ve anahtarları üreten küçük bir Python programı:
+
+**Dosya:** `kod/bolum20/langfuse/ayarlari_olustur.py`
+
+```python
+"""Langfuse için rastgele parolalar ve anahtarlar üretip .env dosyasına yazar.
+
+docker-compose.yml ile aynı klasörde çalıştırın:
+    uv run python ayarlari_olustur.py
+"""
+import os
+import secrets
+from pathlib import Path
+
+hedef = Path(".env")
+if hedef.exists():
+    raise SystemExit(
+        ".env zaten var; üzerine yazmıyorum. Baştan kurmak için önce Langfuse'u verileriyle "
+        "birlikte silin (docker compose down -v), sonra .env dosyasını silip yeniden çalıştırın."
+    )
+
+ayarlar = {
+    # Langfuse'un kullandığı servislerin parolaları
+    "POSTGRES_PASSWORD": secrets.token_hex(16),
+    "CLICKHOUSE_PASSWORD": secrets.token_hex(16),
+    "REDIS_AUTH": secrets.token_hex(16),
+    "MINIO_ROOT_PASSWORD": secrets.token_hex(16),
+    # Oturumları imzalamak ve hassas verileri şifrelemek için anahtarlar
+    "NEXTAUTH_SECRET": secrets.token_hex(32),
+    "SALT": secrets.token_hex(32),
+    "ENCRYPTION_KEY": secrets.token_hex(32),      # tam 64 onaltılık karakter olmalı
+    # İlk açılışta oluşturulacak kullanıcı ve projenin API anahtarları
+    "LANGFUSE_INIT_USER_EMAIL": "okur@example.com",
+    "LANGFUSE_INIT_USER_PASSWORD": secrets.token_urlsafe(12),
+    "LANGFUSE_INIT_PROJECT_PUBLIC_KEY": "pk-lf-" + secrets.token_hex(16),
+    "LANGFUSE_INIT_PROJECT_SECRET_KEY": "sk-lf-" + secrets.token_hex(16),
+}
+
+satirlar = ["# ayarlari_olustur.py üretti. Parola içerir: paylaşmayın, git'e eklemeyin."]
+satirlar += [f"{ad}={deger}" for ad, deger in ayarlar.items()]
+hedef.write_text("\n".join(satirlar) + "\n", encoding="utf-8")
+hedef.chmod(0o600)          # yalnızca siz okuyabilin (Windows'ta etkisizdir)
+print(".env dosyası oluşturuldu.\n")
+
+print("Langfuse arayüzü: http://localhost:3000")
+print(f"  e-posta: {ayarlar['LANGFUSE_INIT_USER_EMAIL']}")
+print(f"  parola : {ayarlar['LANGFUSE_INIT_USER_PASSWORD']}\n")
+
+ortam = {
+    "LANGFUSE_PUBLIC_KEY": ayarlar["LANGFUSE_INIT_PROJECT_PUBLIC_KEY"],
+    "LANGFUSE_SECRET_KEY": ayarlar["LANGFUSE_INIT_PROJECT_SECRET_KEY"],
+    "LANGFUSE_BASE_URL": "http://localhost:3000",
+}
+print("Örnekleri çalıştıracağınız terminalde şu ortam değişkenlerini tanımlayın:")
+for ad, deger in ortam.items():
+    if os.name == "nt":                         # Windows PowerShell
+        print(f'  $env:{ad} = "{deger}"')
+    else:                                       # macOS ve Linux
+        print(f'  export {ad}="{deger}"')
+```
+
+`secrets`, Python'un standart kütüphanesindeki, tahmin edilmesi pratikte imkânsız rastgele değerler üreten modüldür. 6\. bölümde gördüğümüz `random` modülü oyunlar ve benzetimler için yeterlidir ama parola üretmeye uygun değildir: Ürettiği sayılar, yeterince çıktısını gören biri tarafından tahmin edilebilir. `token_hex(16)`, 16 rastgele baytı 32 onaltılık karaktere; `token_urlsafe(12)` ise harf, rakam, `-` ve `_` karakterlerinden oluşan bir metne çevirir. Program `.env` dosyasını yazdıktan sonra izinlerini yalnızca sizin okuyabileceğiniz şekilde ayarlıyor. `.env` zaten varsa üzerine yazmıyor: Langfuse ilk açılışta veritabanlarını bu parolalarla kurar; dosya değişirse servisler birbirine bağlanamaz. Kitabın deposundaki `.gitignore` dosyası da `.env`'in git'e eklenmesini engelliyor.
+
+Şimdi Langfuse'u başlatalım. Proje klasöründe bir terminal açın:
+
+```bash
+$ cd kod/bolum20/langfuse
+$ uv run python ayarlari_olustur.py
+```
+
+*Çıktı:*
+
+```text
+.env dosyası oluşturuldu.
+
+Langfuse arayüzü: http://localhost:3000
+  e-posta: okur@example.com
+  parola : pesB-KQ0vONPhvys
+
+Örnekleri çalıştıracağınız terminalde şu ortam değişkenlerini tanımlayın:
+  export LANGFUSE_PUBLIC_KEY="pk-lf-f0ee049d8392bf351fb04aafcb0af5ef"
+  export LANGFUSE_SECRET_KEY="sk-lf-a4a9dc7e83b756650dbc2eae5c73f5a1"
+  export LANGFUSE_BASE_URL="http://localhost:3000"
+```
+
+Parola ve anahtarlar rastgele üretildiği için sizinkiler farklı olacak. Bu çıktıyı bir kenara not edin, birazdan iki kısmına da ihtiyacımız olacak. Ardından:
+
+```bash
+$ docker compose up -d --wait
+```
+
+`up`, dosyadaki bütün servisleri oluşturup başlatır. `-d` (detached, "ayrık") kapsayıcıları arka planda çalıştırıp terminali size geri verir; `--wait` ise bütün servisler sağlıklı olana kadar bekler. İlk çalıştırmada Docker toplam 4 GB kadar tutan imajları indirir; bu, bağlantınıza göre birkaç dakika sürebilir. Bu bilgisayarda sonraki başlatmalar yarım dakikadan kısa sürdü. Servislerin durumunu `docker compose ps` ile görebilirsiniz:
+
+```bash
+$ docker compose ps --format "table {{.Service}}\t{{.Status}}"
+SERVICE           STATUS
+clickhouse        Up 7 minutes (healthy)
+langfuse-web      Up 7 minutes (healthy)
+langfuse-worker   Up 7 minutes
+minio             Up 7 minutes (healthy)
+postgres          Up 7 minutes (healthy)
+redis             Up 7 minutes (healthy)
+```
+
+Tarayıcınızda <http://localhost:3000> adresini açıp programın yazdığı e-posta ve parolayla giriş yapın. "Destek uygulaması" adlı boş bir proje sizi bekliyor olacak. Langfuse'un bütün servisleri birlikte bu bilgisayarda yaklaşık 1,5 GB bellek kullandı.
+
+Langfuse'u yönetirken kullanacağınız komutlar şunlar. Hepsini `docker-compose.yml` dosyasının bulunduğu klasörde çalıştırın:
+
+| Komut | Ne yapar? |
+|---|---|
+| `docker compose ps` | Servislerin durumunu gösterir |
+| `docker compose logs -f langfuse-web` | Bir servisin günlüklerini canlı izler (çıkmak için Ctrl+C) |
+| `docker compose stop` / `docker compose start` | Servisleri durdurur / yeniden başlatır |
+| `docker compose down` | Kapsayıcıları siler; birimlerdeki kayıtlar durur, `up` ile kaldığınız yerden devam edersiniz |
+| `docker compose down -v` | Kapsayıcıları birimleriyle birlikte siler: Bütün kayıtlar gider |
+
+### Grafı Langfuse'a bağlamak
+
+Python programlarınızın Langfuse'a bağlanabilmesi için `ayarlari_olustur.py`'nin yazdığı üç ortam değişkenini, örnekleri çalıştıracağınız terminalde tanımlayın. Claude API anahtarında olduğu gibi, anahtarları asla koda yazmıyoruz. Ardından bu bölümün destek grafını Langfuse'a bağlayalım:
+
+**Dosya:** `kod/bolum20/langfuse_izleme.py`
+
+```python
+"""Destek grafının her çalıştırmasını Langfuse'a kaydeder."""
+from langchain_anthropic import ChatAnthropic
+from langfuse import Langfuse
+from langfuse.langchain import CallbackHandler
+from langfuse.span_filter import is_langfuse_span
+
+from destek import graf_olustur
+
+# Bağlantı bilgileri ortam değişkenlerinden okunur:
+# LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_BASE_URL
+langfuse = Langfuse(should_export_span=is_langfuse_span)
+if not langfuse.auth_check():
+    raise SystemExit("Langfuse'a bağlanılamadı: Sunucu çalışıyor mu, anahtarlar doğru mu?")
+
+graf = graf_olustur(ChatAnthropic(model="claude-opus-5-5", max_tokens=16000))
+izleyici = CallbackHandler()
+
+# (müşteri, mesaj, müşteri yanıtı beğendi mi?) None: geri bildirim vermedi
+talepler = [
+    ("musteri-17", "Kartımdan iki kez çekim yapılmış.", True),
+    ("musteri-17", "Uygulama açılışta donuyor.", False),
+    ("musteri-42", "Çalışma saatleriniz nedir?", None),
+]
+
+for musteri, mesaj, begendi in talepler:
+    sonuc = graf.invoke(
+        {"mesaj": mesaj},
+        {
+            "callbacks": [izleyici],
+            "run_name": "destek",                       # izin adı
+            "metadata": {
+                "langfuse_user_id": musteri,
+                "langfuse_session_id": f"sohbet-{musteri}",
+                "langfuse_tags": ["destek-hatti"],
+            },
+        },
+    )
+    iz_kimligi = izleyici.last_trace_id
+    if begendi is not None:
+        langfuse.create_score(
+            trace_id=iz_kimligi, name="begeni", value=1 if begendi else 0, data_type="BOOLEAN"
+        )
+    print(f"{sonuc['kategori']:<7} {langfuse.get_trace_url(trace_id=iz_kimligi)}")
+
+langfuse.flush()          # bekleyen kayıtları program kapanmadan gönder
+```
+
+*Örnek çıktı (dil modelinin yanıtları her çalıştırmada değişir; sizin ekranınızdaki cümleler farklı olacaktır):*
+
+```text
+fatura  http://localhost:3000/project/kitap-projesi/traces/7da0cfe3dc05a92dcd34a536b3ed7103
+teknik  http://localhost:3000/project/kitap-projesi/traces/015abd9762f9632d3a9aa5ce58657702
+genel   http://localhost:3000/project/kitap-projesi/traces/bc69a7fe68f9c32f0d3130acf160f1df
+```
+
+Her satır bir **iz** (trace), yani grafın bir çalıştırmasının baştan sona kaydı. Bağlantılardan birini tarayıcıda açtığınızda o izi göreceksiniz. Önce koda bakalım:
+
+- **`Langfuse(...)`**, bağlantı bilgilerini ortam değişkenlerinden okuyan istemciyi oluşturur. `auth_check()`, sunucuya ulaşılabildiğini ve anahtarların kabul edildiğini en baştan denetler. İzleme kütüphaneleri, izleme bozuldu diye uygulamanızı durdurmamak üzere tasarlanır; bu denetim olmasaydı, yanlış bir anahtarla çalışan program durmadan çalışmaya devam eder, kayıtlar ise en fazla bir uyarı satırıyla kaybolurdu.
+- **`should_export_span=is_langfuse_span`**, Langfuse'a yalnızca kendi kayıtlarını göndermesini söyler. Langfuse kayıtları **OpenTelemetry** (dağıtık izleme için açık bir standart; 29. bölümde yeniden karşılaşacağız) üzerinden toplar ve varsayılan olarak programdaki başka kütüphanelerin ürettiği uyumlu kayıtları da gönderir. Anthropic'in Python kütüphanesi de her API çağrısı için böyle bir kayıt üretiyor. Test ederken bu satır olmadan her model çağrısını Langfuse'ta iki kez gördüm, biri LangChain'den, biri Anthropic kütüphanesinden; token sayıları da iki kat görünüyordu.
+- **`CallbackHandler`**, 20.8'de yazdığımız `ModelGunlugu` gibi bir geri çağırma işleyicisidir; farkı, olayları bir günlüğe değil Langfuse'a yazmasıdır. Grafın kendisi, her düğüm ve her model çağrısı birer **gözlem** (observation) olarak kaydedilir. Gözlemler iç içe geçerek izin ağacını oluşturur.
+- **`run_name`** izin adını belirler. `metadata` içindeki `langfuse_` ile başlayan üç anahtar Langfuse için özel anlam taşır: `langfuse_user_id` izi bir kullanıcıya, `langfuse_session_id` bir **oturuma** (session; aynı sohbetin ardışık mesajları) bağlar, `langfuse_tags` ise izleri arayüzde süzmek için etiketler ekler. Diğer anahtarlar izin ek bilgisi olarak saklanır.
+- **`last_trace_id`**, işleyicinin kaydettiği son izin kimliğidir; `get_trace_url` bu kimlikten arayüz bağlantısını üretir. Bir kullanıcı "dün akşam bana tuhaf bir cevap verdi" dediğinde, iz kimliğini uygulamanızın kendi günlüğüne de yazmış olmak işinizi çok kolaylaştırır.
+- **`create_score`**, bir ize **puan** (score) ekler. Puan bir sayı, evet/hayır (`BOOLEAN`) ya da bir kategori olabilir. Burada müşterinin yanıtı beğenip beğenmediğini kaydediyoruz; gerçek bir uygulamada bu değer, yanıtın altındaki "beğendim / beğenmedim" düğmelerinden gelir. Otomatik değerlendirmelerin sonuçlarını da aynı yöntemle kaydedebilirsiniz (Alıştırma 5).
+- **`flush()`**: Langfuse, uygulamanızı yavaşlatmamak için kayıtları arka planda ve toplu olarak gönderir. Program normal kapanırken bekleyen kayıtları kendisi gönderir; `flush()` ise hemen gönderir. Kayıtları aynı programda hemen okumak istediğinizde ya da programın aniden sonlandırılabileceği ortamlarda bu çağrıyı unutmayın.
+
+### Arayüzde gezinmek
+
+Örnekteki ilk bağlantıyı açtığınızda şuna benzer bir sayfa göreceksiniz:
+
+![Langfuse'ta bir iz. Solda grafın adımlarından oluşan gözlem ağacı, sağda seçili gözlemin girdisi ve çıktısı; üstte süre, token sayısı, kullanıcı, puan ve etiket.](resimler/langfuse-iz.png)
+
+Langfuse arayüzünün sol menüsünde en çok kullanacağınız sayfalar şunlar:
+
+- **Tracing** (İzleme): Bütün izlerin listesi. Sütunlarda izin adı, girdisi, çıktısı, süresi, token sayısı, kullanıcısı ve puanları gibi bilgiler görünür; hangi sütunların görüneceğini kendiniz seçersiniz. Soldaki süzgeçlerle, örneğin yalnızca `musteri-17`'nin izlerini ya da `begeni` puanı 0 olanları listeleyebilirsiniz.
+- Bir ize tıkladığınızda gözlem ağacı açılır: `destek` → `siniflandir` → `ChatAnthropic`, ardından `fatura_yaniti` → `ChatAnthropic`. Bir model çağrısını seçtiğinizde modele giden istemi, gelen cevabı, model adını, token sayılarını ve süreyi görürsünüz. Ağacın üstündeki **Timeline** (zaman çizelgesi) görünümü, hangi adımın ne kadar sürdüğünü yan yana çubuklarla gösterir; yavaş adımı bulmanın en hızlı yolu budur.
+- **Sessions** (Oturumlar): Aynı `langfuse_session_id`'yi taşıyan izleri, bir sohbetin akışı gibi alt alta gösterir.
+- **Users** (Kullanıcılar): Her kullanıcının iz sayısını ve token kullanımını gösterir.
+- **Dashboards** (Panolar): İz sayısı, gecikme, token kullanımı ve maliyet grafikleri.
+
+Maliyet yalnızca Langfuse'un fiyatını bildiği modeller için hesaplanır; bilmediği bir model için proje ayarlarından fiyat tanımlayabilirsiniz. Kitaptaki çıktıları ürettiğim yerel test modelinin fiyatı tanımlı olmadığı için maliyet sütunu boş kaldı.
+
+### Kişisel verileri maskelemek
+
+İzleme kayıtları, kullanıcıların mesajlarını olduğu gibi saklar. Mesajlarda e-posta adresi, telefon numarası ya da kart numarası olabilir; bu verilerin izleme sistemine hiç girmemesi en iyisidir. Langfuse istemcisine bir **maskeleme** (masking) fonksiyonu verdiğinizde, her girdi, çıktı ve ek bilgi Langfuse'a gönderilmeden önce bu fonksiyondan geçer. Bu örnekte Langfuse'a ne gittiğini, kaydı API üzerinden geri okuyarak da doğruluyoruz:
+
+**Dosya:** `kod/bolum20/langfuse_maskeleme.py`
+
+```python
+"""Kişisel verileri Langfuse'a göndermeden önce gizler, sonra kaydı Langfuse'tan geri okur."""
+import json
+import re
+import time
+
+from langchain_anthropic import ChatAnthropic
+from langfuse import Langfuse
+from langfuse.langchain import CallbackHandler
+from langfuse.span_filter import is_langfuse_span
+
+from destek import graf_olustur
+
+DESENLER = [
+    (re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+"), "<e-posta>"),
+    (re.compile(r"(\+90|0)?\s?5\d\d\s?\d{3}\s?\d\d\s?\d\d"), "<telefon>"),
+]
+
+
+def maskele(*, data, **kwargs):
+    """Langfuse'a gidecek her girdi ve çıktıdaki kişisel verileri gizler."""
+    if isinstance(data, str):
+        for desen, yerine in DESENLER:
+            data = desen.sub(yerine, data)
+        return data
+    if isinstance(data, dict):
+        return {anahtar: maskele(data=deger) for anahtar, deger in data.items()}
+    if isinstance(data, list):
+        return [maskele(data=deger) for deger in data]
+    return data
+
+
+langfuse = Langfuse(mask=maskele, should_export_span=is_langfuse_span)
+graf = graf_olustur(ChatAnthropic(model="claude-opus-5-5", max_tokens=16000))
+izleyici = CallbackHandler()
+
+mesaj = "Faturam iki kez kesilmiş. Bana ayse.yilmaz@example.com ya da 0532 123 45 67 üzerinden ulaşın."
+graf.invoke({"mesaj": mesaj}, {"callbacks": [izleyici], "run_name": "destek"})
+langfuse.flush()
+
+
+def gozlemleri_getir(iz_kimligi: str) -> list:
+    """Langfuse kayıtları arka planda işler; gözlem sayısı değişmeyi bırakana kadar bekler."""
+    onceki = -1
+    for _ in range(60):
+        gozlemler = langfuse.api.observations.get_many(
+            trace_id=iz_kimligi, fields="core,basic,io,usage", limit=100
+        ).data
+        if gozlemler and len(gozlemler) == onceki:
+            return gozlemler
+        onceki = len(gozlemler)
+        time.sleep(1)
+    raise TimeoutError("Langfuse kayıtları bir dakikada işlemedi")
+
+
+gozlemler = gozlemleri_getir(izleyici.last_trace_id)
+cocuklari = {}                      # üst gözlem kimliği -> alt gözlemler
+for g in sorted(gozlemler, key=lambda g: g.start_time):
+    cocuklari.setdefault(g.parent_observation_id, []).append(g)
+
+
+def yazdir(gozlem, girinti: str = "") -> None:
+    ek = f"  {gozlem.usage_details['total']} token" if gozlem.usage_details else ""
+    print(f"{girinti}{gozlem.name} ({gozlem.type}){ek}")
+    for alt in cocuklari.get(gozlem.id, []):
+        yazdir(alt, girinti + "    ")
+
+
+kok = cocuklari[None][0]
+yazdir(kok)
+print("\nLangfuse'a giden girdi:", json.loads(kok.input)["mesaj"])
+```
+
+*Örnek çıktı (dil modelinin yanıtları her çalıştırmada değişir; sizin ekranınızdaki cümleler farklı olacaktır):*
+
+```text
+destek (CHAIN)
+    siniflandir (CHAIN)
+        ChatAnthropic (GENERATION)  93 token
+        yonlendir (CHAIN)
+    fatura_yaniti (CHAIN)
+        ChatAnthropic (GENERATION)  123 token
+
+Langfuse'a giden girdi: Faturam iki kez kesilmiş. Bana <e-posta> ya da <telefon> üzerinden ulaşın.
+```
+
+- `maskele`'nin parametre listesindeki tek başına duran `*`, ondan sonraki parametrelerin yalnızca adıyla verilebileceğini söyler: Langfuse fonksiyonu `maskele(data=...)` biçiminde çağırır. `**kwargs` (5. bölüm) ise Langfuse ileride başka argümanlar da gönderirse fonksiyonun bozulmamasını sağlar.
+- Gelen veri bir metin, bir sözlük ya da bir liste olabilir. Fonksiyon, sözlük ve listelerin her elemanı için kendini yeniden çağırıyor. Bir fonksiyonun kendini çağırmasına **özyineleme** (recursion) denir; iç içe geçmiş bir yapıyı, her katmanda aynı işi yaparak dolaşmanın en doğal yoludur. Her çağrı bir katman aşağı indiği ve metinlerde durduğu için sonsuza kadar sürmez.
+- İki düzenli ifade (8. bölüm) e-posta adreslerini ve Türkiye'deki cep telefonu numaralarını buluyor. `re.compile`, bir düzenli ifadeyi tekrar tekrar kullanılmak üzere hazırlar; hazırlanan desenin `sub` metodu, desene uyan her parçayı verilen metinle değiştirir.
+- Çıktının son satırı, Langfuse'a giden girdide kişisel verilerin gizlendiğini gösteriyor. **Model ise gerçek mesajı gördü:** Maskeleme yalnızca izleme kayıtlarını korur, modele gidenleri değil.
+- Düzenli ifadeler her biçimi yakalayamaz ("ayse nokta yilmaz at example nokta com" gibi). Maskelemeyi bir güvenlik ağı olarak görün; asıl önlem, gerekmeyen kişisel veriyi hiç toplamamaktır.
+
+Örneğin ikinci yarısı, izi **Langfuse API'si** ile okuyor. `langfuse.api`, arayüzde gördüğünüz her şeye koddan erişmenizi sağlar. Burada `observations.get_many` ile bir izin bütün gözlemlerini istiyoruz; `fields` parametresi hangi alan gruplarının döneceğini seçer: `core` (kimlik, tür, zaman), `basic` (ad, düzey), `io` (girdi ve çıktı), `usage` (token sayıları).
+
+Kayıtlar sunucuya ulaşır ulaşmaz sorgulanabilir olmaz: Langfuse onları önce bir kuyruğa alır, işçi servisi işleyip veritabanına yazar. Bu bilgisayarda bu süre bir buçuk saniye kadardı. `gozlemleri_getir` bu yüzden, gözlem sayısı art arda iki sorguda aynı kalana kadar saniyede bir soruyor.
+
+Ağaç, grafın yapısını birebir yansıtıyor: Kökte grafın kendisi (`destek`), altında düğümler (`siniflandir`, `fatura_yaniti`), onların altında da model çağrıları. `CHAIN` kod adımları, `GENERATION` ise model çağrıları için kullanılan gözlem türüdür. `yonlendir`'in `siniflandir`'ın altında görünmesi şaşırtabilir: O, koşullu kenarın yönlendirme fonksiyonudur ve LangGraph onu düğüm biter bitmez, düğümün bir parçası olarak çalıştırır.
+
+## 20.10 Değerlendirme
 
 Sahte modellerle grafın mantığını test ettik. Ama asıl soru hâlâ ortada: Gerçek model mesajları **doğru** sınıflandırıyor mu? Bunu ölçmenin yolu, doğru cevabını bildiğiniz örneklerden oluşan bir **veri kümesi** hazırlayıp modeli bu örnekler üzerinde çalıştırmaktır. Buna **değerlendirme** (evaluation, kısaca "eval") denir:
 
@@ -10263,6 +10645,8 @@ Veri kümesine bilerek bir **belirsiz** örnek de koydum: "Ödeme sayfası süre
 
 `gerekce` alanının şemada **ilk sırada** olduğuna dikkat edin. Model, yapılandırılmış çıktıyı alanların sırasıyla üretir; gerekçe önde olunca önce değerlendirmeyi yazar, sonra karar verir. Bu sırayı başta tersine yazmıştım ve test modelim üç ölçüte de "hayır" derken gerekçesinde yanıtı övdü. Sırayı değiştirdikten sonra da bir çalıştırmada aynı çelişki bir kez daha ortaya çıktı. Buradan çıkarılacak ders şu: **Hakem de bir modeldir ve hata yapar.** Hakemi kullanmadan önce, birkaç düzine örnekte onun kararlarını kendi kararlarınızla karşılaştırın; tutarlılığı düşükse ölçütleri netleştirin ya da daha güçlü bir model kullanın.
 
+Langfuse'un veri kümeleri (datasets) ve deneyler (experiments) özellikleri bu döngüyü arayüze taşır: Etiketli örnekleri Langfuse'ta saklar, istemi her değiştirdiğinizde bir deney çalıştırıp sonuçları yan yana karşılaştırırsınız. Değerlendirme sonuçlarını Langfuse'a puan olarak göndermeyi Alıştırma 5'te deneyeceksiniz.
+
 > **Değerlendirmeyi ne zaman çalıştırmalı?** İstemi, modeli ya da grafın yapısını her değiştirdiğinizde. Veri kümenizi zamanla büyütün: Üretimde karşılaştığınız her hatalı örnek, doğru etiketiyle veri kümesine eklenmeyi hak eder. Yazılım testlerinde "bir hatayı düzelttiğinde, onu yakalayan bir test ekle" kuralı neyse, değerlendirmede de budur.
 
 ## Sık yapılan hatalar
@@ -10276,6 +10660,11 @@ Veri kümesine bilerek bir **belirsiz** örnek de koydum: "Ödeme sayfası süre
 | Testler birbirini etkiliyor | Testler arasında ortak bir checkpointer, model ya da `thread_id` paylaşılıyor | Her testte yeni bir sahte model ve checkpointer oluşturun |
 | Hakem model kendi gerekçesiyle çelişen kararlar veriyor | Karar alanları gerekçeden önce üretiliyor; ölçütler belirsiz | Gerekçeyi şemada başa alın, ölçütleri evet/hayır sorularına çevirin, hakemi insan etiketleriyle doğrulayın |
 | Günlükler kütüphane mesajlarıyla doluyor | Kök günlükçünün düzeyi `INFO` | Kök düzeyi `WARNING` yapıp yalnızca kendi günlükçünüzü `INFO`'ya ayarlayın |
+| `docker compose up`: `required variable ... is missing a value: .env dosyası eksik` | `.env` dosyası yok ya da komut başka bir klasörde çalıştırıldı | `ayarlari_olustur.py`'yi ve Compose komutlarını `docker-compose.yml` ile aynı klasörde çalıştırın |
+| `.env` yeniden üretildikten sonra Langfuse açılmıyor | Veritabanları ilk açılıştaki parolalarla kuruldu | Eski `.env`'i geri getirin ya da `docker compose down -v` ile kayıtları silip baştan kurun |
+| `auth_check()` `False` döndürüyor | `LANGFUSE_*` ortam değişkenleri tanımlı değil, başka bir terminalde tanımlandı ya da değerleri yanlış | Değişkenleri örneği çalıştırdığınız terminalde, `ayarlari_olustur.py`'nin yazdığı değerlerle tanımlayın |
+| Langfuse arayüzünde iz görünmüyor | Kayıtlar henüz işlenmedi ya da program kayıtları göndermeden sonlandırıldı | Birkaç saniye bekleyip sayfayı yenileyin; kısa programların sonunda `flush()` çağırın |
+| Her model çağrısı Langfuse'ta iki kez görünüyor, token sayıları iki kat | Anthropic kütüphanesinin kendi OpenTelemetry kayıtları da gönderiliyor | İstemciyi `Langfuse(should_export_span=is_langfuse_span)` ile oluşturun |
 
 ## Özet
 
@@ -10284,7 +10673,10 @@ Veri kümesine bilerek bir **belirsiz** örnek de koydum: "Ödeme sayfası süre
 - Modeli ve checkpointer'ı dışarıdan almak (bağımlılık enjeksiyonu), kodu test edilebilir kılar. `GenericFakeChatModel` önceden belirlenmiş cevaplar verir; küçük bir alt sınıfla gelen istemleri kaydedip araç bağlamayı destekleyebilirsiniz.
 - Grafı katmanlar hâlinde test edin: saf fonksiyonlar, tek düğüm (`graf.nodes[...]`), uçtan uca graf (sonuç, yol, model etkileşimi) ve `update_state(..., as_node=...)` ile grafın bir kısmı.
 - Hata ayıklamada durum geçmişi (`get_state_history`), `print_mode="updates"` ve `stream_mode="debug"` içeride ne olduğunu gösterir.
-- Geri çağırma işleyicileri ve `logging` ile model çağrılarının süresini, token sayısını ve hatalarını kaydedersiniz; `get_usage_metadata_callback` token kullanımını toplar. LangSmith gibi platformlar bunu hazır sunar.
+- Geri çağırma işleyicileri ve `logging` ile model çağrılarının süresini, token sayısını ve hatalarını kaydedersiniz; `get_usage_metadata_callback` token kullanımını toplar. LangSmith ve Langfuse gibi platformlar bunu hazır sunar.
+- Docker, programları ihtiyaç duydukları her şeyle birlikte imajlar hâlinde paketler ve kapsayıcılarda yalıtılmış olarak çalıştırır; kalıcı veriler birimlerde saklanır. Docker Compose, birden fazla kapsayıcıyı bir YAML dosyasında tanımlar ve `docker compose up -d --wait` ile birlikte başlatır.
+- Langfuse, açık kaynaklı bir izleme platformudur. `CallbackHandler`'ı çalıştırma yapılandırmasına eklediğinizde grafın her adımı, iç içe gözlemlerden oluşan bir iz olarak kaydedilir. Kullanıcı, oturum ve etiketleri `langfuse_` ile başlayan `metadata` anahtarlarıyla; geri bildirimleri `create_score` ile eklersiniz.
+- İstemciyi `should_export_span=is_langfuse_span` ile oluşturun ki model çağrıları iki kez sayılmasın; kısa programlarda `flush()` çağırın. `mask` fonksiyonu kişisel verileri Langfuse'a gitmeden gizler, ama modele giden mesajı değiştirmez.
 - Değerlendirme, etiketli bir veri kümesiyle model davranışını ölçer. Serbest metinler için hakem model kullanılabilir, ama hakemin kendisi de doğrulanmalıdır.
 
 ## Alıştırmalar
@@ -10292,9 +10684,10 @@ Veri kümesine bilerek bir **belirsiz** örnek de koydum: "Ödeme sayfası süre
 1. **Eksik testler.** `test_destek.py`'ye iki test ekleyin: (a) Teknik bir mesajda modelin ikinci çağrısına giden istemin "Teknik destek" ifadesini içerdiğini, (b) `graf_olustur`'a checkpointer verildiğinde aynı `thread_id` ile ikinci bir mesaj gönderildiğinde durumun yeni mesajla güncellendiğini doğrulayın.
 2. **Asenkron test.** 12. bölümdeki gibi asenkron bir düğümü olan küçük bir graf yazın ve onu `ainvoke` ile test edin. pytest asenkron testleri doğrudan çalıştıramaz; `pytest-asyncio` eklentisini kurup test fonksiyonunu `async def` ile tanımlayın ve `@pytest.mark.asyncio` ile işaretleyin. Sahte modelin `ainvoke` ile de çalıştığını gözlemleyin.
 3. **Araç kullanım sayacı.** 20.8'deki geri çağırma işleyicisine `on_tool_start` ve `on_tool_end` metotlarını ekleyerek, bir ajan çalıştırmasında hangi aracın kaç kez çağrıldığını sayan bir sınıf yazın. 15. bölümdeki ajanlardan biriyle deneyin.
-4. **İstemi ölçerek geliştirmek.** 20.9'daki veri kümesine kendi örneklerinizden en az altı tane daha ekleyin (özellikle zor olanlardan). Sınıflandırma istemini iyileştirin ve değerlendirmeyi önceki ve sonraki istemle çalıştırıp iki doğruluk oranını karşılaştırın. (İpucu: `graf_olustur`'a istemi de parametre olarak verebilirsiniz.)
+4. **İstemi ölçerek geliştirmek.** 20.10'daki veri kümesine kendi örneklerinizden en az altı tane daha ekleyin (özellikle zor olanlardan). Sınıflandırma istemini iyileştirin ve değerlendirmeyi önceki ve sonraki istemle çalıştırıp iki doğruluk oranını karşılaştırın. (İpucu: `graf_olustur`'a istemi de parametre olarak verebilirsiniz.)
+5. **Değerlendirmeden Langfuse'a.** 20.10'daki sınıflandırma değerlendirmesini, her örneği bir Langfuse izi olarak kaydedecek şekilde yeniden yazın. Her ize, tahminin doğru olup olmadığını gösteren `dogru_siniflandirma` adlı bir `BOOLEAN` puan ekleyin ve puanın `comment` alanına beklenen ve tahmin edilen kategoriyi yazın. Bir çalıştırmanın bütün izlerini aynı oturumda toplayın (ör. `degerlendirme-20261220-153000`). Ardından Langfuse arayüzünde puanı 0 olan izleri süzün.
 
-Çözümler: `kod/cozumler/bolum20.py`
+Çözümler: `kod/cozumler/bolum20/`
 
 
 # Bölüm 21: Dayanıklı Yürütme: Neden Temporal?
@@ -10466,7 +10859,7 @@ Kural basit bir iş bölümüne dönüşür:
 | Yeniden deneme, zaman aşımı | Düğüm düzeyinde, temel düzeyde | Her activity için ayrıntılı politikalar |
 | Uzun beklemeler | `interrupt` ile durur, dışarıdan sürdürülür | Dayanıklı zamanlayıcılar ve mesajlar |
 | Dağıtık çalışma | Tek süreç içinde | Birden fazla makinede çalışan worker'lar |
-| Görünürlük | LangSmith gibi izleme araçları | Web arayüzü, her çalıştırmanın tam geçmişi |
+| Görünürlük | LangSmith, Langfuse gibi izleme araçları | Web arayüzü, her çalıştırmanın tam geçmişi |
 
 Kısacası LangGraph, ajanınızın **ne düşüneceğini ve ne yapacağını** tarif etmek için mükemmel bir araçtır; Temporal ise bu tarifin, ne olursa olsun **sonuna kadar uygulanmasını** garanti eder. Kitabın Dördüncü Kısmı'nda ikisini birleştireceğiz: LangGraph ile kurulmuş bir ajanın her düğümünü Temporal'ın dayanıklılığıyla çalıştıracağız. Ama önce Temporal'ı kendi başına öğrenmemiz gerekiyor.
 
@@ -14932,7 +15325,118 @@ temporal_workflow_endtoend_latency_count      5
 Metriklerin yanında iki gözlem aracı daha var:
 
 - **Dağıtık izleme** (distributed tracing). Bir talebin istemciden workflow'a, oradan activity'lere ve model çağrılarına uzanan yolculuğunu tek bir zaman çizelgesinde gösterir. Temporal için `temporalio.contrib.opentelemetry` modülü, OpenTelemetry standardıyla izleme verisi üreten hazır bir araya girici (interceptor) sunar.
-- **LLM izleme.** Model çağrılarının istemlerini, cevaplarını, token kullanımını ve sürelerini kaydetmek için LangChain ekosisteminin LangSmith hizmeti `LANGSMITH_TRACING=true` ve `LANGSMITH_API_KEY` ortam değişkenleriyle kod değişikliği gerektirmeden açılır. 20. bölümde kendi geri çağırma fonksiyonumuzla yaptığımız kaydın kapsamlı hâlidir. Bu kitapta LangSmith'i test etmedim; kullanacaksanız müşteri verilerinin bir üçüncü tarafa gideceğini hesaba katın.
+- **LLM izleme.** Model çağrılarının istemlerini, cevaplarını, token kullanımını ve sürelerini kaydetmek için 20.9'da Langfuse'u kurduk. LangSmith gibi barındırılan hizmetler de aynı işi görür; onları kullanacaksanız müşteri verilerinin bir üçüncü tarafa gideceğini hesaba katın.
+
+### Temporal workflow'larını Langfuse'ta izlemek
+
+Langfuse'u Temporal'la birlikte kullanırken bir sorunla karşılaşırsınız: Bir workflow'un model çağrıları farklı activity'lerde, farklı denemelerde, hatta farklı worker'larda yapılır. Her `CallbackHandler` kendi izini açarsa, tek bir müşteri talebi Langfuse'ta birbirinden habersiz izlere dağılır. Çözüm, iz kimliğini workflow'dan türetmektir:
+
+**Dosya:** `kod/bolum29/langfuse_temporal.py`
+
+```python
+"""Bir workflow çalıştırmasının bütün model çağrılarını, yeniden denemeler dahil, tek bir Langfuse izinde toplamak."""
+import asyncio
+import time
+from datetime import timedelta
+
+from temporalio import activity, workflow
+from temporalio.client import Client
+from temporalio.common import RetryPolicy, WorkflowIDConflictPolicy
+from temporalio.worker import Worker
+
+with workflow.unsafe.imports_passed_through():
+    from langchain_anthropic import ChatAnthropic
+    from langfuse import Langfuse, get_client, propagate_attributes
+    from langfuse.langchain import CallbackHandler
+    from langfuse.span_filter import is_langfuse_span
+
+
+def iz_kimligi(workflow_id: str, run_id: str) -> str:
+    """Aynı workflow çalıştırması için her yerde aynı Langfuse iz kimliğini üretir."""
+    return Langfuse.create_trace_id(seed=f"{workflow_id}/{run_id}")
+
+
+@activity.defn
+async def yanit_yaz(mesaj: str) -> str:
+    bilgi = activity.info()
+    langfuse = get_client()
+    with (
+        propagate_attributes(trace_name=bilgi.workflow_type, session_id=bilgi.workflow_id),
+        langfuse.start_as_current_observation(
+            trace_context={"trace_id": iz_kimligi(bilgi.workflow_id, bilgi.workflow_run_id)},
+            name=f"yanit_yaz (deneme {bilgi.attempt})",
+            input=mesaj,
+        ) as kayit,
+    ):
+        model = ChatAnthropic(model="claude-opus-5-5", max_tokens=16000, max_retries=0)
+        yanit = await model.ainvoke(
+            f"Müşteriye kısa ve nazik bir yanıt yaz:\n{mesaj}", {"callbacks": [CallbackHandler()]}
+        )
+        if bilgi.attempt == 1:
+            raise RuntimeError("yanıt veritabanına yazılamadı")    # deneme amaçlı: ilk deneme başarısız
+        kayit.update(output=yanit.text)
+    return yanit.text
+
+
+@workflow.defn
+class DestekAkisi:
+    @workflow.run
+    async def run(self, mesaj: str) -> str:
+        return await workflow.execute_activity(
+            yanit_yaz, mesaj, start_to_close_timeout=timedelta(minutes=2),
+            retry_policy=RetryPolicy(initial_interval=timedelta(seconds=1)),
+        )
+
+
+async def main():
+    langfuse = Langfuse(should_export_span=is_langfuse_span)     # activity'ler get_client() ile bunu alır
+    client = await Client.connect("localhost:7233")
+    async with Worker(client, task_queue="langfuse", workflows=[DestekAkisi], activities=[yanit_yaz]):
+        tutamac = await client.start_workflow(
+            DestekAkisi.run, "Siparişim üç gündür kargoya verilmedi.", id="destek-1001",
+            task_queue="langfuse", id_conflict_policy=WorkflowIDConflictPolicy.TERMINATE_EXISTING,
+        )
+        await tutamac.result()
+    langfuse.flush()
+
+    # Workflow kimliğini bilen herkes, Langfuse'taki izi bulabilir
+    iz = iz_kimligi(tutamac.id, tutamac.result_run_id)
+    print("Langfuse izi:", langfuse.get_trace_url(trace_id=iz))
+
+    for _ in range(60):                      # kayıtların işlenmesini bekle (20.9)
+        gozlemler = langfuse.api.observations.get_many(trace_id=iz, fields="core,basic,usage").data
+        if len(gozlemler) == 4:
+            break
+        time.sleep(1)
+    for g in sorted(gozlemler, key=lambda g: g.start_time):
+        if g.type == "GENERATION":
+            print(f"    model çağrısı: {g.usage_details['total']} token")
+        else:
+            print(f"{g.name}: {g.level}" + (f" ({g.status_message})" if g.status_message else ""))
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+*Örnek çıktı (dil modelinin yanıtları her çalıştırmada değişir; sizin ekranınızdaki cümleler farklı olacaktır):*
+
+```text
+Langfuse izi: http://localhost:3000/project/kitap-projesi/traces/75676ee7be5df51ff5d4d14017828c54
+yanit_yaz (deneme 1): ERROR (RuntimeError: yanıt veritabanına yazılamadı)
+    model çağrısı: 93 token
+yanit_yaz (deneme 2): DEFAULT
+    model çağrısı: 99 token
+```
+
+- `Langfuse.create_trace_id(seed=...)`, aynı **tohum** (seed) metninden her zaman aynı iz kimliğini üretir. Tohum olarak workflow kimliğini ve çalıştırma kimliğini (run ID) kullanıyoruz. Böylece aynı workflow çalıştırmasının bütün activity'leri, hangi worker'da ve kaçıncı denemede çalışırlarsa çalışsınlar, aynı ize yazar. Aynı workflow kimliğiyle daha sonra yeniden başlatılan bir iş ise yeni bir çalıştırma kimliği alacağı için ayrı bir ize düşer.
+- `start_as_current_observation`, activity'nin işini bir gözlemin içine alır. `trace_context` bu gözlemi hesapladığımız ize bağlar; içinde oluşturulan `CallbackHandler`'ın gözlemleri de kendiliğinden onun altına yerleşir. Activity bir istisna fırlattığında gözlem `ERROR` düzeyiyle ve hata mesajıyla kaydedildi. İki bağlam yöneticisini (9. bölüm) böyle, parantez içinde tek bir `with` ile yazabilirsiniz; soldaki önce açılır, bloğun sonunda ikisi de kapanır.
+- `propagate_attributes`, bu bağlamda oluşturulan bütün gözlemlere iz adı ve oturum gibi özellikleri verir. 20.9'da aynı işi `metadata` anahtarlarıyla yapmıştık; o anahtarlar yalnızca LangChain çağrılarında işe yarar, `propagate_attributes` ise her kodda.
+- `activity.info()` (22. bölüm), activity'nin hangi workflow için ve kaçıncı denemede çalıştığını söyler. İlk denemeyi bilerek başarısız kıldık.
+- Langfuse istemcisi `main` içinde oluşturuluyor; activity'ler aynı istemciye `get_client()` ile ulaşıyor. Langfuse ve LangChain modüllerini `imports_passed_through` bloğunda içe aktarmamızın nedeni, kum havuzunun (22. bölüm) onları yeniden yüklemeye çalışmaması.
+- `main`, izi aramak zorunda kalmadan bağlantısını hesaplayabiliyor: Workflow kimliğini ve çalıştırma kimliğini bilen herkes, örneğin Temporal arayüzünde bir workflow'a bakan bir mühendis, aynı fonksiyonla Langfuse'taki ize ulaşır.
+
+Çıktı önemli bir şey daha söylüyor: **İlk denemedeki model çağrısı da ödendi.** 29.7'de göreceğimiz gibi Temporal, tamamlanmış activity'leri yeniden çalıştırmaz. Ama bu örnekte model çağrısı ile ardından gelen kaydetme işi aynı activity'deydi; activity bir bütün olarak yeniden denendiği için model de ikinci kez çağrıldı. Pahalı model çağrısını kendi activity'sine ayırırsanız, sonraki adımın hatası onu tekrarlatmaz. Langfuse'taki iz, böyle israfları görmenin en kolay yoludur.
 
 ## 29.6 Dil modeli tarafı: Güvenilirlik
 
@@ -15129,7 +15633,7 @@ Kontrol noktası sayısı: 6
 - İkinci `with` bloğu, programın kapanıp başka bir sunucuda yeniden açılmasını temsil ediyor. Graf, ilk oturumdaki notu veritabanından hatırladı.
 - Asenkron uygulamalar için aynı paketteki `AsyncPostgresSaver`, çok sayıda eşzamanlı istek için de bir **bağlantı havuzu** (connection pool: hazır tutulan ve tekrar tekrar kullanılan veritabanı bağlantıları) kullanılır.
 
-Bu örneği test ederken PostgreSQL'i bir Docker kapsayıcısında çalıştırdım: `docker run -d --name kitap-postgres -e POSTGRES_PASSWORD=kitap -e POSTGRES_DB=langgraph -p 127.0.0.1:5439:5432 postgres:17-alpine`. Siz de aynı komutla deneyebilirsiniz.
+Bu örneği test ederken PostgreSQL'i bir Docker kapsayıcısında (20.9) çalıştırdım: `docker run -d --name kitap-postgres -e POSTGRES_PASSWORD=kitap -e POSTGRES_DB=langgraph -p 127.0.0.1:5439:5432 postgres:17-alpine`. Siz de aynı komutla deneyebilirsiniz.
 
 Temporal ile çalışan graflarda ise, 27. bölümde gördüğümüz gibi, kalıcı bir checkpointer'a gerek yoktur: Dayanıklılığı olay geçmişi sağlar ve eklenti yalnızca `InMemorySaver`'ı kabul eder. Aynı uygulamada iki yaklaşımı birlikte kullanmak mümkündür: Kısa sohbetler için PostgreSQL checkpointer'lı bir graf, uzun ve kritik süreçler için Temporal workflow'ları.
 
@@ -15148,7 +15652,7 @@ Temporal ile çalışan graflarda ise, 27. bölümde gördüğümüz gibi, kalı
 | **Belirlenimcilik** | Workflow kodunda ve workflow'da çalışan graf düğümlerinde saat, rastgelelik, ağ ya da dosya erişimi yok mu? |
 | **Sürümleme** | Açık workflow'lar varken kod değişikliği nasıl dağıtılacak? Yeniden oynatma testleri sürekli entegrasyonda mı? |
 | **Ölçek** | Worker sayısı ve eşzamanlılık sınırları, model sağlayıcısının hız sınırlarıyla uyumlu mu? |
-| **Gözlem** | Metrikler toplanıyor mu? Başarısızlık oranı ve gecikme için alarmlar var mı? Bir talebin yolu baştan sona izlenebiliyor mu? |
+| **Gözlem** | Metrikler toplanıyor mu? Başarısızlık oranı ve gecikme için alarmlar var mı? Bir talebin yolu baştan sona izlenebiliyor mu? Model çağrıları bir izleme platformunda (ör. Langfuse) görünüyor, kişisel veriler maskeleniyor mu? |
 | **Model** | Yedek model açık mı? `stop_reason` denetleniyor mu? Model çıktıları doğrulanıyor mu? Kararlar kodda mı? |
 | **Maliyet** | Talep başına maliyet ölçüldü mü? Bütçe alarmı var mı? Adım ve döngü sınırları konuldu mu? |
 | **Kalite** | Modelin doğruluğu etiketli örneklerle düzenli olarak ölçülüyor mu? Model ya da istem değişikliklerinden önce değerlendirme çalıştırılıyor mu? |
@@ -15160,7 +15664,7 @@ Temporal ile çalışan graflarda ise, 27. bölümde gördüğümüz gibi, kalı
 - Bağlantı ayarlarını `ClientConfig.load_client_connect_config()` ile ortam değişkenlerinden ya da yapılandırma dosyasından okuyun. Sırları bir sır yöneticisinde tutun; kodda, günlüklerde ve workflow girdilerinde asla bulundurmayın.
 - Bir `PayloadCodec`, verileri sunucuya gitmeden şifreler; sunucu yalnızca şifreli bayt görür. Anahtarları kimlikleriyle saklayın ki döndürülebilsinler. Web arayüzü için bir kodek sunucusu kurun; saklama süresini bilinçli seçin.
 - Worker'lar durumsuzdur; ölçeklemek için daha fazla worker başlatırsınız. Eşzamanlılık sınırları, düzgün kapatma ve sürümleme, üretimdeki worker'ların üç temel ayarıdır.
-- Worker metriklerini `Runtime(telemetry=TelemetryConfig(metrics=PrometheusConfig(...)))` ile Prometheus'a açın; dağıtık izleme için OpenTelemetry, LLM çağrıları için LangSmith gibi araçlar kullanılabilir.
+- Worker metriklerini `Runtime(telemetry=TelemetryConfig(metrics=PrometheusConfig(...)))` ile Prometheus'a açın; dağıtık izleme için OpenTelemetry, LLM çağrıları için Langfuse ya da LangSmith gibi araçlar kullanılabilir. Langfuse'ta iz kimliğini workflow ve çalıştırma kimliğinden türetirseniz, bir workflow'un bütün activity'leri ve denemeleri tek bir izde toplanır.
 - Model nesnelerini bilinçli ayarlarla tek bir fabrikada oluşturun: istek zaman aşımı, kapalı istemci yeniden denemeleri, yedek model ve `stop_reason` denetimi.
 - Maliyeti önce ölçün. Kuralların yettiği yerde model kullanmamak, Temporal sayesinde çöken işleri yeniden ödememek, önbellek, toplu işleme ve ölçerek seçilmiş daha küçük modeller başlıca tasarruf yollarıdır.
 - Temporal kullanmayan LangGraph uygulamalarında üretim hafızası için PostgreSQL checkpointer'ı kullanılır.
@@ -15207,6 +15711,7 @@ Kitapta geçen başlıca terimler, İngilizce karşılıkları ve ilk anlatıld�
 | Belirlenimci | deterministic | Aynı girdiyle her seferinde aynı sonucu üreten | 10, 22 |
 | Belirlenimsizlik hatası | nondeterminism error | Yeniden oynatılan workflow kodunun, kayıtlı olay geçmişiyle çeliştiğinde alınan hata | 25 |
 | Betik | script | Bir dosyaya yazılmış ve baştan sona çalıştırılan program | 1 |
+| Birim | volume | Docker'da kapsayıcı silinse de kalan verilerin saklandığı alan | 20 |
 | Checkpointer | checkpointer | LangGraph'ta grafın durumunu her adımdan sonra kaydeden bileşen | 16 |
 | Continue-as-new | continue-as-new | Bir workflow'un olay geçmişini sıfırlamak için kendini yeni bir çalıştırma olarak yeniden başlatması | 25 |
 | Çalışma bağlamı | runtime context | LangGraph'ta bir çalıştırma boyunca düğümlere verilen, durumun parçası olmayan bilgiler | 16 |
@@ -15221,6 +15726,8 @@ Kitapta geçen başlıca terimler, İngilizce karşılıkları ve ilk anlatıld�
 | Demet | tuple | Değiştirilemez, sıralı eleman topluluğu | 4 |
 | Devretme | handoff | Çoklu ajan sistemlerinde kontrolün bir ajandan diğerine geçmesi | 19 |
 | Dil modeli (büyük) | large language model, LLM | Metnin devamını token token üreten büyük sinir ağı | 11 |
+| Docker | Docker | Programları imajlar hâlinde paketleyip kapsayıcılarda çalıştıran araç | 20 |
+| Docker Compose | Docker Compose | Birden fazla kapsayıcıyı bir YAML dosyasında tanımlayıp birlikte çalıştıran araç | 20 |
 | Durum | state | LangGraph'ta düğümler arasında taşınan ve güncellenen ortak veri | 12 |
 | Düğüm | node | LangGraph'ta durumu alıp güncelleme döndüren adım (fonksiyon) | 12 |
 | Eşgüdümlü | idempotent | Birden fazla kez çalıştırıldığında bir kez çalıştırılmış gibi sonuç veren | 22 |
@@ -15236,12 +15743,14 @@ Kitapta geçen başlıca terimler, İngilizce karşılıkları ve ilk anlatıld�
 | Girinti | indentation | Python'da kod bloklarını belirleyen satır başı boşlukları | 3 |
 | Görev kuyruğu | task queue | Temporal'da işlerin worker'lara dağıtıldığı adlandırılmış kuyruk | 21 |
 | Görünürlük | visibility | Temporal'da workflow'ları sorgularla listeleme ve arama özelliği | 28 |
+| Gözlem | observation | Bir izin içindeki tek bir adımın (düğüm, model çağrısı) kaydı | 20 |
 | Gözlemlenebilirlik | observability | Çalışan bir sistemin içinde ne olduğunu günlükler, metrikler ve izlerle görebilme | 20 |
 | Graf | graph | LangGraph'ta düğümler ve kenarlardan oluşan iş akışı tarifi | 12 |
 | Güncelleme | update | Temporal'da çalışan workflow'a gönderilen, doğrulanabilen ve sonuç döndüren mesaj | 24 |
 | Günlük | log | Bir programın çalışırken yazdığı kayıtlar | 20 |
 | Hakem model | LLM-as-a-judge | Başka bir modelin çıktısını puanlamak için kullanılan model | 20 |
 | Halüsinasyon | hallucination | Dil modelinin gerçek olmayan bilgiyi kendinden emin biçimde üretmesi | 11 |
+| İmaj | image | Bir programın çalışması için gereken her şeyin Docker için paketlenmiş hâli | 20 |
 | İnsan döngüde | human-in-the-loop | Bir sürecin belirli adımlarında insan onayı ya da girdisi beklenmesi | 17 |
 | İptal | cancellation | Çalışan bir işin durmasının istenmesi; işe temizlik yapma fırsatı verir | 10, 24 |
 | İstem | prompt | Dil modeline verilen metin; terminalde komut beklendiğini gösteren işaret | 1, 11 |
@@ -15249,11 +15758,14 @@ Kitapta geçen başlıca terimler, İngilizce karşılıkları ve ilk anlatıld�
 | İstem önbelleği | prompt caching | Tekrarlanan istem kısımlarının daha ucuza okunmasını sağlayan özellik | 29 |
 | İstisna | exception | Programın normal akışını kesen hata nesnesi | 6 |
 | İş akışı | workflow | Adımları önceden tanımlanmış süreç; Temporal'da dayanıklı biçimde yürütülen kod | 11, 21 |
+| İz | trace | Bir çalıştırmanın baştan sona, adım adım kaydı | 20, 29 |
+| İzleme | tracing | Bir uygulamanın çalıştırmalarını adım adım kaydedip inceleme | 20 |
 | Kalıcı hata | permanent error | Yeniden denemekle düzelmeyecek hata (geçersiz kart, yetkisiz erişim) | 23 |
 | Kalıtım | inheritance | Bir sınıfın başka bir sınıfın nitelik ve metotlarını devralması | 7 |
 | Kalp atışı | heartbeat | Uzun süren bir activity'nin hâlâ çalıştığını ve ilerlemesini sunucuya bildirmesi | 23 |
 | Kapanış | closure | İç fonksiyonun, tanımlandığı dış fonksiyonun değişkenlerini hatırlaması | 9 |
 | Kapsam | scope | Bir adın programın hangi bölümünde geçerli olduğu | 5 |
+| Kapsayıcı | container | Bir imajın, sistemin geri kalanından yalıtılmış olarak çalışan kopyası | 20 |
 | Kenar | edge | LangGraph'ta düğümler arasındaki geçiş | 12 |
 | Kesinti | interrupt | LangGraph'ta grafı durdurup dışarıdan bir değer beklemek | 17 |
 | Kimlik bilgisi | credential | Bir servise kim olduğunuzu kanıtlayan bilgi (oturum, API anahtarı) | 11 |
@@ -15263,6 +15775,7 @@ Kitapta geçen başlıca terimler, İngilizce karşılıkları ve ilk anlatıld�
 | Kum havuzu | sandbox | Temporal'ın workflow kodunu belirlenimsiz çağrılara karşı denetlediği yalıtılmış ortam | 21, 22 |
 | Küme | set | Tekrarsız, sırasız eleman topluluğu | 4 |
 | Liste | list | Değiştirilebilir, sıralı eleman topluluğu | 4 |
+| Maskeleme | masking | Kişisel verileri bir kayda yazılmadan önce gizlemek | 20 |
 | Metot | method | Bir nesneye ait fonksiyon | 2, 7 |
 | Modül | module | İçe aktarılabilen bir Python dosyası | 6 |
 | Nesne | object | Verisi (nitelikleri) ve davranışı (metotları) olan değer | 7 |
@@ -15270,10 +15783,13 @@ Kitapta geçen başlıca terimler, İngilizce karşılıkları ve ilk anlatıld�
 | Nonce | nonce | Şifrelemede bir kez kullanılan rastgele sayı | 29 |
 | Olay döngüsü | event loop | Eşzamansız görevleri sırayla ilerleten mekanizma | 10 |
 | Olay geçmişi | event history | Temporal'ın bir workflow çalıştırmasında olan her şeyi sırayla kaydettiği liste | 21 |
+| Oturum | session | İzleme platformlarında aynı sohbete ait izlerin grubu | 20 |
+| Özyineleme | recursion | Bir fonksiyonun kendini çağırması | 20 |
 | Paket | package | Kurulabilen, yeniden kullanılabilir kod topluluğu | 1, 6 |
 | Paralellik | parallelism | Birden fazla işin aynı anda, farklı işlemcilerde çalışması | 10 |
 | Parametre | parameter | Fonksiyon tanımında girdiye verilen ad | 5 |
 | Payload codec (veri kodeği) | payload codec | Temporal verilerini sunucuya gitmeden dönüştüren (ör. şifreleyen) bileşen | 29 |
+| Puan | score | Bir ize eklenen değerlendirme ya da geri bildirim değeri | 20 |
 | Reducer (indirgeyici) | reducer | Bir durum alanına gelen güncellemenin mevcut değerle nasıl birleştirileceğini belirleyen fonksiyon | 13 |
 | Saf fonksiyon | pure function | Yan etkisi olmayan ve aynı girdiyle hep aynı sonucu veren fonksiyon | 5 |
 | Saga | saga | Adımlardan biri başarısız olursa öncekileri telafi edici işlemlerle geri alan desen | 25 |
@@ -15291,12 +15807,14 @@ Kitapta geçen başlıca terimler, İngilizce karşılıkları ve ilk anlatıld�
 | Telafi edici işlem | compensating action | Önceki bir adımın etkisini geri alan işlem (iptal, iade) | 25 |
 | Thread | thread | LangGraph'ta aynı konuşmaya ya da sürece ait kontrol noktaları dizisi; Python'da iş parçacığı | 10, 16 |
 | Tip ipucu | type hint | Bir değişkenin ya da parametrenin beklenen tipini belirten not | 7, 8 |
+| Tohum | seed | Aynı sonucu yeniden üretmek için bir üretece verilen başlangıç değeri | 29 |
 | Token | token | Dil modelinin metni işlediği küçük parça (kelime ya da kelime parçası) | 11 |
 | Tutamaç | handle | Temporal'da başlatılmış bir workflow'la konuşmaya yarayan nesne | 22 |
 | Üreteç | generator | `yield` ile değerleri birer birer üreten fonksiyon | 9 |
 | Veri dönüştürücü | data converter | Temporal'da değerleri sunucuya gönderilecek biçime çeviren ve geri çeviren bileşen | 22 |
 | Worker | worker | Görev kuyruğundan iş alıp workflow ve activity kodunu çalıştıran süreç | 21 |
 | Workflow görevi | workflow task | Workflow kodunun bir sonraki karara kadar ilerletilmesi işi | 21 |
+| YAML | YAML | Girintiyle iç içe yapı kuran, insanların kolayca okuduğu yapılandırma biçimi | 20 |
 | Yan etki | side effect | Bir fonksiyonun sonuç döndürmek dışında dünyada yaptığı değişiklik | 5 |
 | Yapısal çıktı | structured output | Dil modelinden belirli bir şemaya uyan veri almak | 11 |
 | Yedek model | fallback | Model bir isteği reddettiğinde isteği yanıtlayan başka bir model | 11, 29 |
@@ -15424,7 +15942,23 @@ Belirli hatalara geçmeden önce, hemen her sorunda işe yarayan bir yöntem:
 | Zamanlayıcılı test gerçek zamanda bekliyor | `start_local()` kullanılıyor | `WorkflowEnvironment.start_time_skipping()`; gerekirse `ortam.sleep(...)` | 26 |
 | Sahte activity çağrılmıyor | Farklı adla kaydedilmiş | `@activity.defn(name="gercek_ad")` | 26 |
 
-## B.8 Kitabın örnekleri sizde farklı çıktı veriyorsa
+## B.8 İzleme: Langfuse ve Docker
+
+| Belirti | Neden | Çözüm | Bölüm |
+|---|---|---|---|
+| `docker: command not found` ya da `docker compose` tanınmıyor | Docker ya da Compose eklentisi kurulu değil | Docker Desktop'ı (Windows, macOS) ya da Docker Engine ve Compose eklentisini (Linux) kurun | 20 |
+| `Cannot connect to the Docker daemon` | Docker çalışmıyor | Docker Desktop'ı açın; Linux'ta `sudo systemctl start docker` | 20 |
+| `permission denied ... docker.sock` (Linux) | Kullanıcınız `docker` grubunda değil | `sudo usermod -aG docker $USER`, ardından oturumu kapatıp açın | 20 |
+| `required variable ... is missing a value: .env dosyası eksik` | `.env` yok ya da komut başka klasörde çalıştırıldı | `ayarlari_olustur.py`'yi ve Compose komutlarını `docker-compose.yml` ile aynı klasörde çalıştırın | 20 |
+| `port is already allocated` ya da `address already in use` | 3000 ya da 9090 numaralı portu başka bir program kullanıyor | O programı kapatın ya da `ports` satırındaki ilk numarayı değiştirin (`127.0.0.1:3001:3000`); 3000'i değiştirirseniz `NEXTAUTH_URL`'yi ve `LANGFUSE_BASE_URL`'yi de güncelleyin | 20 |
+| `docker compose up --wait` bir servis sağlıksız diye duruyor | Servis başlarken hata verdi (çoğunlukla parola uyuşmazlığı ya da yetersiz bellek) | `docker compose logs <servis>` ile nedenini okuyun; `.env` değiştiyse eskisini geri getirin ya da `docker compose down -v` ile baştan kurun | 20 |
+| Arayüze giriş yapılamıyor | Yanlış parola ya da hesap ilk açılıştan sonra değişmiş | Parola `.env` dosyasında, `LANGFUSE_INIT_USER_PASSWORD` satırında | 20 |
+| `auth_check()` `False` döndürüyor | `LANGFUSE_*` ortam değişkenleri o terminalde tanımlı değil ya da yanlış | `ayarlari_olustur.py`'nin yazdığı üç değişkeni örneği çalıştırdığınız terminalde tanımlayın | 20 |
+| İz arayüzde görünmüyor | Kayıtlar henüz işlenmedi ya da program `flush()` çağırmadan sonlandırıldı | Birkaç saniye bekleyip yenileyin; kısa programların sonunda `flush()` | 20 |
+| Her model çağrısı iki kez görünüyor | Anthropic kütüphanesinin kendi OpenTelemetry kayıtları da gönderiliyor | `Langfuse(should_export_span=is_langfuse_span)` | 20 |
+| Bir workflow'un denemeleri ayrı izlere dağılıyor | Her activity kendi izini açıyor | İz kimliğini `Langfuse.create_trace_id(seed=...)` ile workflow ve çalıştırma kimliğinden türetin | 29 |
+
+## B.9 Kitabın örnekleri sizde farklı çıktı veriyorsa
 
 - **Dil modeli çıktıları her çalıştırmada değişir.** Kitaptaki model cevapları, Önsöz'de anlattığım gibi, test için kullandığım yerel bir modelden geldi. Sizin Claude ile alacağınız cümleler farklı olacaktır; akış ve yapı aynıdır.
 - **Süreler ve kimlikler farklıdır.** Çalışma süreleri, rastgele kimlikler, şifreli baytlar ve tarihler her çalıştırmada değişir.
@@ -15477,6 +16011,10 @@ Bu kitap bir başlangıç noktası. Öğrenmeye devam etmek için en güvenilir 
 
 - **Prometheus**: <https://prometheus.io/docs/introduction/overview/>. Metrik toplama ve alarmlar.
 - **OpenTelemetry**: <https://opentelemetry.io/docs/>. Dağıtık izleme standardı.
+- **Langfuse belgeleri**: <https://langfuse.com/docs>. İzleme, puanlar, veri kümeleri ve deneyler, istem yönetimi (20. ve 29. bölüm).
+- **Langfuse'u kendi sunucunuza kurmak**: <https://langfuse.com/self-hosting>. Docker Compose, Kubernetes ve bulut kurulumları; üretim için gereken ayarlar. Kitaptaki Compose dosyası yerel deneme içindir; üretimde bu rehberi izleyin.
+- **Langfuse kaynak kodu**: <https://github.com/langfuse/langfuse>. Resmî `docker-compose.yml` ve sürüm notları.
+- **Docker belgeleri**: <https://docs.docker.com/get-started/>. İmajlar, kapsayıcılar, birimler; Compose dosyasının bütün seçenekleri için <https://docs.docker.com/compose/>.
 
 ## Bundan sonra ne yapmalı?
 

@@ -1,0 +1,10 @@
+.env dosyası oluşturuldu.
+
+Langfuse arayüzü: http://localhost:3000
+  e-posta: okur@example.com
+  parola : pesB-KQ0vONPhvys
+
+Örnekleri çalıştıracağınız terminalde şu ortam değişkenlerini tanımlayın:
+  export LANGFUSE_PUBLIC_KEY="pk-lf-f0ee049d8392bf351fb04aafcb0af5ef"
+  export LANGFUSE_SECRET_KEY="sk-lf-a4a9dc7e83b756650dbc2eae5c73f5a1"
+  export LANGFUSE_BASE_URL="http://localhost:3000"

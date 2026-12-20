@@ -106,7 +106,7 @@ KISIMLAR = [
           "Sıfırdan Python; LangGraph ve Temporal'ın ihtiyaç duyduğu ileri konular dahil.",
           "kisim-1.svg", 1, 10),
     Kisim("langgraph", "II", "LangGraph", "Bölüm 11–20",
-          "Grafik tabanlı yapay zekâ ajanları kurmak, test etmek.",
+          "Grafik tabanlı yapay zekâ ajanları kurmak, test etmek, izlemek.",
           "kisim-2.svg", 11, 20),
     Kisim("temporal", "III", "Temporal", "Bölüm 21–26",
           "Dayanıklı iş akışları yazmak, test etmek.",
@@ -278,6 +278,18 @@ def markdown_html(metin: str) -> str:
     return md.convert(metin)
 
 
+RESIM = re.compile(r'<p><img alt="([^"]*)" src="resimler/([^"]+)" ?/?></p>')
+
+
+def resimleri_isaretle(govde: str) -> str:
+    """Tek başına duran görselleri altyazılı şekillere çevirir; yolu kitap/resimler'e bağlar."""
+    def degis(m: re.Match) -> str:
+        alt, ad = m.groups()
+        return (f'<figure class="resim"><img src="{(KITAP / "resimler" / ad).as_posix()}" alt="{alt}" />'
+                f"<figcaption>{alt}</figcaption></figure>")
+    return RESIM.sub(degis, govde)
+
+
 def yer_tutuculari_doldur(govde: str, bloklar: list[KodBlogu], cizici) -> str:
     def degis(m: re.Match) -> str:
         return cizici(bloklar[int(m.group(1))])
@@ -313,6 +325,7 @@ def basliklari_kaydir(govde: str, kac: int) -> str:
 def bolum_govdesi(b: Bolum, cizici, onek: str) -> str:
     metin, bloklar = bloklari_ayikla(acili_ayraclari_kacir(b.govde))
     govde = markdown_html(metin)
+    govde = resimleri_isaretle(govde)
     govde = kutulari_isaretle(govde)
     govde = kimlikleri_onekle(govde, onek)
     return yer_tutuculari_doldur(govde, bloklar, cizici)
@@ -603,6 +616,14 @@ def site_markdown(metin: str) -> str:
             else:
                 cikis.extend("> " + satir for satir in blok)
             continue
+        if m := re.match(r"^!\[([^\]]*)\]\(resimler/([^)]+)\)\s*$", s):
+            # Altyazılı görsel; bölüm sayfaları bir alt klasörde olduğu için yol ../resimler
+            cikis += ['<figure class="resim" markdown="span">',
+                      f"![{m.group(1)}](../resimler/{m.group(2)})"
+                      f"<figcaption>{html.escape(m.group(1))}</figcaption>",
+                      "</figure>"]
+            i += 1
+            continue
         cikis.append(s)
         i += 1
     return "\n".join(cikis) + "\n"
@@ -752,6 +773,8 @@ def site_uret(onsoz: Bolum, kisimlar: list[Kisim]) -> Path:
                "kapak-cizim.svg"] + [k.gorsel for k in KISIMLAR]:
         shutil.copy2(VARLIK / ad, belgeler / "varlik" / ad)
     shutil.copy2(STIL / "site.css", belgeler / "stil" / "site.css")
+    if (KITAP / "resimler").exists():
+        shutil.copytree(KITAP / "resimler", belgeler / "resimler")
 
     indirmeler = []
     for uzanti, ad in (("pdf", "PDF"), ("epub", "EPUB")):

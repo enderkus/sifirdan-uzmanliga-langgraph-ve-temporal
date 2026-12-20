@@ -14,8 +14,10 @@ işaretleri çıkarılır; bunlar yalnızca test ve derleme araçları içindir.
 
 from __future__ import annotations
 
+import base64
 import html
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -125,6 +127,20 @@ def baslik_bul(metin: str) -> str:
     return "(başlıksız)"
 
 
+RESIM = re.compile(r'<p><img alt="([^"]*)" src="resimler/([^"]+)" ?/?></p>')
+
+
+def resimleri_gom(govde: str) -> str:
+    """Tek başına duran görselleri, tek dosyalık HTML'e gömülü altyazılı şekillere çevirir."""
+    def degis(m: re.Match) -> str:
+        alt, ad = m.groups()
+        veri = base64.b64encode((KAYNAK / "resimler" / ad).read_bytes()).decode()
+        tur = "jpeg" if ad.lower().endswith((".jpg", ".jpeg")) else Path(ad).suffix[1:].lower()
+        return (f'<figure class="resim"><img src="data:image/{tur};base64,{veri}" alt="{alt}">'
+                f"<figcaption>{alt}</figcaption></figure>")
+    return RESIM.sub(degis, govde)
+
+
 def html_uret(bolumler: list[tuple[str, str, str]]) -> str:
     import markdown
 
@@ -140,7 +156,7 @@ def html_uret(bolumler: list[tuple[str, str, str]]) -> str:
         md.reset()
         kimlik = Path(ad).stem
         icindekiler.append(f'<li><a href="#{kimlik}">{html.escape(baslik)}</a></li>')
-        icerik = md.convert(metin)
+        icerik = resimleri_gom(md.convert(metin))
         govde.append(f'<section id="{kimlik}">\n{icerik}\n</section>')
     from pygments.formatters import HtmlFormatter
 
@@ -179,6 +195,9 @@ table {{ border-collapse: collapse; width: 100%; font-family: system-ui, sans-se
 th, td {{ border: 1px solid var(--cizgi); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }}
 nav.icindekiler ol {{ font-family: system-ui, sans-serif; }}
 .kapak {{ text-align: center; margin: 4rem 0; }}
+figure.resim {{ margin: 1.75rem 0; }}
+figure.resim img {{ display: block; width: 100%; height: auto; border: 1px solid var(--cizgi); border-radius: 6px; }}
+figure.resim figcaption {{ margin-top: 0.5rem; font: italic 0.9rem/1.5 system-ui, sans-serif; color: var(--ikincil); }}
 .kapak h1 {{ border: none; font-size: 2.6rem; }}
 {css_kod}
 @media (prefers-color-scheme: dark) {{ :root:not([data-theme=light]) .kod {{ filter: invert(0.88) hue-rotate(180deg); }} }}
@@ -229,6 +248,11 @@ def main() -> int:
     satirlar += ["", "Tek sayfalık sürüm: [kitap.html](kitap.html)", ""]
     (KITAP / "README.md").write_text("\n".join(satirlar), encoding="utf-8")
 
+    resimler = KITAP / "resimler"
+    if resimler.exists():
+        shutil.rmtree(resimler)
+    if (KAYNAK / "resimler").exists():
+        shutil.copytree(KAYNAK / "resimler", resimler)
     (KITAP / "kitap.html").write_text(html_uret(bolumler), encoding="utf-8")
     tam = "\n\n".join(m for _, _, m in bolumler)
     (KITAP / "tam_kitap.md").write_text(tam, encoding="utf-8")

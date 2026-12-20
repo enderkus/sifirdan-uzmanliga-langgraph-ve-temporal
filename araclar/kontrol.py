@@ -14,6 +14,10 @@ Dil modeli gerektiren örnekler (`# kontrol: llm`) şu sırayla bir model arar:
   2. ANTHROPIC_API_KEY tanımlıysa ya da `ant auth login` yapılmışsa: gerçek Claude.
   3. Hiçbiri yoksa örnek atlanır (yanında .sahte.py dosyası varsa sahte modelle çalışır).
 
+Langfuse gerektiren örnekler (`# kontrol: langfuse`), bağlantı bilgilerini
+kod/bolum20/langfuse/.env dosyasından (yoksa LANGFUSE_* ortam değişkenlerinden) alır.
+Sunucu çalışmıyorsa örnek atlanır; başlatmak için o klasörde `docker compose up -d --wait`.
+
 Her örneğin çıktısı kod/_ciktilar/ altına kaydedilir; derleme betiği bu
 çıktıları kitaba ekler. Böylece kitapta görünen her çıktı gerçekten üretilmiştir.
 """
@@ -29,7 +33,9 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import time
+import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -37,6 +43,7 @@ KOK = Path(__file__).resolve().parent.parent
 KOD = KOK / "kod"
 KAYNAK = KOK / "kaynak"
 CIKTILAR = KOD / "_ciktilar"
+LANGFUSE_KLASORU = KOD / "bolum20" / "langfuse"
 PYTHON = sys.executable
 SAHTE = KOK / "araclar" / "sahte_llm.py"
 LLM_URL: str | None = None  # main() içinde ayarlanır
@@ -54,6 +61,8 @@ class Yonergeler:
     worker: str | None = None
     zaman: int = 90
     pytest: bool = False
+    langfuse: bool = False
+    gecici_klasor: bool = False
     ortam: dict[str, str] = field(default_factory=dict)
 
 
@@ -87,6 +96,10 @@ def yonergeleri_oku(dosya: Path) -> Yonergeler:
                 y.zaman = int(deger)
             elif anahtar == "pytest":
                 y.pytest = True
+            elif anahtar == "langfuse":
+                y.langfuse = True
+            elif anahtar == "gecici-klasor":
+                y.gecici_klasor = True
             elif anahtar == "ortam":
                 k, _, v = deger.partition("=")
                 y.ortam[k.strip()] = v.strip()
@@ -145,6 +158,35 @@ def temporal_sunucusunu_hazirla() -> None:
     raise RuntimeError("Temporal sunucusu başlatılamadı")
 
 
+def langfuse_ortami() -> dict[str, str] | None:
+    """Çalışan bir Langfuse sunucusunun bağlantı bilgileri; sunucu yoksa None."""
+    env = LANGFUSE_KLASORU / ".env"
+    if env.exists():
+        degerler = dict(
+            satir.split("=", 1)
+            for satir in env.read_text(encoding="utf-8").splitlines()
+            if "=" in satir and not satir.startswith("#")
+        )
+        bilgi = {
+            "LANGFUSE_PUBLIC_KEY": degerler["LANGFUSE_INIT_PROJECT_PUBLIC_KEY"],
+            "LANGFUSE_SECRET_KEY": degerler["LANGFUSE_INIT_PROJECT_SECRET_KEY"],
+            "LANGFUSE_BASE_URL": "http://localhost:3000",
+        }
+    elif os.environ.get("LANGFUSE_PUBLIC_KEY") and os.environ.get("LANGFUSE_SECRET_KEY"):
+        bilgi = {
+            "LANGFUSE_PUBLIC_KEY": os.environ["LANGFUSE_PUBLIC_KEY"],
+            "LANGFUSE_SECRET_KEY": os.environ["LANGFUSE_SECRET_KEY"],
+            "LANGFUSE_BASE_URL": os.environ.get("LANGFUSE_BASE_URL", "http://localhost:3000"),
+        }
+    else:
+        return None
+    try:
+        urllib.request.urlopen(bilgi["LANGFUSE_BASE_URL"] + "/api/public/health", timeout=3)
+    except OSError:
+        return None
+    return bilgi
+
+
 def komut_olustur(dosya: Path, y: Yonergeler, gercek: bool) -> list[str]:
     if y.pytest:
         return [PYTHON, "-m", "pytest", "-q", "-p", "no:cacheprovider", dosya.name]
@@ -156,7 +198,7 @@ def komut_olustur(dosya: Path, y: Yonergeler, gercek: bool) -> list[str]:
         return [PYTHON, str(SAHTE), str(sahte_dosya), dosya.name]
     if y.girdi is not None:
         return [PYTHON, str(KOK / "araclar" / "yanki.py"), dosya.name]
-    return [PYTHON, dosya.name]
+    return [PYTHON, str(dosya) if y.gecici_klasor else dosya.name]
 
 
 def llm_var() -> bool:
@@ -196,11 +238,21 @@ def calistir(dosya: Path, gercek: bool) -> tuple[bool, str]:
         return True, "ATLANDI: dil modeli gerekiyor (--llm-url verin ya da ANTHROPIC_API_KEY tanımlayın)"
     if y.temporal:
         temporal_sunucusunu_hazirla()
+    if y.langfuse:
+        bilgi = langfuse_ortami()
+        if bilgi is None:
+            return True, (
+                "ATLANDI: Langfuse sunucusu çalışmıyor "
+                "(kod/bolum20/langfuse içinde: docker compose up -d --wait)"
+            )
+        y.ortam = {**bilgi, **y.ortam}
 
     isci: subprocess.Popen | None = None
     if y.worker:
         isci_dosya = dosya.parent / y.worker
         iy = yonergeleri_oku(isci_dosya)
+        if iy.langfuse:
+            iy.ortam = {**(langfuse_ortami() or {}), **iy.ortam}
         isci = subprocess.Popen(
             komut_olustur(isci_dosya, iy, gercek),
             cwd=isci_dosya.parent,
@@ -214,10 +266,11 @@ def calistir(dosya: Path, gercek: bool) -> tuple[bool, str]:
         if isci.poll() is not None:
             return False, "worker hemen kapandı:\n" + (isci.stdout.read() if isci.stdout else "")
 
+    calisma_klasoru = Path(tempfile.mkdtemp(prefix="kitap-")) if y.gecici_klasor else dosya.parent
     try:
         sonuc = subprocess.run(
             komut_olustur(dosya, y, gercek),
-            cwd=dosya.parent,
+            cwd=calisma_klasoru,
             env=ortam_olustur(dosya, y),
             input=y.girdi,
             capture_output=True,
@@ -227,6 +280,8 @@ def calistir(dosya: Path, gercek: bool) -> tuple[bool, str]:
     except subprocess.TimeoutExpired as e:
         return False, f"zaman aşımı ({y.zaman} sn)\n{e.stdout or ''}\n{e.stderr or ''}"
     finally:
+        if y.gecici_klasor:
+            shutil.rmtree(calisma_klasoru, ignore_errors=True)
         if isci is not None:
             os.killpg(isci.pid, signal.SIGINT)
             try:

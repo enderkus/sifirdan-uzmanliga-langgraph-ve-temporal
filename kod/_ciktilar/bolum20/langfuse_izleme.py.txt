@@ -1,0 +1,3 @@
+fatura  http://localhost:3000/project/kitap-projesi/traces/7da0cfe3dc05a92dcd34a536b3ed7103
+teknik  http://localhost:3000/project/kitap-projesi/traces/015abd9762f9632d3a9aa5ce58657702
+genel   http://localhost:3000/project/kitap-projesi/traces/bc69a7fe68f9c32f0d3130acf160f1df

@@ -1,0 +1,8 @@
+destek (CHAIN)
+    siniflandir (CHAIN)
+        ChatAnthropic (GENERATION)  93 token
+        yonlendir (CHAIN)
+    fatura_yaniti (CHAIN)
+        ChatAnthropic (GENERATION)  123 token
+
+Langfuse'a giden girdi: Faturam iki kez kesilmiş. Bana <e-posta> ya da <telefon> üzerinden ulaşın.

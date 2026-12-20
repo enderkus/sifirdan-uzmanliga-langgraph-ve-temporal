@@ -116,3 +116,8 @@
 
 /* Bitişik harfleri kapat: '->' okura '→' diye görünmesin */
 code, pre, kbd { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+
+/* Ekran görüntüleri */
+.md-typeset figure.resim { margin: 1.5rem 0; max-width: 100%; }
+.md-typeset figure.resim img { width: 100%; height: auto; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.3rem; }
+.md-typeset figure.resim figcaption { max-width: none; font-style: italic; color: var(--md-default-fg-color--light); }

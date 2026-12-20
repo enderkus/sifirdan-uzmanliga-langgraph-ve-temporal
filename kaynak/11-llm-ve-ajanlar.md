@@ -102,7 +102,7 @@ Bu kitapta kullanacağımız kütüphaneler aynı ailenin üyeleridir ve isimler
 | **LangGraph** | Durumlu, çok adımlı, döngüsel uygulamaları graf olarak kurma ve çalıştırma çerçevesi | Kitabın İkinci Kısmı'nın tamamı |
 | **LangSmith** | Uygulamaları izleme, hata ayıklama ve değerlendirme platformu (ayrı, isteğe bağlı bir hizmet) | 20. bölümde kısaca |
 
-Kısacası: LangChain parçaları verir, LangGraph bu parçaları bir grafa dizip yönetir, LangSmith ise olup biteni gözlemlemenizi sağlar.
+Kısacası: LangChain parçaları verir, LangGraph bu parçaları bir grafa dizip yönetir, LangSmith ise olup biteni gözlemlemenizi sağlar. Aynı işi gören açık kaynaklı bir platform olan Langfuse'u da 20. bölümde kendi bilgisayarımıza kurup kullanacağız.
 
 > **Neden graf?** 5. bölümün sonunda adımları bir listeye dizip sırayla çalıştırmıştık. Ama gerçek ajanlar düz bir çizgide ilerlemez: Koşullara göre dallanır ("araç gerekiyor mu?"), döngüye girer ("görev bitene kadar tekrarla"), paralel kollara ayrılır ve tekrar birleşir. Bu tür akışları ifade etmenin en doğal yolu bir **graftır**: adımlar **düğüm**, aralarındaki geçişler **kenar**. LangGraph'ın adı buradan gelir.
 

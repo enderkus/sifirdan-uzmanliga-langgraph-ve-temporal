@@ -27,7 +27,7 @@ Kitap dört kısımdan oluşuyor:
 | Kısım | Konu | Ne kazanacaksınız? |
 |---|---|---|
 | I. Python Temelleri | Bölüm 1–10 | Sıfırdan Python; LangGraph ve Temporal'ın ihtiyaç duyduğu ileri konular dahil |
-| II. LangGraph | Bölüm 11–20 | Grafik tabanlı yapay zekâ ajanları kurmak, test etmek |
+| II. LangGraph | Bölüm 11–20 | Grafik tabanlı yapay zekâ ajanları kurmak, test etmek, izlemek |
 | III. Temporal | Bölüm 21–26 | Dayanıklı iş akışları yazmak, test etmek |
 | IV. Birlikte | Bölüm 27–29 | İkisini birleştirmek, bitirme projesi, üretime çıkış |
 
@@ -98,6 +98,8 @@ Yazılım dünyası hızlı değişir. Bu kitaptaki kodlar aşağıdaki sürüml
 | Temporal CLI | 1.11.0 |
 | pytest / pytest-asyncio | 9.2.0 / 1.5.0 |
 | langgraph-checkpoint-postgres, psycopg, cryptography (yalnızca 29. bölüm) | 3.3.0, 3.3.10, 51.0.1 |
+| Langfuse sunucusu / `langfuse` Python kütüphanesi (20. ve 29. bölüm) | 4.101.0 / 5.3.0 |
+| Docker / Docker Compose (20. bölüm) | 29.9.2 / 5.6.1 |
 | uv | 0.13 |
 
 Daha yeni sürümlerde küçük farklar görebilirsiniz. Böyle bir durumda kitabın kod deposundaki `pyproject.toml` dosyası, yukarıdaki sürümleri birebir kurmanızı sağlar (nasıl yapılacağını 1. bölümde göreceksiniz).
@@ -108,5 +110,6 @@ Daha yeni sürümlerde küçük farklar görebilirsiniz. Böyle bir durumda kita
 - İnternet bağlantısı (kurulumlar için).
 - Biraz sabır ve merak.
 - İkinci Kısım'daki yapay zekâ örnekleri için bir **Claude API** hesabı. API kullanımı ücretlidir ama örneklerin maliyeti çok düşüktür; 11. bölümde hesabı nasıl açacağınızı anlatacağım. Hesabınız olmasa da kitabın büyük bölümünü takip edebilirsiniz: LangGraph'ın temel kavramları, test teknikleri ve Temporal bölümlerinin tamamı API hesabı gerektirmez.
+- 20\. ve 29. bölümlerdeki Langfuse örnekleri için ücretsiz **Docker** ve 5 GB kadar boş disk alanı. Kurulumu 20. bölümde anlatıyorum; bu örnekleri atlarsanız kitabın geri kalanı etkilenmez.
 
 Hazırsanız, başlayalım.

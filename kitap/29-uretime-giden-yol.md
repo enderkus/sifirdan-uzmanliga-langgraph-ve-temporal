@@ -273,7 +273,118 @@ temporal_workflow_endtoend_latency_count      5
 Metriklerin yanında iki gözlem aracı daha var:
 
 - **Dağıtık izleme** (distributed tracing). Bir talebin istemciden workflow'a, oradan activity'lere ve model çağrılarına uzanan yolculuğunu tek bir zaman çizelgesinde gösterir. Temporal için `temporalio.contrib.opentelemetry` modülü, OpenTelemetry standardıyla izleme verisi üreten hazır bir araya girici (interceptor) sunar.
-- **LLM izleme.** Model çağrılarının istemlerini, cevaplarını, token kullanımını ve sürelerini kaydetmek için LangChain ekosisteminin LangSmith hizmeti `LANGSMITH_TRACING=true` ve `LANGSMITH_API_KEY` ortam değişkenleriyle kod değişikliği gerektirmeden açılır. 20. bölümde kendi geri çağırma fonksiyonumuzla yaptığımız kaydın kapsamlı hâlidir. Bu kitapta LangSmith'i test etmedim; kullanacaksanız müşteri verilerinin bir üçüncü tarafa gideceğini hesaba katın.
+- **LLM izleme.** Model çağrılarının istemlerini, cevaplarını, token kullanımını ve sürelerini kaydetmek için 20.9'da Langfuse'u kurduk. LangSmith gibi barındırılan hizmetler de aynı işi görür; onları kullanacaksanız müşteri verilerinin bir üçüncü tarafa gideceğini hesaba katın.
+
+### Temporal workflow'larını Langfuse'ta izlemek
+
+Langfuse'u Temporal'la birlikte kullanırken bir sorunla karşılaşırsınız: Bir workflow'un model çağrıları farklı activity'lerde, farklı denemelerde, hatta farklı worker'larda yapılır. Her `CallbackHandler` kendi izini açarsa, tek bir müşteri talebi Langfuse'ta birbirinden habersiz izlere dağılır. Çözüm, iz kimliğini workflow'dan türetmektir:
+
+**Dosya:** `kod/bolum29/langfuse_temporal.py`
+
+```python
+"""Bir workflow çalıştırmasının bütün model çağrılarını, yeniden denemeler dahil, tek bir Langfuse izinde toplamak."""
+import asyncio
+import time
+from datetime import timedelta
+
+from temporalio import activity, workflow
+from temporalio.client import Client
+from temporalio.common import RetryPolicy, WorkflowIDConflictPolicy
+from temporalio.worker import Worker
+
+with workflow.unsafe.imports_passed_through():
+    from langchain_anthropic import ChatAnthropic
+    from langfuse import Langfuse, get_client, propagate_attributes
+    from langfuse.langchain import CallbackHandler
+    from langfuse.span_filter import is_langfuse_span
+
+
+def iz_kimligi(workflow_id: str, run_id: str) -> str:
+    """Aynı workflow çalıştırması için her yerde aynı Langfuse iz kimliğini üretir."""
+    return Langfuse.create_trace_id(seed=f"{workflow_id}/{run_id}")
+
+
+@activity.defn
+async def yanit_yaz(mesaj: str) -> str:
+    bilgi = activity.info()
+    langfuse = get_client()
+    with (
+        propagate_attributes(trace_name=bilgi.workflow_type, session_id=bilgi.workflow_id),
+        langfuse.start_as_current_observation(
+            trace_context={"trace_id": iz_kimligi(bilgi.workflow_id, bilgi.workflow_run_id)},
+            name=f"yanit_yaz (deneme {bilgi.attempt})",
+            input=mesaj,
+        ) as kayit,
+    ):
+        model = ChatAnthropic(model="claude-opus-5-5", max_tokens=16000, max_retries=0)
+        yanit = await model.ainvoke(
+            f"Müşteriye kısa ve nazik bir yanıt yaz:\n{mesaj}", {"callbacks": [CallbackHandler()]}
+        )
+        if bilgi.attempt == 1:
+            raise RuntimeError("yanıt veritabanına yazılamadı")    # deneme amaçlı: ilk deneme başarısız
+        kayit.update(output=yanit.text)
+    return yanit.text
+
+
+@workflow.defn
+class DestekAkisi:
+    @workflow.run
+    async def run(self, mesaj: str) -> str:
+        return await workflow.execute_activity(
+            yanit_yaz, mesaj, start_to_close_timeout=timedelta(minutes=2),
+            retry_policy=RetryPolicy(initial_interval=timedelta(seconds=1)),
+        )
+
+
+async def main():
+    langfuse = Langfuse(should_export_span=is_langfuse_span)     # activity'ler get_client() ile bunu alır
+    client = await Client.connect("localhost:7233")
+    async with Worker(client, task_queue="langfuse", workflows=[DestekAkisi], activities=[yanit_yaz]):
+        tutamac = await client.start_workflow(
+            DestekAkisi.run, "Siparişim üç gündür kargoya verilmedi.", id="destek-1001",
+            task_queue="langfuse", id_conflict_policy=WorkflowIDConflictPolicy.TERMINATE_EXISTING,
+        )
+        await tutamac.result()
+    langfuse.flush()
+
+    # Workflow kimliğini bilen herkes, Langfuse'taki izi bulabilir
+    iz = iz_kimligi(tutamac.id, tutamac.result_run_id)
+    print("Langfuse izi:", langfuse.get_trace_url(trace_id=iz))
+
+    for _ in range(60):                      # kayıtların işlenmesini bekle (20.9)
+        gozlemler = langfuse.api.observations.get_many(trace_id=iz, fields="core,basic,usage").data
+        if len(gozlemler) == 4:
+            break
+        time.sleep(1)
+    for g in sorted(gozlemler, key=lambda g: g.start_time):
+        if g.type == "GENERATION":
+            print(f"    model çağrısı: {g.usage_details['total']} token")
+        else:
+            print(f"{g.name}: {g.level}" + (f" ({g.status_message})" if g.status_message else ""))
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+*Örnek çıktı (dil modelinin yanıtları her çalıştırmada değişir; sizin ekranınızdaki cümleler farklı olacaktır):*
+
+```text
+Langfuse izi: http://localhost:3000/project/kitap-projesi/traces/75676ee7be5df51ff5d4d14017828c54
+yanit_yaz (deneme 1): ERROR (RuntimeError: yanıt veritabanına yazılamadı)
+    model çağrısı: 93 token
+yanit_yaz (deneme 2): DEFAULT
+    model çağrısı: 99 token
+```
+
+- `Langfuse.create_trace_id(seed=...)`, aynı **tohum** (seed) metninden her zaman aynı iz kimliğini üretir. Tohum olarak workflow kimliğini ve çalıştırma kimliğini (run ID) kullanıyoruz. Böylece aynı workflow çalıştırmasının bütün activity'leri, hangi worker'da ve kaçıncı denemede çalışırlarsa çalışsınlar, aynı ize yazar. Aynı workflow kimliğiyle daha sonra yeniden başlatılan bir iş ise yeni bir çalıştırma kimliği alacağı için ayrı bir ize düşer.
+- `start_as_current_observation`, activity'nin işini bir gözlemin içine alır. `trace_context` bu gözlemi hesapladığımız ize bağlar; içinde oluşturulan `CallbackHandler`'ın gözlemleri de kendiliğinden onun altına yerleşir. Activity bir istisna fırlattığında gözlem `ERROR` düzeyiyle ve hata mesajıyla kaydedildi. İki bağlam yöneticisini (9. bölüm) böyle, parantez içinde tek bir `with` ile yazabilirsiniz; soldaki önce açılır, bloğun sonunda ikisi de kapanır.
+- `propagate_attributes`, bu bağlamda oluşturulan bütün gözlemlere iz adı ve oturum gibi özellikleri verir. 20.9'da aynı işi `metadata` anahtarlarıyla yapmıştık; o anahtarlar yalnızca LangChain çağrılarında işe yarar, `propagate_attributes` ise her kodda.
+- `activity.info()` (22. bölüm), activity'nin hangi workflow için ve kaçıncı denemede çalıştığını söyler. İlk denemeyi bilerek başarısız kıldık.
+- Langfuse istemcisi `main` içinde oluşturuluyor; activity'ler aynı istemciye `get_client()` ile ulaşıyor. Langfuse ve LangChain modüllerini `imports_passed_through` bloğunda içe aktarmamızın nedeni, kum havuzunun (22. bölüm) onları yeniden yüklemeye çalışmaması.
+- `main`, izi aramak zorunda kalmadan bağlantısını hesaplayabiliyor: Workflow kimliğini ve çalıştırma kimliğini bilen herkes, örneğin Temporal arayüzünde bir workflow'a bakan bir mühendis, aynı fonksiyonla Langfuse'taki ize ulaşır.
+
+Çıktı önemli bir şey daha söylüyor: **İlk denemedeki model çağrısı da ödendi.** 29.7'de göreceğimiz gibi Temporal, tamamlanmış activity'leri yeniden çalıştırmaz. Ama bu örnekte model çağrısı ile ardından gelen kaydetme işi aynı activity'deydi; activity bir bütün olarak yeniden denendiği için model de ikinci kez çağrıldı. Pahalı model çağrısını kendi activity'sine ayırırsanız, sonraki adımın hatası onu tekrarlatmaz. Langfuse'taki iz, böyle israfları görmenin en kolay yoludur.
 
 ## 29.6 Dil modeli tarafı: Güvenilirlik
 
@@ -470,7 +581,7 @@ Kontrol noktası sayısı: 6
 - İkinci `with` bloğu, programın kapanıp başka bir sunucuda yeniden açılmasını temsil ediyor. Graf, ilk oturumdaki notu veritabanından hatırladı.
 - Asenkron uygulamalar için aynı paketteki `AsyncPostgresSaver`, çok sayıda eşzamanlı istek için de bir **bağlantı havuzu** (connection pool: hazır tutulan ve tekrar tekrar kullanılan veritabanı bağlantıları) kullanılır.
 
-Bu örneği test ederken PostgreSQL'i bir Docker kapsayıcısında çalıştırdım: `docker run -d --name kitap-postgres -e POSTGRES_PASSWORD=kitap -e POSTGRES_DB=langgraph -p 127.0.0.1:5439:5432 postgres:17-alpine`. Siz de aynı komutla deneyebilirsiniz.
+Bu örneği test ederken PostgreSQL'i bir Docker kapsayıcısında (20.9) çalıştırdım: `docker run -d --name kitap-postgres -e POSTGRES_PASSWORD=kitap -e POSTGRES_DB=langgraph -p 127.0.0.1:5439:5432 postgres:17-alpine`. Siz de aynı komutla deneyebilirsiniz.
 
 Temporal ile çalışan graflarda ise, 27. bölümde gördüğümüz gibi, kalıcı bir checkpointer'a gerek yoktur: Dayanıklılığı olay geçmişi sağlar ve eklenti yalnızca `InMemorySaver`'ı kabul eder. Aynı uygulamada iki yaklaşımı birlikte kullanmak mümkündür: Kısa sohbetler için PostgreSQL checkpointer'lı bir graf, uzun ve kritik süreçler için Temporal workflow'ları.
 
@@ -489,7 +600,7 @@ Temporal ile çalışan graflarda ise, 27. bölümde gördüğümüz gibi, kalı
 | **Belirlenimcilik** | Workflow kodunda ve workflow'da çalışan graf düğümlerinde saat, rastgelelik, ağ ya da dosya erişimi yok mu? |
 | **Sürümleme** | Açık workflow'lar varken kod değişikliği nasıl dağıtılacak? Yeniden oynatma testleri sürekli entegrasyonda mı? |
 | **Ölçek** | Worker sayısı ve eşzamanlılık sınırları, model sağlayıcısının hız sınırlarıyla uyumlu mu? |
-| **Gözlem** | Metrikler toplanıyor mu? Başarısızlık oranı ve gecikme için alarmlar var mı? Bir talebin yolu baştan sona izlenebiliyor mu? |
+| **Gözlem** | Metrikler toplanıyor mu? Başarısızlık oranı ve gecikme için alarmlar var mı? Bir talebin yolu baştan sona izlenebiliyor mu? Model çağrıları bir izleme platformunda (ör. Langfuse) görünüyor, kişisel veriler maskeleniyor mu? |
 | **Model** | Yedek model açık mı? `stop_reason` denetleniyor mu? Model çıktıları doğrulanıyor mu? Kararlar kodda mı? |
 | **Maliyet** | Talep başına maliyet ölçüldü mü? Bütçe alarmı var mı? Adım ve döngü sınırları konuldu mu? |
 | **Kalite** | Modelin doğruluğu etiketli örneklerle düzenli olarak ölçülüyor mu? Model ya da istem değişikliklerinden önce değerlendirme çalıştırılıyor mu? |
@@ -501,7 +612,7 @@ Temporal ile çalışan graflarda ise, 27. bölümde gördüğümüz gibi, kalı
 - Bağlantı ayarlarını `ClientConfig.load_client_connect_config()` ile ortam değişkenlerinden ya da yapılandırma dosyasından okuyun. Sırları bir sır yöneticisinde tutun; kodda, günlüklerde ve workflow girdilerinde asla bulundurmayın.
 - Bir `PayloadCodec`, verileri sunucuya gitmeden şifreler; sunucu yalnızca şifreli bayt görür. Anahtarları kimlikleriyle saklayın ki döndürülebilsinler. Web arayüzü için bir kodek sunucusu kurun; saklama süresini bilinçli seçin.
 - Worker'lar durumsuzdur; ölçeklemek için daha fazla worker başlatırsınız. Eşzamanlılık sınırları, düzgün kapatma ve sürümleme, üretimdeki worker'ların üç temel ayarıdır.
-- Worker metriklerini `Runtime(telemetry=TelemetryConfig(metrics=PrometheusConfig(...)))` ile Prometheus'a açın; dağıtık izleme için OpenTelemetry, LLM çağrıları için LangSmith gibi araçlar kullanılabilir.
+- Worker metriklerini `Runtime(telemetry=TelemetryConfig(metrics=PrometheusConfig(...)))` ile Prometheus'a açın; dağıtık izleme için OpenTelemetry, LLM çağrıları için Langfuse ya da LangSmith gibi araçlar kullanılabilir. Langfuse'ta iz kimliğini workflow ve çalıştırma kimliğinden türetirseniz, bir workflow'un bütün activity'leri ve denemeleri tek bir izde toplanır.
 - Model nesnelerini bilinçli ayarlarla tek bir fabrikada oluşturun: istek zaman aşımı, kapalı istemci yeniden denemeleri, yedek model ve `stop_reason` denetimi.
 - Maliyeti önce ölçün. Kuralların yettiği yerde model kullanmamak, Temporal sayesinde çöken işleri yeniden ödememek, önbellek, toplu işleme ve ölçerek seçilmiş daha küçük modeller başlıca tasarruf yollarıdır.
 - Temporal kullanmayan LangGraph uygulamalarında üretim hafızası için PostgreSQL checkpointer'ı kullanılır.

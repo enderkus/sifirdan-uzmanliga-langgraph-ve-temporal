@@ -1,0 +1,5 @@
+Langfuse izi: http://localhost:3000/project/kitap-projesi/traces/75676ee7be5df51ff5d4d14017828c54
+yanit_yaz (deneme 1): ERROR (RuntimeError: yanıt veritabanına yazılamadı)
+    model çağrısı: 93 token
+yanit_yaz (deneme 2): DEFAULT
+    model çağrısı: 99 token

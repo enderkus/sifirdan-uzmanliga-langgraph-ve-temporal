@@ -5,3 +5,4 @@ __pycache__/
 *.db
 kod/_metin_alani/
 gorevler.json
+.env

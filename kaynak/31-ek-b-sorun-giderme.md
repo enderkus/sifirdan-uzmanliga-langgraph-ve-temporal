@@ -110,7 +110,23 @@ Belirli hatalara geçmeden önce, hemen her sorunda işe yarayan bir yöntem:
 | Zamanlayıcılı test gerçek zamanda bekliyor | `start_local()` kullanılıyor | `WorkflowEnvironment.start_time_skipping()`; gerekirse `ortam.sleep(...)` | 26 |
 | Sahte activity çağrılmıyor | Farklı adla kaydedilmiş | `@activity.defn(name="gercek_ad")` | 26 |
 
-## B.8 Kitabın örnekleri sizde farklı çıktı veriyorsa
+## B.8 İzleme: Langfuse ve Docker
+
+| Belirti | Neden | Çözüm | Bölüm |
+|---|---|---|---|
+| `docker: command not found` ya da `docker compose` tanınmıyor | Docker ya da Compose eklentisi kurulu değil | Docker Desktop'ı (Windows, macOS) ya da Docker Engine ve Compose eklentisini (Linux) kurun | 20 |
+| `Cannot connect to the Docker daemon` | Docker çalışmıyor | Docker Desktop'ı açın; Linux'ta `sudo systemctl start docker` | 20 |
+| `permission denied ... docker.sock` (Linux) | Kullanıcınız `docker` grubunda değil | `sudo usermod -aG docker $USER`, ardından oturumu kapatıp açın | 20 |
+| `required variable ... is missing a value: .env dosyası eksik` | `.env` yok ya da komut başka klasörde çalıştırıldı | `ayarlari_olustur.py`'yi ve Compose komutlarını `docker-compose.yml` ile aynı klasörde çalıştırın | 20 |
+| `port is already allocated` ya da `address already in use` | 3000 ya da 9090 numaralı portu başka bir program kullanıyor | O programı kapatın ya da `ports` satırındaki ilk numarayı değiştirin (`127.0.0.1:3001:3000`); 3000'i değiştirirseniz `NEXTAUTH_URL`'yi ve `LANGFUSE_BASE_URL`'yi de güncelleyin | 20 |
+| `docker compose up --wait` bir servis sağlıksız diye duruyor | Servis başlarken hata verdi (çoğunlukla parola uyuşmazlığı ya da yetersiz bellek) | `docker compose logs <servis>` ile nedenini okuyun; `.env` değiştiyse eskisini geri getirin ya da `docker compose down -v` ile baştan kurun | 20 |
+| Arayüze giriş yapılamıyor | Yanlış parola ya da hesap ilk açılıştan sonra değişmiş | Parola `.env` dosyasında, `LANGFUSE_INIT_USER_PASSWORD` satırında | 20 |
+| `auth_check()` `False` döndürüyor | `LANGFUSE_*` ortam değişkenleri o terminalde tanımlı değil ya da yanlış | `ayarlari_olustur.py`'nin yazdığı üç değişkeni örneği çalıştırdığınız terminalde tanımlayın | 20 |
+| İz arayüzde görünmüyor | Kayıtlar henüz işlenmedi ya da program `flush()` çağırmadan sonlandırıldı | Birkaç saniye bekleyip yenileyin; kısa programların sonunda `flush()` | 20 |
+| Her model çağrısı iki kez görünüyor | Anthropic kütüphanesinin kendi OpenTelemetry kayıtları da gönderiliyor | `Langfuse(should_export_span=is_langfuse_span)` | 20 |
+| Bir workflow'un denemeleri ayrı izlere dağılıyor | Her activity kendi izini açıyor | İz kimliğini `Langfuse.create_trace_id(seed=...)` ile workflow ve çalıştırma kimliğinden türetin | 29 |
+
+## B.9 Kitabın örnekleri sizde farklı çıktı veriyorsa
 
 - **Dil modeli çıktıları her çalıştırmada değişir.** Kitaptaki model cevapları, Önsöz'de anlattığım gibi, test için kullandığım yerel bir modelden geldi. Sizin Claude ile alacağınız cümleler farklı olacaktır; akış ve yapı aynıdır.
 - **Süreler ve kimlikler farklıdır.** Çalışma süreleri, rastgele kimlikler, şifreli baytlar ve tarihler her çalıştırmada değişir.

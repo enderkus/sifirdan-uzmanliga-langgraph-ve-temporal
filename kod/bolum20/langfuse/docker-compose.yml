@@ -1,0 +1,164 @@
+# Langfuse'u kendi bilgisayarınızda çalıştırmak için Docker Compose dosyası.
+# Langfuse'un resmî docker-compose.yml dosyasından (v4.101.0, MIT lisansı) sadeleştirildi:
+#   - Dışarıya açılan portlar yalnızca bu bilgisayardan erişilebilir (127.0.0.1).
+#   - Parolalar ve anahtarlar .env dosyasından okunur (ayarlari_olustur.py üretir).
+#   - İlk açılışta bir kullanıcı, bir proje ve projenin API anahtarları oluşturulur.
+# Başlatmak: docker compose up -d --wait        Durdurmak: docker compose down
+
+name: kitap-langfuse
+
+# Web ve worker kapsayıcılarının ortak ayarları ("x-" ile başlayan bölümleri Compose
+# kendisi kullanmaz; aşağıda &/* işaretleriyle tekrar kullanmak için tanımlıyoruz)
+x-langfuse-ortami: &langfuse-ortami
+  NEXTAUTH_URL: http://localhost:3000
+  DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?.env dosyası eksik}@postgres:5432/postgres
+  SALT: ${SALT:?.env dosyası eksik}
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY:?.env dosyası eksik}
+  TELEMETRY_ENABLED: "false"
+  CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?.env dosyası eksik}
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_AUTH: ${REDIS_AUTH:?.env dosyası eksik}
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?.env dosyası eksik}
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+  LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?.env dosyası eksik}
+  LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+
+# Langfuse, bu dört servis sağlıklı olmadan başlamaz
+x-bagimliliklar: &bagimliliklar
+  postgres:
+    condition: service_healthy
+  clickhouse:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+  minio:
+    condition: service_healthy
+
+services:
+  # Web arayüzü ve izlerin gönderildiği API
+  langfuse-web:
+    image: docker.langfuse.com/langfuse/langfuse:4.101.0
+    restart: unless-stopped
+    depends_on: *bagimliliklar
+    ports:
+      - 127.0.0.1:3000:3000
+    environment:
+      <<: *langfuse-ortami
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?.env dosyası eksik}
+      LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://localhost:9090
+      LANGFUSE_S3_MEDIA_UPLOAD_INTERNAL_ENDPOINT: http://minio:9000
+      HOSTNAME: 0.0.0.0              # sunucu kapsayıcının bütün ağ arayüzlerini dinlesin
+      AUTH_DISABLE_SIGNUP: "true"    # arayüzden yeni hesap açılamasın
+      LANGFUSE_INIT_ORG_ID: kitap
+      LANGFUSE_INIT_ORG_NAME: Kitap
+      LANGFUSE_INIT_PROJECT_ID: kitap-projesi
+      LANGFUSE_INIT_PROJECT_NAME: Destek uygulaması
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_INIT_PROJECT_PUBLIC_KEY:?.env dosyası eksik}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_INIT_PROJECT_SECRET_KEY:?.env dosyası eksik}
+      LANGFUSE_INIT_USER_EMAIL: ${LANGFUSE_INIT_USER_EMAIL:?.env dosyası eksik}
+      LANGFUSE_INIT_USER_NAME: Okur
+      LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_INIT_USER_PASSWORD:?.env dosyası eksik}
+    healthcheck:
+      test: wget -q --spider http://127.0.0.1:3000/api/public/health || exit 1
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  # Gelen izleri arka planda işleyip ClickHouse'a yazar
+  langfuse-worker:
+    image: docker.langfuse.com/langfuse/langfuse-worker:4.101.0
+    restart: unless-stopped
+    depends_on: *bagimliliklar
+    environment: *langfuse-ortami
+
+  # Kullanıcılar, projeler, API anahtarları
+  # [postgres]
+  postgres:
+    image: docker.io/postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env dosyası eksik}
+      POSTGRES_DB: postgres
+      TZ: UTC
+      PGTZ: UTC
+    volumes:
+      - postgres_verisi:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+  # [/postgres]
+
+  # İzler, gözlemler ve puanlar (çok sayıda kaydı hızla sorgulamak için)
+  clickhouse:
+    image: docker.io/clickhouse/clickhouse-server:26.3.62.3
+    restart: unless-stopped
+    user: "101:101"
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?.env dosyası eksik}
+    volumes:
+      - clickhouse_verisi:/var/lib/clickhouse
+      - clickhouse_gunlukleri:/var/log/clickhouse-server
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:8123/ping || exit 1
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Web ile worker arasındaki iş kuyruğu
+  redis:
+    image: docker.io/redis:7
+    restart: unless-stopped
+    command: --requirepass ${REDIS_AUTH:?.env dosyası eksik} --maxmemory-policy noeviction
+    volumes:
+      - redis_verisi:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 10s
+      retries: 10
+
+  # Ham olayların ve dosyaların saklandığı nesne deposu (S3 uyumlu)
+  minio:
+    image: cgr.dev/chainguard/minio
+    restart: unless-stopped
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?.env dosyası eksik}
+    ports:
+      - 127.0.0.1:9090:9000
+    volumes:
+      - minio_verisi:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 1s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_verisi:
+  clickhouse_verisi:
+  clickhouse_gunlukleri:
+  redis_verisi:
+  minio_verisi:

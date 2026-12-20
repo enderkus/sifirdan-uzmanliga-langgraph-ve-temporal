@@ -43,6 +43,10 @@ Bu kitap bir başlangıç noktası. Öğrenmeye devam etmek için en güvenilir 
 
 - **Prometheus**: <https://prometheus.io/docs/introduction/overview/>. Metrik toplama ve alarmlar.
 - **OpenTelemetry**: <https://opentelemetry.io/docs/>. Dağıtık izleme standardı.
+- **Langfuse belgeleri**: <https://langfuse.com/docs>. İzleme, puanlar, veri kümeleri ve deneyler, istem yönetimi (20. ve 29. bölüm).
+- **Langfuse'u kendi sunucunuza kurmak**: <https://langfuse.com/self-hosting>. Docker Compose, Kubernetes ve bulut kurulumları; üretim için gereken ayarlar. Kitaptaki Compose dosyası yerel deneme içindir; üretimde bu rehberi izleyin.
+- **Langfuse kaynak kodu**: <https://github.com/langfuse/langfuse>. Resmî `docker-compose.yml` ve sürüm notları.
+- **Docker belgeleri**: <https://docs.docker.com/get-started/>. İmajlar, kapsayıcılar, birimler; Compose dosyasının bütün seçenekleri için <https://docs.docker.com/compose/>.
 
 ## Bundan sonra ne yapmalı?
 

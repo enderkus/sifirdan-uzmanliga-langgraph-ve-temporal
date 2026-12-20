@@ -124,6 +124,9 @@ td code, th code { font-size: 0.9em; }
 /* ---- Kod ve çıktı blokları ---- */
 figure { margin: 0.9em 0 1.15em; }
 figure.kisa { break-inside: avoid; }
+figure.resim { margin: 1.1em 0 1.3em; break-inside: avoid; }
+figure.resim img { display: block; width: 100%; border: 0.5pt solid #c9d1e3; border-radius: 1.2mm; }
+figure.resim figcaption { margin-top: 2mm; font: italic 8.4pt/1.45 "Source Serif 4", serif; color: #4a5368; }
 figure pre { margin: 0; padding: 2.8mm 3.6mm; font: 7.9pt/1.48 "JetBrains Mono", monospace;
              white-space: pre-wrap; overflow-wrap: anywhere; orphans: 4; widows: 3; }
 figure.kod pre { background: #f4f6fb; border-left: 2.2pt solid #1840d6; color: #1d2433; }

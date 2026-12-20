@@ -108,7 +108,7 @@ Kural basit bir iş bölümüne dönüşür:
 | Yeniden deneme, zaman aşımı | Düğüm düzeyinde, temel düzeyde | Her activity için ayrıntılı politikalar |
 | Uzun beklemeler | `interrupt` ile durur, dışarıdan sürdürülür | Dayanıklı zamanlayıcılar ve mesajlar |
 | Dağıtık çalışma | Tek süreç içinde | Birden fazla makinede çalışan worker'lar |
-| Görünürlük | LangSmith gibi izleme araçları | Web arayüzü, her çalıştırmanın tam geçmişi |
+| Görünürlük | LangSmith, Langfuse gibi izleme araçları | Web arayüzü, her çalıştırmanın tam geçmişi |
 
 Kısacası LangGraph, ajanınızın **ne düşüneceğini ve ne yapacağını** tarif etmek için mükemmel bir araçtır; Temporal ise bu tarifin, ne olursa olsun **sonuna kadar uygulanmasını** garanti eder. Kitabın Dördüncü Kısmı'nda ikisini birleştireceğiz: LangGraph ile kurulmuş bir ajanın her düğümünü Temporal'ın dayanıklılığıyla çalıştıracağız. Ama önce Temporal'ı kendi başına öğrenmemiz gerekiyor.
 

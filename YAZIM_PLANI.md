@@ -30,6 +30,8 @@ Bu dosya yazarın (ve yardımcı araçların) çalışma notudur; okura yönelik
 - `zaman: 120` — zaman aşımı (saniye).
 - `stderr` — standart hata çıktısını (uyarılar) da kaydet.
 - `pytest` — dosyayı pytest ile çalıştır.
+- `langfuse` — çalışan bir Langfuse sunucusu gerekir. Bağlantı bilgileri `kod/bolum20/langfuse/.env` dosyasından (yoksa `LANGFUSE_*` ortam değişkenlerinden) alınır; sunucu yoksa örnek atlanır. Başlatmak: o klasörde `docker compose up -d --wait`.
+- `gecici-klasor` — örneği boş, geçici bir çalışma klasöründe çalıştır (ör. `.env` gibi dosyalar üreten betikler gerçek dosyalara dokunmasın).
 
 ## Test komutu
 

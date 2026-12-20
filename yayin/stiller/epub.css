@@ -77,3 +77,8 @@ code, pre, kbd { font-variant-ligatures: none; font-feature-settings: "calt" 0, 
 div.sourceCode, div.sourceCode pre { overflow: visible; }
 div.sourceCode pre > code.sourceCode { white-space: pre-wrap; }
 div.sourceCode pre > code.sourceCode > span { display: inline; }
+
+/* Ekran görüntüleri */
+figure { margin: 1.2em 0; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid #c9d1e3; }
+figcaption { margin-top: 0.4em; font-size: 0.85em; font-style: italic; color: #4a5368; }

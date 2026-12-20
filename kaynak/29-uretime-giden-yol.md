@@ -83,7 +83,24 @@ Bir bedeli var: Web arayüzü de artık verileri okuyamaz. Bunun için Temporal'
 Metriklerin yanında iki gözlem aracı daha var:
 
 - **Dağıtık izleme** (distributed tracing). Bir talebin istemciden workflow'a, oradan activity'lere ve model çağrılarına uzanan yolculuğunu tek bir zaman çizelgesinde gösterir. Temporal için `temporalio.contrib.opentelemetry` modülü, OpenTelemetry standardıyla izleme verisi üreten hazır bir araya girici (interceptor) sunar.
-- **LLM izleme.** Model çağrılarının istemlerini, cevaplarını, token kullanımını ve sürelerini kaydetmek için LangChain ekosisteminin LangSmith hizmeti `LANGSMITH_TRACING=true` ve `LANGSMITH_API_KEY` ortam değişkenleriyle kod değişikliği gerektirmeden açılır. 20. bölümde kendi geri çağırma fonksiyonumuzla yaptığımız kaydın kapsamlı hâlidir. Bu kitapta LangSmith'i test etmedim; kullanacaksanız müşteri verilerinin bir üçüncü tarafa gideceğini hesaba katın.
+- **LLM izleme.** Model çağrılarının istemlerini, cevaplarını, token kullanımını ve sürelerini kaydetmek için 20.9'da Langfuse'u kurduk. LangSmith gibi barındırılan hizmetler de aynı işi görür; onları kullanacaksanız müşteri verilerinin bir üçüncü tarafa gideceğini hesaba katın.
+
+### Temporal workflow'larını Langfuse'ta izlemek
+
+Langfuse'u Temporal'la birlikte kullanırken bir sorunla karşılaşırsınız: Bir workflow'un model çağrıları farklı activity'lerde, farklı denemelerde, hatta farklı worker'larda yapılır. Her `CallbackHandler` kendi izini açarsa, tek bir müşteri talebi Langfuse'ta birbirinden habersiz izlere dağılır. Çözüm, iz kimliğini workflow'dan türetmektir:
+
+<<<kod: bolum29/langfuse_temporal.py>>>
+
+<<<cikti: bolum29/langfuse_temporal.py>>>
+
+- `Langfuse.create_trace_id(seed=...)`, aynı **tohum** (seed) metninden her zaman aynı iz kimliğini üretir. Tohum olarak workflow kimliğini ve çalıştırma kimliğini (run ID) kullanıyoruz. Böylece aynı workflow çalıştırmasının bütün activity'leri, hangi worker'da ve kaçıncı denemede çalışırlarsa çalışsınlar, aynı ize yazar. Aynı workflow kimliğiyle daha sonra yeniden başlatılan bir iş ise yeni bir çalıştırma kimliği alacağı için ayrı bir ize düşer.
+- `start_as_current_observation`, activity'nin işini bir gözlemin içine alır. `trace_context` bu gözlemi hesapladığımız ize bağlar; içinde oluşturulan `CallbackHandler`'ın gözlemleri de kendiliğinden onun altına yerleşir. Activity bir istisna fırlattığında gözlem `ERROR` düzeyiyle ve hata mesajıyla kaydedildi. İki bağlam yöneticisini (9. bölüm) böyle, parantez içinde tek bir `with` ile yazabilirsiniz; soldaki önce açılır, bloğun sonunda ikisi de kapanır.
+- `propagate_attributes`, bu bağlamda oluşturulan bütün gözlemlere iz adı ve oturum gibi özellikleri verir. 20.9'da aynı işi `metadata` anahtarlarıyla yapmıştık; o anahtarlar yalnızca LangChain çağrılarında işe yarar, `propagate_attributes` ise her kodda.
+- `activity.info()` (22. bölüm), activity'nin hangi workflow için ve kaçıncı denemede çalıştığını söyler. İlk denemeyi bilerek başarısız kıldık.
+- Langfuse istemcisi `main` içinde oluşturuluyor; activity'ler aynı istemciye `get_client()` ile ulaşıyor. Langfuse ve LangChain modüllerini `imports_passed_through` bloğunda içe aktarmamızın nedeni, kum havuzunun (22. bölüm) onları yeniden yüklemeye çalışmaması.
+- `main`, izi aramak zorunda kalmadan bağlantısını hesaplayabiliyor: Workflow kimliğini ve çalıştırma kimliğini bilen herkes, örneğin Temporal arayüzünde bir workflow'a bakan bir mühendis, aynı fonksiyonla Langfuse'taki ize ulaşır.
+
+Çıktı önemli bir şey daha söylüyor: **İlk denemedeki model çağrısı da ödendi.** 29.7'de göreceğimiz gibi Temporal, tamamlanmış activity'leri yeniden çalıştırmaz. Ama bu örnekte model çağrısı ile ardından gelen kaydetme işi aynı activity'deydi; activity bir bütün olarak yeniden denendiği için model de ikinci kez çağrıldı. Pahalı model çağrısını kendi activity'sine ayırırsanız, sonraki adımın hatası onu tekrarlatmaz. Langfuse'taki iz, böyle israfları görmenin en kolay yoludur.
 
 ## 29.6 Dil modeli tarafı: Güvenilirlik
 
@@ -139,7 +156,7 @@ Uygulamanızın her parçası Temporal'a ihtiyaç duymayabilir. Örneğin bir so
 - İkinci `with` bloğu, programın kapanıp başka bir sunucuda yeniden açılmasını temsil ediyor. Graf, ilk oturumdaki notu veritabanından hatırladı.
 - Asenkron uygulamalar için aynı paketteki `AsyncPostgresSaver`, çok sayıda eşzamanlı istek için de bir **bağlantı havuzu** (connection pool: hazır tutulan ve tekrar tekrar kullanılan veritabanı bağlantıları) kullanılır.
 
-Bu örneği test ederken PostgreSQL'i bir Docker kapsayıcısında çalıştırdım: `docker run -d --name kitap-postgres -e POSTGRES_PASSWORD=kitap -e POSTGRES_DB=langgraph -p 127.0.0.1:5439:5432 postgres:17-alpine`. Siz de aynı komutla deneyebilirsiniz.
+Bu örneği test ederken PostgreSQL'i bir Docker kapsayıcısında (20.9) çalıştırdım: `docker run -d --name kitap-postgres -e POSTGRES_PASSWORD=kitap -e POSTGRES_DB=langgraph -p 127.0.0.1:5439:5432 postgres:17-alpine`. Siz de aynı komutla deneyebilirsiniz.
 
 Temporal ile çalışan graflarda ise, 27. bölümde gördüğümüz gibi, kalıcı bir checkpointer'a gerek yoktur: Dayanıklılığı olay geçmişi sağlar ve eklenti yalnızca `InMemorySaver`'ı kabul eder. Aynı uygulamada iki yaklaşımı birlikte kullanmak mümkündür: Kısa sohbetler için PostgreSQL checkpointer'lı bir graf, uzun ve kritik süreçler için Temporal workflow'ları.
 
@@ -158,7 +175,7 @@ Temporal ile çalışan graflarda ise, 27. bölümde gördüğümüz gibi, kalı
 | **Belirlenimcilik** | Workflow kodunda ve workflow'da çalışan graf düğümlerinde saat, rastgelelik, ağ ya da dosya erişimi yok mu? |
 | **Sürümleme** | Açık workflow'lar varken kod değişikliği nasıl dağıtılacak? Yeniden oynatma testleri sürekli entegrasyonda mı? |
 | **Ölçek** | Worker sayısı ve eşzamanlılık sınırları, model sağlayıcısının hız sınırlarıyla uyumlu mu? |
-| **Gözlem** | Metrikler toplanıyor mu? Başarısızlık oranı ve gecikme için alarmlar var mı? Bir talebin yolu baştan sona izlenebiliyor mu? |
+| **Gözlem** | Metrikler toplanıyor mu? Başarısızlık oranı ve gecikme için alarmlar var mı? Bir talebin yolu baştan sona izlenebiliyor mu? Model çağrıları bir izleme platformunda (ör. Langfuse) görünüyor, kişisel veriler maskeleniyor mu? |
 | **Model** | Yedek model açık mı? `stop_reason` denetleniyor mu? Model çıktıları doğrulanıyor mu? Kararlar kodda mı? |
 | **Maliyet** | Talep başına maliyet ölçüldü mü? Bütçe alarmı var mı? Adım ve döngü sınırları konuldu mu? |
 | **Kalite** | Modelin doğruluğu etiketli örneklerle düzenli olarak ölçülüyor mu? Model ya da istem değişikliklerinden önce değerlendirme çalıştırılıyor mu? |
@@ -170,7 +187,7 @@ Temporal ile çalışan graflarda ise, 27. bölümde gördüğümüz gibi, kalı
 - Bağlantı ayarlarını `ClientConfig.load_client_connect_config()` ile ortam değişkenlerinden ya da yapılandırma dosyasından okuyun. Sırları bir sır yöneticisinde tutun; kodda, günlüklerde ve workflow girdilerinde asla bulundurmayın.
 - Bir `PayloadCodec`, verileri sunucuya gitmeden şifreler; sunucu yalnızca şifreli bayt görür. Anahtarları kimlikleriyle saklayın ki döndürülebilsinler. Web arayüzü için bir kodek sunucusu kurun; saklama süresini bilinçli seçin.
 - Worker'lar durumsuzdur; ölçeklemek için daha fazla worker başlatırsınız. Eşzamanlılık sınırları, düzgün kapatma ve sürümleme, üretimdeki worker'ların üç temel ayarıdır.
-- Worker metriklerini `Runtime(telemetry=TelemetryConfig(metrics=PrometheusConfig(...)))` ile Prometheus'a açın; dağıtık izleme için OpenTelemetry, LLM çağrıları için LangSmith gibi araçlar kullanılabilir.
+- Worker metriklerini `Runtime(telemetry=TelemetryConfig(metrics=PrometheusConfig(...)))` ile Prometheus'a açın; dağıtık izleme için OpenTelemetry, LLM çağrıları için Langfuse ya da LangSmith gibi araçlar kullanılabilir. Langfuse'ta iz kimliğini workflow ve çalıştırma kimliğinden türetirseniz, bir workflow'un bütün activity'leri ve denemeleri tek bir izde toplanır.
 - Model nesnelerini bilinçli ayarlarla tek bir fabrikada oluşturun: istek zaman aşımı, kapalı istemci yeniden denemeleri, yedek model ve `stop_reason` denetimi.
 - Maliyeti önce ölçün. Kuralların yettiği yerde model kullanmamak, Temporal sayesinde çöken işleri yeniden ödememek, önbellek, toplu işleme ve ölçerek seçilmiş daha küçük modeller başlıca tasarruf yollarıdır.
 - Temporal kullanmayan LangGraph uygulamalarında üretim hafızası için PostgreSQL checkpointer'ı kullanılır.
